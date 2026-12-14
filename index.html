@@ -1,0 +1,595 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow AI — Project &amp; Task Management App</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'espresso': '#291811',
+        'espresso-card': '#3A2319',
+        'honeycomb': '#FBBF24',
+        'cream-soft': '#FFFBEB',
+        'skin-cream': '#FDF8F5',
+        'terracotta-sunset': '#DD571C',
+        'sunshine-badge': '#FDE047',
+        'dark-brown': '#3B1E08',
+        'citrus-yellow': '#FEF08A',
+        'toasted-latte': '#EADBC8',
+        'mocha-cream': '#F4ECE1',
+        'amber-gold': '#D97706',
+        'golden-sand': '#F5EBE0',
+        'caramel-light': '#D5CEA3',
+        'caramel-dark': '#8C7A6B',
+        'yellow-highlight': '#FACC15',
+        'emerald-online': '#10B981',
+        'pure-white': '#FFFFFF',
+        'muted-brown': '#6B4F3A',
+        'light-primary': '#B45309',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#FDF8F5',
+        'light-on-surface': '#291811',
+        'light-on-surface-variant': '#6B4F3A',
+        'light-outline': '#8C7A6B',
+        'light-outline-variant': '#D9C3A5',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['34px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['19px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-sm': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'card-hover': '300ms',
+      },
+      transitionDelay: {
+        'card-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes pulse-opacity {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .animate-pulse-opacity {
+      animation: pulse-opacity 1.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-skin-cream to-toasted-latte text-espresso font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. Top Floating Header (No Sidebars) -->
+  <div class="sticky top-0 z-40 px-gutter-xl pt-gutter-lg">
+    <header class="max-w-6xl mx-auto bg-pure-white/95 border border-light-outline-variant rounded-full px-gutter-xl py-gutter-sm shadow-md flex items-center justify-between gap-gutter-lg">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-gutter-sm shrink-0">
+        <span class="w-8 h-8 rounded-full bg-espresso text-yellow-highlight flex items-center justify-center shrink-0">
+          <span class="font-headline text-title-sm" data-design-text-token="title-sm">T</span>
+        </span>
+        <span class="font-headline text-headline-md text-espresso" data-design-text-token="headline-md">TaskFlow AI</span>
+      </a>
+
+      <!-- Center Navigation Links -->
+      <nav aria-label="Primary" class="flex items-center gap-gutter-xl">
+        <a href="#features" class="font-label text-label-lg text-muted-brown hover:text-espresso transition-colors duration-card-hover" data-design-text-token="label-lg">Features</a>
+        <a href="#workflows" class="font-label text-label-lg text-muted-brown hover:text-espresso transition-colors duration-card-hover" data-design-text-token="label-lg">Workflows</a>
+        <a href="#showcase" class="font-label text-label-lg text-muted-brown hover:text-espresso transition-colors duration-card-hover" data-design-text-token="label-lg">AI Copilot</a>
+        <a href="#faq" class="font-label text-label-lg text-muted-brown hover:text-espresso transition-colors duration-card-hover" data-design-text-token="label-lg">Pricing</a>
+      </nav>
+
+      <!-- Right Action Buttons -->
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button type="button" onclick="openCopilotWithPrompt(&#39;Show workspace sign-in &amp; SSO options&#39;)" class="px-gutter-md py-gutter-xs rounded-full font-label text-label-lg text-espresso hover:bg-golden-sand transition-colors duration-card-hover">
+          <span data-design-text-token="label-lg">Sign in</span>
+        </button>
+        <button type="button" onclick="openCopilotWithPrompt(&#39;Create a new sprint board for Q1&#39;)" class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-dark-brown transition-colors duration-card-hover font-label text-label-lg shrink-0">
+          <span data-design-text-token="label-lg">Start Free</span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <!-- Main Vertical Scrolling Container -->
+  <main id="top" class="max-w-6xl mx-auto px-gutter-xl pt-section pb-24 flex flex-col gap-section">
+
+    <!-- 2. Hero Section (Split View) -->
+    <section class="grid grid-cols-12 gap-gutter-xl items-center py-gutter-lg">
+      <!-- Left Side: Massive Bold Typography + CTAs -->
+      <div class="col-span-6 flex flex-col gap-gutter-lg items-start">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-yellow-highlight text-espresso font-label text-label-sm" data-design-text-token="label-sm">
+          <span>AI-Native Project Workspace</span>
+        </span>
+        <h1 class="font-display text-display-md text-espresso text-balance tracking-tight" data-design-text-token="display-md">
+          MANAGE PROJECTS FASTER. SMARTER.
+        </h1>
+        <p class="font-body text-body-md text-muted-brown text-pretty max-w-prose" data-design-text-token="body-md">
+          Organize sprints, track subtasks, and ship on schedule with TaskFlow AI. Real-time Kanban boards paired with an agentic AI Copilot that triages blockers in seconds.
+        </p>
+        <div class="flex items-center gap-gutter-md pt-gutter-xs">
+          <a href="#showcase" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary hover:bg-dark-brown shadow-md transition-colors duration-card-hover font-label text-label-lg">
+            <span data-design-text-token="label-lg">Launch Workspace</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a href="#workflows" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-pure-white text-espresso border border-light-outline-variant hover:bg-golden-sand transition-colors duration-card-hover font-label text-label-lg">
+            <span data-design-text-token="label-lg">Explore Workflows</span>
+          </a>
+        </div>
+        <div class="flex items-center gap-gutter-lg pt-gutter-sm text-muted-brown">
+          <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">99.9% Uptime</span>
+          <span class="w-1 h-1 rounded-full bg-caramel-dark"></span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Supabase RLS Secured</span>
+          <span class="w-1 h-1 rounded-full bg-caramel-dark"></span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Live AI Tool Calling</span>
+        </div>
+      </div>
+
+      <!-- Right Side: Floating Interactive Kanban Preview Widget -->
+      <div class="col-span-6">
+        <div class="bg-pure-white border border-light-outline-variant rounded-lg p-gutter-xl shadow-xl flex flex-col gap-gutter-lg">
+          <!-- Widget Header -->
+          <div class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-3 h-3 rounded-full bg-terracotta-sunset"></span>
+              <span class="font-headline text-title-sm text-espresso" data-design-text-token="title-sm">Q4 Platform Launch</span>
+            </div>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-yellow-highlight text-espresso font-label text-label-sm tabular-nums" data-design-text-token="label-sm">91% Velocity</span>
+          </div>
+
+          <!-- Interactive Mini Kanban Columns -->
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <!-- Mini Column: In Progress -->
+            <div class="bg-golden-sand rounded p-gutter-md border border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-espresso" data-design-text-token="label-md">In Progress</span>
+                <span class="px-gutter-xs py-0.5 rounded-full bg-pure-white font-label text-label-sm text-espresso tabular-nums" data-design-text-token="label-sm">2</span>
+              </div>
+              <button type="button" onclick="selectPreviewTask(&#39;SAF-149: Enforce RLS guardrails on AI tools&#39;)" class="text-left bg-pure-white rounded-sm p-gutter-md border border-light-outline-variant hover:border-light-primary hover:-translate-y-0.5 transition-transform duration-card-hover shadow-sm">
+                <div class="flex items-center justify-between gap-gutter-xs mb-gutter-xs">
+                  <span class="font-label text-label-sm text-muted-brown tabular-nums" data-design-text-token="label-sm">SAF-149</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-espresso text-yellow-highlight font-label text-label-sm" data-design-text-token="label-sm">Urgent</span>
+                </div>
+                <p class="font-headline text-title-sm text-espresso text-balance" data-design-text-token="title-sm">Enforce RLS guardrails on AI tools</p>
+              </button>
+              <button type="button" onclick="selectPreviewTask(&#39;SAF-142: Streamline SSE Copilot responses&#39;)" class="text-left bg-pure-white rounded-sm p-gutter-md border border-light-outline-variant hover:border-light-primary hover:-translate-y-0.5 transition-transform duration-card-hover shadow-sm">
+                <div class="flex items-center justify-between gap-gutter-xs mb-gutter-xs">
+                  <span class="font-label text-label-sm text-muted-brown tabular-nums" data-design-text-token="label-sm">SAF-142</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-yellow-highlight text-espresso font-label text-label-sm" data-design-text-token="label-sm">High</span>
+                </div>
+                <p class="font-headline text-title-sm text-espresso text-balance" data-design-text-token="title-sm">Streamline SSE Copilot responses</p>
+              </button>
+            </div>
+
+            <!-- Mini Column: Shipped -->
+            <div class="bg-golden-sand rounded p-gutter-md border border-light-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-espresso" data-design-text-token="label-md">Done</span>
+                <span class="px-gutter-xs py-0.5 rounded-full bg-pure-white font-label text-label-sm text-espresso tabular-nums" data-design-text-token="label-sm">2</span>
+              </div>
+              <button type="button" onclick="selectPreviewTask(&#39;SAF-138: Multi-tenant workspace schema&#39;)" class="text-left bg-pure-white rounded-sm p-gutter-md border border-light-outline-variant hover:border-light-primary hover:-translate-y-0.5 transition-transform duration-card-hover shadow-sm">
+                <div class="flex items-center justify-between gap-gutter-xs mb-gutter-xs">
+                  <span class="font-label text-label-sm text-muted-brown tabular-nums" data-design-text-token="label-sm">SAF-138</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-caramel-light text-espresso font-label text-label-sm" data-design-text-token="label-sm">Done</span>
+                </div>
+                <p class="font-headline text-title-sm text-espresso text-balance" data-design-text-token="title-sm">Multi-tenant workspace schema</p>
+              </button>
+              <button type="button" onclick="selectPreviewTask(&#39;SAF-140: Google &amp; GitHub OAuth SSO&#39;)" class="text-left bg-pure-white rounded-sm p-gutter-md border border-light-outline-variant hover:border-light-primary hover:-translate-y-0.5 transition-transform duration-card-hover shadow-sm">
+                <div class="flex items-center justify-between gap-gutter-xs mb-gutter-xs">
+                  <span class="font-label text-label-sm text-muted-brown tabular-nums" data-design-text-token="label-sm">SAF-140</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-caramel-light text-espresso font-label text-label-sm" data-design-text-token="label-sm">Done</span>
+                </div>
+                <p class="font-headline text-title-sm text-espresso text-balance" data-design-text-token="title-sm">Google &amp; GitHub OAuth SSO</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Selected Task Banner -->
+          <div id="hero-preview-status" class="bg-mocha-cream rounded-sm px-gutter-md py-gutter-sm border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-espresso" data-design-text-token="body-sm">Click any card above to inspect or triage with AI Copilot.</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-online shrink-0"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Feature Showcase (Tabbed Section) -->
+    <section id="showcase" class="scroll-mt-24 bg-pure-white border border-light-outline-variant rounded-lg p-gutter-xl shadow-lg flex flex-col gap-gutter-xl">
+      <div class="flex flex-wrap items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-primary uppercase tracking-wider" data-design-text-token="label-sm">Interactive Feature Showcase</span>
+          <h2 class="font-headline text-headline-lg text-espresso" data-design-text-token="headline-lg">Every Workflow. One Unified Canvas.</h2>
+        </div>
+
+        <!-- Tabs: 01 Boards, 02 AI Copilot, 03 Checklists, 04 Analytics -->
+        <div role="tablist" aria-label="Feature showcase" class="inline-flex flex-wrap items-center gap-gutter-xs p-gutter-xs rounded-full bg-golden-sand border border-light-outline-variant">
+          <button type="button" role="tab" id="ftab-01" aria-selected="true" onclick="switchShowcase(&#39;01&#39;)" class="ftab px-gutter-md py-gutter-xs rounded-full bg-espresso text-yellow-highlight font-label text-label-lg transition-colors duration-card-hover">
+            <span data-design-text-token="label-lg">01 Boards</span>
+          </button>
+          <button type="button" role="tab" id="ftab-02" aria-selected="false" onclick="switchShowcase(&#39;02&#39;)" class="ftab px-gutter-md py-gutter-xs rounded-full text-muted-brown hover:text-espresso font-label text-label-lg transition-colors duration-card-hover">
+            <span data-design-text-token="label-lg">02 AI Copilot</span>
+          </button>
+          <button type="button" role="tab" id="ftab-03" aria-selected="false" onclick="switchShowcase(&#39;03&#39;)" class="ftab px-gutter-md py-gutter-xs rounded-full text-muted-brown hover:text-espresso font-label text-label-lg transition-colors duration-card-hover">
+            <span data-design-text-token="label-lg">03 Checklists</span>
+          </button>
+          <button type="button" role="tab" id="ftab-04" aria-selected="false" onclick="switchShowcase(&#39;04&#39;)" class="ftab px-gutter-md py-gutter-xs rounded-full text-muted-brown hover:text-espresso font-label text-label-lg transition-colors duration-card-hover">
+            <span data-design-text-token="label-lg">04 Analytics</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Panel 01: Boards -->
+      <div id="fpanel-01" class="grid grid-cols-2 gap-gutter-xl items-center bg-golden-sand rounded-lg p-gutter-xl border border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-md">
+          <span class="inline-flex w-fit px-gutter-md py-0.5 rounded-full bg-yellow-highlight text-espresso font-label text-label-sm" data-design-text-token="label-sm">01 · Multi-View Boards</span>
+          <h3 class="font-headline text-headline-md text-espresso" data-design-text-token="headline-md">Switch effortlessly between Kanban, Table, and Timeline</h3>
+          <p class="font-body text-body-md text-muted-brown text-pretty" data-design-text-token="body-md">Drag tasks across custom sprint columns, mirror cards across linked engineering boards, and filter by assignee or overdue status in real time.</p>
+        </div>
+        <div class="bg-pure-white rounded p-gutter-lg border border-light-outline-variant shadow-sm flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between pb-gutter-sm border-b border-light-outline-variant">
+            <span class="font-headline text-title-sm text-espresso" data-design-text-token="title-sm">Board Summary · Sprint 14</span>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Live Sync</span>
+          </div>
+          <div class="flex items-center justify-between py-gutter-xs">
+            <span class="font-body text-body-sm text-espresso" data-design-text-token="body-sm">To Do · 4 tasks</span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-mocha-cream font-label text-label-sm text-espresso tabular-nums" data-design-text-token="label-sm">25%</span>
+          </div>
+          <div class="flex items-center justify-between py-gutter-xs">
+            <span class="font-body text-body-sm text-espresso" data-design-text-token="body-sm">In Progress · 6 tasks</span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-yellow-highlight font-label text-label-sm text-espresso tabular-nums" data-design-text-token="label-sm">50%</span>
+          </div>
+          <div class="flex items-center justify-between py-gutter-xs">
+            <span class="font-body text-body-sm text-espresso" data-design-text-token="body-sm">Done · 8 tasks</span>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-caramel-light font-label text-label-sm text-espresso tabular-nums" data-design-text-token="label-sm">100%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Panel 02: AI Copilot -->
+      <div id="fpanel-02" hidden class="grid grid-cols-2 gap-gutter-xl items-center bg-golden-sand rounded-lg p-gutter-xl border border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-md">
+          <span class="inline-flex w-fit px-gutter-md py-0.5 rounded-full bg-yellow-highlight text-espresso font-label text-label-sm" data-design-text-token="label-sm">02 · Agentic AI Copilot</span>
+          <h3 class="font-headline text-headline-md text-espresso" data-design-text-token="headline-md">Structured tool-calling with strict RLS guardrails</h3>
+          <p class="font-body text-body-md text-muted-brown text-pretty" data-design-text-token="body-md">Ask the floating Robot Copilot to summarize overdue work, create tasks, or assign owners—every mutation respects workspace role permissions.</p>
+        </div>
+        <div class="bg-pure-white rounded p-gutter-lg border border-light-outline-variant shadow-sm flex flex-col gap-gutter-sm">
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-mocha-cream font-label text-label-sm text-espresso" data-design-text-token="label-sm">Tool: list_overdue_tasks() → 2 found</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-mocha-cream font-label text-label-sm text-espresso" data-design-text-token="label-sm">Tool: add_checklist_item(SAF-149)</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-yellow-highlight font-label text-label-sm text-espresso" data-design-text-token="label-sm">RLS Policy Verified · Admin Role</span>
+        </div>
+      </div>
+
+      <!-- Tab Panel 03: Checklists -->
+      <div id="fpanel-03" hidden class="grid grid-cols-2 gap-gutter-xl items-center bg-golden-sand rounded-lg p-gutter-xl border border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-md">
+          <span class="inline-flex w-fit px-gutter-md py-0.5 rounded-full bg-yellow-highlight text-espresso font-label text-label-sm" data-design-text-token="label-sm">03 · Subtasks &amp; Checklists</span>
+          <h3 class="font-headline text-headline-md text-espresso" data-design-text-token="headline-md">Independent assignees, due dates, and @mentions</h3>
+          <p class="font-body text-body-md text-muted-brown text-pretty" data-design-text-token="body-md">Break complex deliverables into trackable subtasks with rich Markdown specs, file attachments, and instant @username comment notifications.</p>
+        </div>
+        <div class="bg-pure-white rounded p-gutter-lg border border-light-outline-variant shadow-sm flex flex-col gap-gutter-sm">
+          <label class="flex items-center gap-gutter-sm">
+            <input type="checkbox" checked class="rounded-sm text-light-primary focus:ring-light-primary">
+            <span class="font-body text-body-sm text-espresso" data-design-text-token="body-sm">Configure Supabase Auth redirect URLs</span>
+          </label>
+          <label class="flex items-center gap-gutter-sm">
+            <input type="checkbox" checked class="rounded-sm text-light-primary focus:ring-light-primary">
+            <span class="font-body text-body-sm text-espresso" data-design-text-token="body-sm">Verify RBAC invite permissions</span>
+          </label>
+          <label class="flex items-center gap-gutter-sm">
+            <input type="checkbox" class="rounded-sm text-light-primary focus:ring-light-primary">
+            <span class="font-body text-body-sm text-espresso" data-design-text-token="body-sm">Deploy FastAPI SSE streaming endpoint</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Tab Panel 04: Analytics -->
+      <div id="fpanel-04" hidden class="grid grid-cols-2 gap-gutter-xl items-center bg-golden-sand rounded-lg p-gutter-xl border border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-md">
+          <span class="inline-flex w-fit px-gutter-md py-0.5 rounded-full bg-yellow-highlight text-espresso font-label text-label-sm" data-design-text-token="label-sm">04 · Sprint Analytics</span>
+          <h3 class="font-headline text-headline-md text-espresso" data-design-text-token="headline-md">Real-time velocity, blockers, and workload balance</h3>
+          <p class="font-body text-body-md text-muted-brown text-pretty" data-design-text-token="body-md">Spot overloaded teammates before deadlines slip and generate one-click executive status reports straight from your live board state.</p>
+        </div>
+        <div class="bg-pure-white rounded p-gutter-lg border border-light-outline-variant shadow-sm grid grid-cols-2 gap-gutter-md">
+          <div class="bg-mocha-cream rounded-sm p-gutter-md">
+            <span class="font-label text-label-sm text-muted-brown" data-design-text-token="label-sm">Velocity</span>
+            <p class="font-display text-headline-lg text-espresso tabular-nums" data-design-text-token="headline-lg">91%</p>
+          </div>
+          <div class="bg-mocha-cream rounded-sm p-gutter-md">
+            <span class="font-label text-label-sm text-muted-brown" data-design-text-token="label-sm">Cycle Time</span>
+            <p class="font-display text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">1.8d</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Vertical Scrolling Flow: 3-Step Workflow -->
+    <section id="workflows" class="scroll-mt-24 flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-dark-brown uppercase tracking-wider" data-design-text-token="label-sm">How TaskFlow AI Works</span>
+        <h2 class="font-headline text-headline-lg text-espresso" data-design-text-token="headline-lg">Ship Faster in 3 Steps.</h2>
+      </div>
+
+      <div class="grid grid-cols-3 gap-gutter-lg">
+        <article class="bg-pure-white border border-light-outline-variant rounded-lg p-gutter-xl shadow-lg hover:-translate-y-1 hover:shadow-xl transition-transform duration-card-hover flex flex-col gap-gutter-md">
+          <span class="w-9 h-9 rounded-full bg-yellow-highlight text-espresso flex items-center justify-center font-headline text-title-sm tabular-nums" data-design-text-token="title-sm">1</span>
+          <h3 class="font-headline text-headline-md text-espresso" data-design-text-token="headline-md">Structure Your Sprint</h3>
+          <p class="font-body text-body-sm text-muted-brown text-pretty" data-design-text-token="body-sm">Set up multi-tenant boards with custom columns, priority tags, and role-based workspace invites.</p>
+        </article>
+
+        <article class="bg-golden-sand border border-light-outline-variant rounded-lg p-gutter-xl shadow-lg hover:-translate-y-1 hover:shadow-xl transition-transform duration-card-hover flex flex-col gap-gutter-md">
+          <span class="w-9 h-9 rounded-full bg-espresso text-yellow-highlight flex items-center justify-center font-headline text-title-sm tabular-nums" data-design-text-token="title-sm">2</span>
+          <h3 class="font-headline text-headline-md text-espresso" data-design-text-token="headline-md">Triage with AI Copilot</h3>
+          <p class="font-body text-body-sm text-muted-brown text-pretty" data-design-text-token="body-sm">Click the bottom-right Robot assistant to detect overdue blockers, generate subtasks, and balance team load.</p>
+        </article>
+
+        <article class="bg-pure-white border border-light-outline-variant rounded-lg p-gutter-xl shadow-lg hover:-translate-y-1 hover:shadow-xl transition-transform duration-card-hover flex flex-col gap-gutter-md">
+          <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-sm tabular-nums" data-design-text-token="title-sm">3</span>
+          <h3 class="font-headline text-headline-md text-espresso" data-design-text-token="headline-md">Deliver with Confidence</h3>
+          <p class="font-body text-body-sm text-muted-brown text-pretty" data-design-text-token="body-sm">Track audit logs, @mention collaborators, and export instant sprint summaries for stakeholders.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Vertical Scrolling Flash-Cards: Powerful Features -->
+    <section id="features" class="scroll-mt-24 flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-dark-brown uppercase tracking-wider" data-design-text-token="label-sm">Built for High-Velocity Teams</span>
+        <h2 class="font-headline text-headline-lg text-espresso" data-design-text-token="headline-lg">Everything You Need to Execute.</h2>
+      </div>
+
+      <div class="grid grid-cols-3 gap-gutter-lg">
+        <article class="bg-pure-white border border-light-outline-variant rounded-lg p-gutter-xl shadow-lg hover:-translate-y-1 hover:shadow-xl transition-transform duration-card-hover flex flex-col gap-gutter-sm">
+          <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">shield_lock</span>
+          <h3 class="font-headline text-title-sm text-espresso" data-design-text-token="title-sm">Supabase Auth &amp; RBAC</h3>
+          <p class="font-body text-body-sm text-muted-brown text-pretty" data-design-text-token="body-sm">Google and GitHub OAuth SSO with Admin, Member, and Observer permissions enforced at the row level.</p>
+        </article>
+
+        <article class="bg-mocha-cream border border-light-outline-variant rounded-lg p-gutter-xl shadow-lg hover:-translate-y-1 hover:shadow-xl transition-transform duration-card-hover flex flex-col gap-gutter-sm">
+          <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">smart_toy</span>
+          <h3 class="font-headline text-title-sm text-espresso" data-design-text-token="title-sm">Floating Robot Copilot</h3>
+          <p class="font-body text-body-sm text-muted-brown text-pretty" data-design-text-token="body-sm">Always-available AI drawer that reads active board context and executes verified write tools.</p>
+        </article>
+
+        <article class="bg-pure-white border border-light-outline-variant rounded-lg p-gutter-xl shadow-lg hover:-translate-y-1 hover:shadow-xl transition-transform duration-card-hover flex flex-col gap-gutter-sm">
+          <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">search</span>
+          <h3 class="font-headline text-title-sm text-espresso" data-design-text-token="title-sm">Instant Global Filtering</h3>
+          <p class="font-body text-body-sm text-muted-brown text-pretty" data-design-text-token="body-sm">Filter any workspace by assignee, priority level, color-coded label, or overdue date status.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. FAQ Section (Expandable Accordions) -->
+    <section id="faq" class="scroll-mt-24 bg-pure-white border border-light-outline-variant rounded-lg p-gutter-xl shadow-lg flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-primary uppercase tracking-wider" data-design-text-token="label-sm">Questions</span>
+        <h2 class="font-headline text-headline-lg text-espresso" data-design-text-token="headline-lg">Frequently Asked.</h2>
+      </div>
+
+      <div class="flex flex-col divide-y divide-light-outline-variant">
+        <div class="py-gutter-md">
+          <button type="button" onclick="toggleFaq(0)" class="w-full flex items-center justify-between gap-gutter-md text-left">
+            <span class="font-headline text-title-sm text-espresso" data-design-text-token="title-sm">How does TaskFlow AI protect workspace data with Supabase?</span>
+            <span id="faq-icon-0" class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">add</span>
+          </button>
+          <p id="faq-body-0" hidden class="pt-gutter-sm font-body text-body-sm text-muted-brown text-pretty" data-design-text-token="body-sm">
+            Every workspace is isolated with PostgreSQL Row-Level Security (RLS). OAuth SSO via Google or GitHub and role-based access control ensure only authorized Admins and Members can mutate boards.
+          </p>
+        </div>
+
+        <div class="py-gutter-md">
+          <button type="button" onclick="toggleFaq(1)" class="w-full flex items-center justify-between gap-gutter-md text-left">
+            <span class="font-headline text-title-sm text-espresso" data-design-text-token="title-sm">What can the floating Robot AI Copilot execute?</span>
+            <span id="faq-icon-1" class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">add</span>
+          </button>
+          <p id="faq-body-1" hidden class="pt-gutter-sm font-body text-body-sm text-muted-brown text-pretty" data-design-text-token="body-sm">
+            The Copilot runs structured read and write tools including get_board_summary, list_overdue_tasks, create_task, assign_task, and add_checklist_item—all gated by your active user role.
+          </p>
+        </div>
+
+        <div class="py-gutter-md">
+          <button type="button" onclick="toggleFaq(2)" class="w-full flex items-center justify-between gap-gutter-md text-left">
+            <span class="font-headline text-title-sm text-espresso" data-design-text-token="title-sm">Can teams switch between Kanban, Table, and Timeline views?</span>
+            <span id="faq-icon-2" class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">add</span>
+          </button>
+          <p id="faq-body-2" hidden class="pt-gutter-sm font-body text-body-sm text-muted-brown text-pretty" data-design-text-token="body-sm">
+            Yes. Every board supports instant view switching between Kanban columns, spreadsheet tables, sprint timelines, and analytics dashboards without losing filter state.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer with Faizan Toheed Contact Links -->
+    <footer class="flex flex-wrap items-center justify-between gap-gutter-lg pt-gutter-lg border-t border-light-outline-variant text-muted-brown">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-headline text-title-sm text-espresso" data-design-text-token="title-sm">TaskFlow AI</span>
+        <span class="font-body text-body-sm" data-design-text-token="body-sm">A project by Faizan Toheed.</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <a href="mailto:faizantoheed321@gmail.com" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-pure-white border border-light-outline-variant text-espresso hover:border-light-primary transition-colors duration-card-hover font-label text-label-md">
+          <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">mail</span>
+          <span data-design-text-token="label-md">faizantoheed321@gmail.com</span>
+        </a>
+        <a href="https://www.linkedin.com/in/faizan-toheed-120402447/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-espresso text-yellow-highlight hover:bg-dark-brown transition-colors duration-card-hover font-label text-label-md">
+          <span data-design-text-token="label-md">LinkedIn · Faizan Toheed</span>
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">north_east</span>
+        </a>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- 7. AI Copilot Integration: Glassmorphic Drawer + Fixed Bottom-Right Robot Avatar -->
+  <div id="ai-drawer" hidden class="fixed bottom-20 right-6 z-50 w-80 bg-pure-white/95 backdrop-blur-md border border-light-outline-variant rounded-lg shadow-2xl overflow-hidden flex flex-col">
+    <div class="px-gutter-lg py-gutter-md bg-espresso text-cream-soft flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-2 h-2 rounded-full bg-emerald-online animate-pulse-opacity"></span>
+        <span class="font-headline text-title-sm text-yellow-highlight" data-design-text-token="title-sm">TaskFlow AI Copilot</span>
+      </div>
+      <button type="button" onclick="toggleAiDrawer()" aria-label="Close AI Copilot" class="text-toasted-latte hover:text-cream-soft">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div id="ai-messages" class="p-gutter-md flex flex-col gap-gutter-sm max-h-64 overflow-y-auto">
+      <div class="bg-golden-sand rounded-sm p-gutter-md border border-light-outline-variant">
+        <p class="font-body text-body-sm text-espresso text-pretty" data-design-text-token="body-sm">
+          Ready to manage TaskFlow AI boards. Ask me to summarize sprint velocity or create a new task.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-gutter-xs">
+        <button type="button" onclick="sendAiPrompt(&#39;get_board_summary()&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-yellow-highlight text-espresso font-label text-label-sm" data-design-text-token="label-sm">Board summary</button>
+        <button type="button" onclick="sendAiPrompt(&#39;list_overdue_tasks()&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-mocha-cream border border-light-outline-variant text-espresso font-label text-label-sm" data-design-text-token="label-sm">List overdue</button>
+      </div>
+    </div>
+
+    <form onsubmit="handleAiForm(event)" class="p-gutter-md border-t border-light-outline-variant bg-pure-white flex items-center gap-gutter-xs">
+      <input id="ai-input" type="text" placeholder="Run an AI command..." class="flex-1 rounded-sm border border-light-outline-variant bg-skin-cream px-gutter-md py-gutter-xs font-body text-body-sm text-espresso placeholder:text-muted-brown focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+      <button type="submit" aria-label="Send" class="w-8 h-8 rounded-sm bg-light-primary text-light-on-primary hover:bg-dark-brown flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>
+      </button>
+    </form>
+  </div>
+
+  <!-- Fixed Bottom-Right Robot Avatar -->
+  <button type="button" onclick="toggleAiDrawer()" aria-label="Open TaskFlow AI Copilot" class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-espresso text-yellow-highlight border-2 border-amber-gold shadow-xl hover:scale-105 transition-transform duration-card-hover flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="12" y1="3" x2="12" y2="6"></line>
+      <circle cx="12" cy="2.5" r="1" fill="currentColor"></circle>
+      <rect x="5" y="6" width="14" height="12" rx="3"></rect>
+      <circle cx="9.5" cy="11.5" r="1.2" fill="currentColor"></circle>
+      <circle cx="14.5" cy="11.5" r="1.2" fill="currentColor"></circle>
+      <path d="M9.5 15h5"></path>
+      <line x1="3" y1="11" x2="5" y2="11"></line>
+      <line x1="19" y1="11" x2="21" y2="11"></line>
+    </svg>
+    <span class="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-online border-2 border-skin-cream animate-pulse-opacity"></span>
+  </button>
+
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const targetId = this.getAttribute('href');
+        if (targetId && targetId.length > 1) {
+          const target = document.querySelector(targetId);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+
+    function selectPreviewTask(label) {
+      const box = document.getElementById('hero-preview-status');
+      box.querySelector('span').textContent = 'Selected: ' + label;
+    }
+
+    function switchShowcase(id) {
+      ['01', '02', '03', '04'].forEach(k => {
+        document.getElementById('fpanel-' + k).hidden = (k !== id);
+        const tab = document.getElementById('ftab-' + k);
+        if (k === id) {
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('bg-espresso', 'text-yellow-highlight');
+          tab.classList.remove('text-muted-brown');
+        } else {
+          tab.setAttribute('aria-selected', 'false');
+          tab.classList.remove('bg-espresso', 'text-yellow-highlight');
+          tab.classList.add('text-muted-brown');
+        }
+      });
+    }
+
+    function toggleFaq(idx) {
+      const body = document.getElementById('faq-body-' + idx);
+      const icon = document.getElementById('faq-icon-' + idx);
+      const isHidden = body.hidden;
+      body.hidden = !isHidden;
+      icon.textContent = isHidden ? 'remove' : 'add';
+    }
+
+    function toggleAiDrawer() {
+      const drawer = document.getElementById('ai-drawer');
+      drawer.hidden = !drawer.hidden;
+    }
+
+    function openCopilotWithPrompt(text) {
+      document.getElementById('ai-drawer').hidden = false;
+      sendAiPrompt(text);
+    }
+
+    function sendAiPrompt(text) {
+      const feed = document.getElementById('ai-messages');
+      const msg = document.createElement('div');
+      msg.className = 'bg-mocha-cream rounded-sm p-gutter-md border border-light-outline-variant';
+      msg.innerHTML = `<p class="font-body text-body-sm text-espresso">Executed <span class="font-label text-label-sm text-light-primary">${text}</span> — TaskFlow AI workspace synced.</p>`;
+      feed.appendChild(msg);
+    }
+
+    function handleAiForm(e) {
+      e.preventDefault();
+      const input = document.getElementById('ai-input');
+      const val = input.value.trim();
+      if (!val) return;
+      sendAiPrompt(val);
+      input.value = '';
+    }
+  </script>
+
+
+</body></html>

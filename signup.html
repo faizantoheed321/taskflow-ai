@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow AI — Sign Up</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'espresso': '#291811',
+        'espresso-card': '#3A2319',
+        'honeycomb': '#FBBF24',
+        'cream-soft': '#FFFBEB',
+        'skin-cream': '#FDF8F5',
+        'terracotta-sunset': '#DD571C',
+        'sunshine-badge': '#FDE047',
+        'dark-brown': '#3B1E08',
+        'citrus-yellow': '#FEF08A',
+        'toasted-latte': '#EADBC8',
+        'mocha-cream': '#F4ECE1',
+        'amber-gold': '#D97706',
+        'golden-sand': '#F5EBE0',
+        'caramel-light': '#D5CEA3',
+        'caramel-dark': '#8C7A6B',
+        'yellow-highlight': '#FACC15',
+        'emerald-online': '#10B981',
+        'pure-white': '#FFFFFF',
+        'muted-brown': '#6B4F3A',
+        'light-primary': '#B45309',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#FDF8F5',
+        'light-on-surface': '#291811',
+        'light-on-surface-variant': '#6B4F3A',
+        'light-outline': '#8C7A6B',
+        'light-outline-variant': '#D9C3A5',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['34px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['19px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-sm': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'card-hover': '300ms',
+      },
+      transitionDelay: {
+        'card-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-skin-cream to-toasted-latte text-espresso font-body antialiased min-h-[1024px] flex flex-col justify-between p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Minimal Top Brand Row (No App Nav) -->
+  <div class="max-w-5xl w-full mx-auto flex items-center justify-between">
+    <a href="../safura-solutions-landing/SafuraSolutionsApp.html" class="flex items-center gap-gutter-sm">
+      <span class="w-8 h-8 rounded-full bg-espresso text-yellow-highlight flex items-center justify-center shrink-0">
+        <span class="font-headline text-title-sm" data-design-text-token="title-sm">T</span>
+      </span>
+      <span class="font-headline text-headline-md text-espresso" data-design-text-token="headline-md">TaskFlow AI</span>
+    </a>
+    <span class="px-gutter-md py-gutter-xs rounded-full bg-yellow-highlight text-espresso font-label text-label-sm" data-design-text-token="label-sm">Supabase Auth · RLS</span>
+  </div>
+
+  <!-- Centered Single Auth Card -->
+  <main class="w-full max-w-md mx-auto my-gutter-xl">
+    <div class="bg-pure-white border border-light-outline-variant rounded-lg p-gutter-xl shadow-xl flex flex-col gap-gutter-lg">
+
+      <!-- Header & Mode Switch -->
+      <div class="flex flex-col gap-gutter-xs text-center">
+        <h1 id="auth-heading" class="font-headline text-headline-lg text-espresso" data-design-text-token="headline-lg">Create your account</h1>
+        <p id="auth-subheading" class="font-body text-body-sm text-muted-brown text-pretty" data-design-text-token="body-sm">
+          Start managing sprints and AI-triaged tasks in seconds.
+        </p>
+      </div>
+
+      <!-- OAuth SSO Buttons -->
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <button type="button" onclick="handleSso(&#39;Google&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant bg-skin-cream hover:bg-golden-sand transition-colors duration-card-hover font-label text-label-lg text-espresso">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"></path>
+          </svg>
+          <span data-design-text-token="label-lg">Google</span>
+        </button>
+
+        <button type="button" onclick="handleSso(&#39;GitHub&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant bg-skin-cream hover:bg-golden-sand transition-colors duration-card-hover font-label text-label-lg text-espresso">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+          </svg>
+          <span data-design-text-token="label-lg">GitHub</span>
+        </button>
+      </div>
+
+      <!-- Divider -->
+      <div class="flex items-center gap-gutter-md">
+        <span class="flex-1 h-px bg-light-outline-variant"></span>
+        <span class="font-label text-label-sm text-muted-brown" data-design-text-token="label-sm">or continue with email</span>
+        <span class="flex-1 h-px bg-light-outline-variant"></span>
+      </div>
+
+      <!-- Sign Up Form -->
+      <form onsubmit="handleAuthSubmit(event)" class="flex flex-col gap-gutter-md">
+        <label id="field-name" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-espresso" data-design-text-token="label-md">Full name</span>
+          <input type="text" required placeholder="Faizan Toheed" class="w-full rounded-sm border border-light-outline-variant bg-skin-cream px-gutter-md py-gutter-sm font-body text-body-sm text-espresso placeholder:text-muted-brown focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-espresso" data-design-text-token="label-md">Work email</span>
+          <input type="email" required placeholder="faizantoheed321@gmail.com" class="w-full rounded-sm border border-light-outline-variant bg-skin-cream px-gutter-md py-gutter-sm font-body text-body-sm text-espresso placeholder:text-muted-brown focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <label id="field-workspace" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-espresso" data-design-text-token="label-md">Project / Board name</span>
+          <input type="text" placeholder="e.g. Q4 Sprint Board" class="w-full rounded-sm border border-light-outline-variant bg-skin-cream px-gutter-md py-gutter-sm font-body text-body-sm text-espresso placeholder:text-muted-brown focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-espresso" data-design-text-token="label-md">Password</span>
+            <button type="button" id="forgot-link" hidden class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Forgot password?</button>
+          </div>
+          <div class="relative flex items-center">
+            <input id="auth-password" type="password" required minlength="8" placeholder="Minimum 8 characters" class="w-full rounded-sm border border-light-outline-variant bg-skin-cream pl-gutter-md pr-10 py-gutter-sm font-body text-body-sm text-espresso placeholder:text-muted-brown focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <button type="button" onclick="togglePassword()" aria-label="Toggle password visibility" class="absolute right-gutter-sm text-muted-brown hover:text-espresso">
+              <span id="pw-eye" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </label>
+
+        <button type="submit" id="auth-submit-btn" class="mt-gutter-xs w-full py-gutter-md rounded-full bg-light-primary text-light-on-primary hover:bg-dark-brown transition-colors duration-card-hover font-label text-label-lg shadow-md">
+          <span data-design-text-token="label-lg">Create account</span>
+        </button>
+      </form>
+
+      <!-- Feedback Banner -->
+      <div id="auth-feedback" hidden class="bg-golden-sand border border-light-outline-variant rounded-sm p-gutter-md text-center">
+        <span class="font-body text-body-sm text-espresso" data-design-text-token="body-sm">Workspace ready! Opening TaskFlow AI...</span>
+      </div>
+
+      <!-- Mode Toggle -->
+      <div class="text-center pt-gutter-xs border-t border-light-outline-variant">
+        <span id="auth-toggle-prompt" class="font-body text-body-sm text-muted-brown" data-design-text-token="body-sm">Already have an account?</span>
+        <button type="button" id="auth-toggle-btn" onclick="toggleAuthMode()" class="ml-gutter-xs font-label text-label-md text-light-primary hover:underline">
+          <span data-design-text-token="label-md">Sign in</span>
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-gutter-md text-muted-brown">
+    <span class="font-body text-body-sm" data-design-text-token="body-sm">TaskFlow AI — A project by Faizan Toheed</span>
+    <a href="mailto:faizantoheed321@gmail.com" class="font-label text-label-sm text-espresso hover:underline" data-design-text-token="label-sm">faizantoheed321@gmail.com</a>
+  </footer>
+
+  <script>
+    let isSignUp = true;
+
+    function togglePassword() {
+      const input = document.getElementById('auth-password');
+      const eye = document.getElementById('pw-eye');
+      const isPw = input.type === 'password';
+      input.type = isPw ? 'text' : 'password';
+      eye.textContent = isPw ? 'visibility_off' : 'visibility';
+    }
+
+    function toggleAuthMode() {
+      isSignUp = !isSignUp;
+      document.getElementById('field-name').hidden = !isSignUp;
+      document.getElementById('field-workspace').hidden = !isSignUp;
+      document.getElementById('forgot-link').hidden = isSignUp;
+      document.getElementById('auth-heading').textContent = isSignUp ? 'Create your account' : 'Welcome back';
+      document.getElementById('auth-subheading').textContent = isSignUp
+        ? 'Start managing sprints and AI-triaged tasks in seconds.'
+        : 'Sign in to your TaskFlow AI workspace.';
+      document.getElementById('auth-submit-btn').querySelector('span').textContent = isSignUp
+        ? 'Create TaskFlow AI account'
+        : 'Sign in to TaskFlow AI';
+      document.getElementById('auth-toggle-prompt').textContent = isSignUp
+        ? 'Already have an account?'
+        : 'New to TaskFlow AI?';
+      document.getElementById('auth-toggle-btn').querySelector('span').textContent = isSignUp ? 'Sign in' : 'Create account';
+    }
+
+    function handleSso(provider) {
+      const fb = document.getElementById('auth-feedback');
+      fb.querySelector('span').textContent = 'Connecting via ' + provider + ' OAuth SSO...';
+      fb.hidden = false;
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const fb = document.getElementById('auth-feedback');
+      fb.querySelector('span').textContent = isSignUp
+        ? 'Account created! Provisioning your TaskFlow AI workspace...'
+        : 'Signed in! Opening your TaskFlow AI board...';
+      fb.hidden = false;
+    }
+  </script>
+
+
+</body></html>
