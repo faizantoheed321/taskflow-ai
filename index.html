@@ -128,11 +128,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <a href="#faq" class="font-label text-label-lg text-muted-brown hover:text-espresso transition-colors">Pricing</a>
       </nav>
 
-      <div class="flex items-center gap-gutter-sm shrink-0">
-        <a href="signup.html" class="px-gutter-md py-gutter-xs rounded-full font-label text-label-lg text-espresso hover:bg-golden-sand transition-colors">
+      <!-- Dynamic Header Auth State -->
+      <div id="header-auth-area" class="flex items-center gap-gutter-sm shrink-0">
+        <a href="signup.html" id="nav-signin" class="px-gutter-md py-gutter-xs rounded-full font-label text-label-lg text-espresso hover:bg-golden-sand transition-colors">
           Sign in
         </a>
-        <a href="signup.html" class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-dark-brown transition-colors font-label text-label-lg shrink-0">
+        <a href="signup.html" id="nav-start" class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-dark-brown transition-colors font-label text-label-lg shrink-0">
           Start Free
         </a>
       </div>
@@ -240,7 +241,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </main>
 
-  <!-- AI Copilot Integration: Drawer + Fixed Bottom-Right Robot Avatar -->
+  <!-- AI Copilot Integration -->
   <div id="ai-drawer" hidden class="fixed bottom-20 right-6 z-50 w-80 bg-pure-white/95 backdrop-blur-md border border-light-outline-variant rounded-lg shadow-2xl overflow-hidden flex flex-col">
     <div class="px-gutter-lg py-gutter-md bg-espresso text-cream-soft flex items-center justify-between gap-gutter-sm">
       <div class="flex items-center gap-gutter-sm">
@@ -286,6 +287,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     const BACKEND_URL = "http://127.0.0.1:8000";
 
+    // Check auth state on load
+    window.addEventListener('DOMContentLoaded', () => {
+      const token = localStorage.getItem('taskflow_token');
+      const authArea = document.getElementById('header-auth-area');
+      if (token) {
+        authArea.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-amber-gold text-espresso flex items-center justify-center font-bold text-xs">👤</span>
+            <span class="font-label text-label-md text-espresso">Active Workspace</span>
+            <button onclick="signOut()" class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 hover:bg-rose-200 text-xs font-semibold">Sign Out</button>
+          </div>
+        `;
+      }
+    });
+
+    function signOut() {
+      localStorage.removeItem('taskflow_token');
+      window.location.reload();
+    }
+
     function toggleAiDrawer() {
       const drawer = document.getElementById('ai-drawer');
       drawer.hidden = !drawer.hidden;
@@ -299,7 +320,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       const feed = document.getElementById('ai-messages');
       
-      // Append user message
       const userMsg = document.createElement('div');
       userMsg.className = 'bg-pure-white rounded-sm p-gutter-md border border-light-outline-variant ml-4';
       userMsg.innerHTML = `<p class="font-body text-body-sm text-espresso"><b>You:</b> ${prompt}</p>`;
@@ -307,7 +327,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       input.value = '';
       feed.scrollTop = feed.scrollHeight;
 
-      // Append loading indicator
       const loadMsg = document.createElement('div');
       loadMsg.className = 'bg-golden-sand rounded-sm p-gutter-md border border-light-outline-variant mr-4';
       loadMsg.innerHTML = `<p class="font-body text-body-sm text-muted-brown animate-pulse">Thinking & executing tools...</p>`;
