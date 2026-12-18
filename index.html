@@ -290,6 +290,8 @@
       const groupGmail = document.getElementById('group-gmail');
       const groupFullname = document.getElementById('group-fullname');
       const groupConfirmPass = document.getElementById('group-confirmpass');
+      const msg = document.getElementById('auth-message');
+      msg.hidden = true;
 
       if (currentAuthMode === 'signup') {
         title.textContent = "Create Your Account";
@@ -330,25 +332,69 @@
       const username = document.getElementById('auth-username').value.trim();
       const password = document.getElementById('auth-password').value.trim();
 
+      // Retrieve existing users database from localStorage (mock database)
+      let usersDB = JSON.parse(localStorage.getItem('taskflow_users_db') || '{}');
+
       if (currentAuthMode === 'signup') {
+        const gmail = document.getElementById('auth-gmail').value.trim();
+        const fullname = document.getElementById('auth-fullname').value.trim();
         const confirmPass = document.getElementById('auth-confirmpass').value.trim();
+
         if (password !== confirmPass) {
           msg.className = "text-xs font-bold text-center text-rose-600";
           msg.textContent = "Passwords do not match.";
           msg.hidden = false;
           return;
         }
+
+        if (usersDB[username]) {
+          msg.className = "text-xs font-bold text-center text-rose-600";
+          msg.textContent = "Username already exists. Please sign in.";
+          msg.hidden = false;
+          return;
+        }
+
+        // Save user to mock database
+        usersDB[username] = { username, gmail, fullname, password };
+        localStorage.setItem('taskflow_users_db', JSON.stringify(usersDB));
+
+        msg.className = "text-xs font-bold text-center text-emerald-700";
+        msg.textContent = "Account successfully created! Redirecting...";
+        msg.hidden = false;
+
+        localStorage.setItem('taskflow_logged_in', username);
+        setTimeout(() => {
+          closeAuthModal();
+          alert(`Welcome ${username}! Account created and signed in successfully.`);
+        }, 800);
+
+      } else {
+        // Sign In Mode: Check username and password against database
+        if (!usersDB[username]) {
+          msg.className = "text-xs font-bold text-center text-rose-600";
+          msg.textContent = "User does not exist.";
+          msg.hidden = false;
+          return;
+        }
+
+        if (usersDB[username].password !== password) {
+          msg.className = "text-xs font-bold text-center text-rose-600";
+          msg.textContent = "Password is incorrect.";
+          msg.hidden = false;
+          return;
+        }
+
+        // Success
+        msg.className = "text-xs font-bold text-center text-emerald-700";
+        msg.textContent = "Signed in successfully! Redirecting...";
+        msg.hidden = false;
+
+        localStorage.setItem('taskflow_logged_in', username);
+        setTimeout(() => {
+          closeAuthModal();
+          alert(`Welcome back, ${username}! Signed in successfully.`);
+        }, 800);
       }
-
-      msg.className = "text-xs font-bold text-center text-emerald-700";
-      msg.textContent = currentAuthMode === 'signup' ? "Account successfully created! Redirecting..." : "Signed in successfully! Redirecting...";
-      msg.hidden = false;
-
-      localStorage.setItem('taskflow_user', username);
-      setTimeout(() => {
-        closeAuthModal();
-        alert(`Welcome ${username}! You are now signed in.`);
-      }, 800);
     }
   </script>
 
