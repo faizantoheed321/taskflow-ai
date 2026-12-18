@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow AI — Profile &amp; Settings</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #FDF8F5; color: #291811; }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-[#FDF8F5] to-[#EADBC8] min-h-screen flex flex-col">
+
+  <!-- Top Floating Header -->
+  <div class="sticky top-0 z-40 px-6 pt-6">
+    <header class="max-w-6xl mx-auto bg-white/95 border border-[#D9C3A5] rounded-full px-8 py-3 shadow-md flex items-center justify-between gap-6">
+      <a href="index.html" class="flex items-center gap-2 shrink-0">
+        <span class="w-8 h-8 rounded-full bg-[#291811] text-[#FACC15] flex items-center justify-center font-bold text-sm">T</span>
+        <span class="font-bold text-xl text-[#291811]">TaskFlow AI</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="text-sm font-semibold text-[#6B4F3A] hover:text-[#291811] transition-colors">Workspace</a>
+        <a href="profile.html" class="text-sm font-bold text-[#B45309]">Settings &amp; Profile</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <div id="header-user-badge" class="flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5EBE0] border border-[#D9C3A5]">
+          <span class="text-xs">👤</span>
+          <span id="header-username" class="text-xs font-bold text-[#291811]">Loading...</span>
+        </div>
+        <button onclick="handleSignOut()" class="px-4 py-1.5 rounded-full bg-rose-100 text-rose-700 hover:bg-rose-200 text-xs font-semibold transition-colors">
+          Sign Out
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl mx-auto px-6 py-12 flex-1 flex flex-col gap-8 w-full">
+    
+    <div class="flex flex-col gap-2">
+      <h1 class="text-3xl font-extrabold text-[#291811]">Account Settings</h1>
+      <p class="text-sm text-[#6B4F3A]">Manage your profile details, avatar, and account security.</p>
+    </div>
+
+    <div id="toast-msg" class="p-4 rounded-xl text-xs font-bold shadow-sm" hidden></div>
+
+    <!-- Profile Card -->
+    <div class="bg-white border border-[#D9C3A5] rounded-3xl p-8 shadow-xl flex flex-col gap-8">
+      <h2 class="text-xl font-bold text-[#291811] border-b border-[#D9C3A5] pb-4">Profile Information</h2>
+
+      <form onsubmit="handleUpdateProfile(event)" class="flex flex-col gap-6">
+        
+        <!-- Avatar Upload -->
+        <div class="flex items-center gap-6">
+          <div id="avatar-preview" class="w-20 h-20 rounded-full bg-[#F5EBE0] border-2 border-[#D9C3A5] flex items-center justify-center text-2xl font-bold text-[#6B4F3A] overflow-hidden">
+            👤
+          </div>
+          <div class="flex flex-col gap-2">
+            <label class="text-xs font-bold text-[#6B4F3A]">Profile Avatar (Max 2MB, Images only)</label>
+            <input id="avatar-file" type="file" accept="image/*" class="text-xs text-[#6B4F3A] file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#F5EBE0] file:text-[#291811] hover:file:bg-[#EADBC8]">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-bold text-[#6B4F3A]">Full Name</label>
+            <input id="input-fullname" type="text" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309]">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-bold text-[#6B4F3A]">Username</label>
+            <input id="input-username" type="text" required class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309]">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-xs font-bold text-[#6B4F3A]">Bio</label>
+          <textarea id="input-bio" rows="3" placeholder="Tell us a little about yourself..." class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309]"></textarea>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-xs font-bold text-[#6B4F3A]">Email Address (Read-Only)</label>
+          <input id="input-email" type="email" disabled class="rounded-xl border border-[#D9C3A5] bg-[#F5EBE0] px-4 py-3 text-sm text-[#6B4F3A] cursor-not-allowed">
+        </div>
+
+        <div class="flex justify-end">
+          <button type="submit" id="save-profile-btn" class="px-8 py-3 rounded-full bg-[#B45309] text-white hover:bg-[#3B1E08] font-semibold text-sm transition-colors shadow-md">
+            Save Changes
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Security Card -->
+    <div class="bg-white border border-[#D9C3A5] rounded-3xl p-8 shadow-xl flex flex-col gap-6">
+      <h2 class="text-xl font-bold text-[#291811] border-b border-[#D9C3A5] pb-4">Change Password</h2>
+
+      <form onsubmit="handleUpdatePassword(event)" class="flex flex-col gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-bold text-[#6B4F3A]">New Password</label>
+            <input id="new-password" type="password" required placeholder="••••••••" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309]">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-bold text-[#6B4F3A]">Confirm New Password</label>
+            <input id="confirm-password" type="password" required placeholder="••••••••" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309]">
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="submit" class="px-8 py-3 rounded-full bg-[#291811] text-[#FACC15] hover:bg-[#3B1E08] font-semibold text-sm transition-colors shadow-md">
+            Update Password
+          </button>
+        </div>
+      </form>
+    </div>
+
+  </main>
+
+  <footer class="text-center py-8 text-xs text-[#6B4F3A] border-t border-[#D9C3A5]">
+    TaskFlow AI — Full-Stack Project & Task Management App by Faizan Toheed
+  </footer>
+
+  <script>
+    let currentUser = null;
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      if (!window.supabaseClient) {
+        showToast("Supabase client not initialized.", "error");
+        return;
+      }
+
+      const { data: { session }, error } = await window.supabaseClient.auth.getSession();
+      if (!session) {
+        window.location.href = 'signup.html';
+        return;
+      }
+
+      currentUser = session.user;
+      document.getElementById('input-email').value = currentUser.email || '';
+      await loadProfile();
+    });
+
+    async function loadProfile() {
+      try {
+        let { data: profile, error } = await window.supabaseClient
+          .from('profiles')
+          .select('*')
+          .eq('id', currentUser.id)
+          .maybeSingle();
+
+        if (!profile) {
+          // Upsert default profile if missing
+          const defaultUsername = currentUser.user_metadata?.username || currentUser.email.split('@')[0];
+          const defaultFullname = currentUser.user_metadata?.full_name || defaultUsername;
+          
+          const { data: newProf, error: insErr } = await window.supabaseClient
+            .from('profiles')
+            .upsert({ id: currentUser.id, username: defaultUsername, full_name: defaultFullname })
+            .select()
+            .single();
+
+          if (insErr) throw insErr;
+          profile = newProf;
+        }
+
+        document.getElementById('input-username').value = profile.username || '';
+        document.getElementById('input-fullname').value = profile.full_name || '';
+        document.getElementById('input-bio').value = profile.bio || '';
+        document.getElementById('header-username').textContent = profile.username || 'User';
+
+        if (profile.avatar_url) {
+          const avatarDiv = document.getElementById('avatar-preview');
+          avatarDiv.innerHTML = `<img src="${profile.avatar_url}" alt="Avatar" class="w-full h-full object-cover">`;
+        }
+      } catch (err) {
+        showToast("Failed to load profile: " + err.message, "error");
+      }
+    }
+
+    async function handleUpdateProfile(e) {
+      e.preventDefault();
+      const username = document.getElementById('input-username').value.trim().toLowerCase();
+      const fullName = document.getElementById('input-fullname').value.trim();
+      const bio = document.getElementById('input-bio').value.trim();
+      const fileInput = document.getElementById('avatar-file');
+
+      if (username.length < 3 || !/^[a-zA-Z0-9_]+$/.test(username)) {
+        showToast("Username must be at least 3 characters and contain only letters, numbers, or underscores.", "error");
+        return;
+      }
+
+      try {
+        // Check if username is taken by someone else
+        const { data: isAvailable } = await window.supabaseClient.rpc('is_username_available', { input_username: username });
+        
+        // Fetch current username to see if it changed
+        const { data: currentProf } = await window.supabaseClient.from('profiles').select('username').eq('id', currentUser.id).single();
+        if (currentProf && currentProf.username.toLowerCase() !== username && isAvailable === false) {
+          throw new Error("Username is already taken.");
+        }
+
+        let avatarUrl = null;
+
+        // Handle Avatar Upload if file selected
+        if (fileInput.files && fileInput.files.length > 0) {
+          const file = fileInput.files[0];
+          if (file.size > 2 * 1024 * 1024) {
+            throw new Error("Avatar file size must be under 2MB.");
+          }
+          if (!file.type.startsWith('image/')) {
+            throw new Error("Only image files are allowed for avatars.");
+          }
+
+          const fileExt = file.name.split('.').pop();
+          const filePath = `${currentUser.id}/avatar-${Date.now()}.${fileExt}`;
+
+          const { error: uploadError } = await window.supabaseClient.storage
+            .from('avatars')
+            .upload(filePath, file, { upsert: true });
+
+          if (uploadError) throw uploadError;
+
+          const { data: { publicUrl } } = window.supabaseClient.storage
+            .from('avatars')
+            .getPublicUrl(filePath);
+
+          avatarUrl = publicUrl;
+        }
+
+        const updatePayload = {
+          username,
+          full_name: fullName,
+          bio,
+          updated_at: new Date()
+        };
+        if (avatarUrl) updatePayload.avatar_url = avatarUrl;
+
+        const { error: updateError } = await window.supabaseClient
+          .from('profiles')
+          update(updatePayload)
+          .eq('id', currentUser.id);
+
+        if (updateError) throw updateError;
+
+        showToast("Profile updated successfully!", "success");
+        await loadProfile();
+      } catch (err) {
+        showToast(err.message || "Failed to update profile.", "error");
+      }
+    }
+
+    async function handleUpdatePassword(e) {
+      e.preventDefault();
+      const newPass = document.getElementById('new-password').value.trim();
+      const confirmPass = document.getElementById('confirm-password').value.trim();
+
+      if (newPass.length < 8) {
+        showToast("Password must be at least 8 characters long.", "error");
+        return;
+      }
+      if (newPass !== confirmPass) {
+        showToast("New passwords do not match.", "error");
+        return;
+      }
+
+      try {
+        const { error } = await window.supabaseClient.auth.updateUser({ password: newPass });
+        if (error) throw error;
+        showToast("Password updated successfully!", "success");
+        document.getElementById('new-password').value = '';
+        document.getElementById('confirm-password').value = '';
+      } catch (err) {
+        showToast(err.message || "Failed to update password.", "error");
+      }
+    }
+
+    async function handleSignOut() {
+      await window.supabaseClient.auth.signOut();
+      window.location.href = 'signup.html';
+    }
+
+    function showToast(message, type) {
+      const toast = document.getElementById('toast-msg');
+      toast.hidden = false;
+      toast.textContent = message;
+      if (type === 'success') {
+        toast.className = "p-4 rounded-xl text-xs font-bold shadow-sm bg-emerald-50 text-emerald-800 border border-emerald-200";
+      } else {
+        toast.className = "p-4 rounded-xl text-xs font-bold shadow-sm bg-rose-50 text-rose-800 border border-rose-200";
+      }
+      setTimeout(() => { toast.hidden = true; }, 4000);
+    }
+  </script>
+
+</body></html>
