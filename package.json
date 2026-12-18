@@ -1,0 +1,25 @@
+{
+  "name": "taskflow-ai",
+  "version": "1.0.0",
+  "description": "A project management web application paired with an action-capable AI Side-Chat Copilot, built by Faizan Toheed.",
+  "main": "supabase-config.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/faizantoheed321/taskflow-ai.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/faizantoheed321/taskflow-ai/issues"
+  },
+  "homepage": "https://github.com/faizantoheed321/taskflow-ai#readme",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
+    "dotenv": "^18.0.10"
+  }
+}

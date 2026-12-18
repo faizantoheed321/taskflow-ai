@@ -1,8 +1,8 @@
 -- =========================================================================
--- TaskFlow AI - Complete Supabase Backend Setup & Schema
+-- TaskFlow AI - Complete End-to-End Production Database Schema (Idempotent)
 -- =========================================================================
 
--- 1. Enable UUID Extension
+-- 1. Enable Extensions
 create extension if not exists "uuid-ossp";
 
 -- =========================================================================
@@ -12,8 +12,11 @@ create table if not exists public.profiles (
   id uuid references auth.users on delete cascade primary key,
   username text not null,
   full_name text,
+  email text,
   bio text,
   avatar_url text,
+  is_leader boolean default false not null,
+  role text check (role in ('leader', 'member')) default 'member' not null,
   updated_at timestamp with time zone default timezone('utc'::text, now()) not null,
   constraint username_length check (char_length(username) >= 3)
 );
@@ -21,20 +24,22 @@ create table if not exists public.profiles (
 -- Case-insensitive unique index on username
 create unique index if not exists profiles_lower_username_idx on public.profiles (lower(username));
 
--- Enable RLS on profiles
 alter table public.profiles enable row level security;
 
+drop policy if exists "Profiles are viewable by everyone" on public.profiles;
 create policy "Profiles are viewable by everyone" on public.profiles
   for select using (true);
 
+drop policy if exists "Users can insert their own profile" on public.profiles;
 create policy "Users can insert their own profile" on public.profiles
   for insert with check (auth.uid() = id);
 
+drop policy if exists "Users can update their own profile" on public.profiles;
 create policy "Users can update their own profile" on public.profiles
   for update using (auth.uid() = id);
 
 
--- RPC function to check username availability (Security Definer)
+-- RPC: Check username availability
 create or replace function public.is_username_available(input_username text)
 returns boolean
 language plpgsql
@@ -50,7 +55,33 @@ end;
 $$;
 
 
--- Trigger to automatically create profile on sign up
+-- RPC: Search Users for project members
+create or replace function public.search_users(search_query text)
+returns table (
+  id uuid,
+  username text,
+  full_name text,
+  email text,
+  avatar_url text,
+  is_leader boolean
+)
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  return query
+  select p.id, p.username, p.full_name, p.email, p.avatar_url, p.is_leader
+  from public.profiles p
+  where p.username ilike '%' || search_query || '%'
+     or p.full_name ilike '%' || search_query || '%'
+     or p.email ilike '%' || search_query || '%'
+  limit 10;
+end;
+$$;
+
+
+-- Trigger: Auto create/sync profile on auth.users insert
 create or replace function public.handle_new_user()
 returns trigger
 language plpgsql
@@ -59,21 +90,31 @@ as $$
 declare
   v_username text;
   v_fullname text;
+  v_is_leader boolean;
+  v_role text;
 begin
   v_username := coalesce(new.raw_user_meta_data ->> 'username', split_part(new.email, '@', 1));
   v_fullname := coalesce(new.raw_user_meta_data ->> 'full_name', v_username);
+  v_is_leader := coalesce((new.raw_user_meta_data ->> 'is_leader')::boolean, false);
+  v_role := case when v_is_leader then 'leader' else 'member' end;
 
-  insert into public.profiles (id, username, full_name, avatar_url)
+  insert into public.profiles (id, username, full_name, email, avatar_url, is_leader, role)
   values (
     new.id,
     v_username,
     v_fullname,
-    new.raw_user_meta_data ->> 'avatar_url'
+    new.email,
+    new.raw_user_meta_data ->> 'avatar_url',
+    v_is_leader,
+    v_role
   )
   on conflict (id) do update
   set 
     username = excluded.username,
     full_name = excluded.full_name,
+    email = excluded.email,
+    is_leader = excluded.is_leader,
+    role = excluded.role,
     updated_at = now();
 
   return new;
@@ -93,41 +134,103 @@ insert into storage.buckets (id, name, public)
 values ('avatars', 'avatars', true)
 on conflict (id) do update set public = true;
 
--- Storage RLS Policies for avatars bucket
 drop policy if exists "Avatar images are publicly accessible" on storage.objects;
 create policy "Avatar images are publicly accessible" on storage.objects
   for select using (bucket_id = 'avatars');
 
 drop policy if exists "Users can upload their own avatar" on storage.objects;
 create policy "Users can upload their own avatar" on storage.objects
-  for insert with check (
-    bucket_id = 'avatars' 
-    and auth.uid()::text = (storage.foldername(name))[1]
-  );
+  for insert with check (bucket_id = 'avatars' and auth.uid()::text = (storage.foldername(name))[1]);
 
 drop policy if exists "Users can update their own avatar" on storage.objects;
 create policy "Users can update their own avatar" on storage.objects
-  for update using (
-    bucket_id = 'avatars' 
-    and auth.uid()::text = (storage.foldername(name))[1]
-  );
+  for update using (bucket_id = 'avatars' and auth.uid()::text = (storage.foldername(name))[1]);
 
 drop policy if exists "Users can delete their own avatar" on storage.objects;
 create policy "Users can delete their own avatar" on storage.objects
+  for delete using (bucket_id = 'avatars' and auth.uid()::text = (storage.foldername(name))[1]);
+
+
+-- =========================================================================
+-- 4. Projects & Project Members Tables
+-- =========================================================================
+create table if not exists public.projects (
+  id uuid default uuid_generate_v4() primary key,
+  title text not null,
+  description text,
+  owner_id uuid references public.profiles(id) on delete cascade not null,
+  status text check (status in ('active', 'completed')) default 'active' not null,
+  created_at timestamp with time zone default timezone('utc'::text, now()) not null,
+  updated_at timestamp with time zone default timezone('utc'::text, now()) not null
+);
+
+alter table public.projects enable row level security;
+
+create table if not exists public.project_members (
+  id uuid default uuid_generate_v4() primary key,
+  project_id uuid references public.projects(id) on delete cascade not null,
+  user_id uuid references public.profiles(id) on delete cascade not null,
+  role text check (role in ('leader', 'member')) default 'member' not null,
+  invite_status text check (invite_status in ('accepted')) default 'accepted' not null,
+  joined_at timestamp with time zone default timezone('utc'::text, now()) not null,
+  unique(project_id, user_id)
+);
+
+alter table public.project_members enable row level security;
+
+-- Projects RLS
+drop policy if exists "Users can view projects they own or belong to" on public.projects;
+create policy "Users can view projects they own or belong to" on public.projects
+  for select using (
+    owner_id = auth.uid() or 
+    exists (select 1 from public.project_members pm where pm.project_id = projects.id and pm.user_id = auth.uid())
+  );
+
+drop policy if exists "Leaders can create projects" on public.projects;
+create policy "Leaders can create projects" on public.projects
+  for insert with check (
+    owner_id = auth.uid() and 
+    exists (select 1 from public.profiles p where p.id = auth.uid() and p.is_leader = true)
+  );
+
+drop policy if exists "Project owners can update their projects" on public.projects;
+create policy "Project owners can update their projects" on public.projects
+  for update using (owner_id = auth.uid());
+
+drop policy if exists "Project owners can delete their projects" on public.projects;
+create policy "Project owners can delete their projects" on public.projects
+  for delete using (owner_id = auth.uid());
+
+-- Project Members RLS
+drop policy if exists "Members can view project members" on public.project_members;
+create policy "Members can view project members" on public.project_members
+  for select using (
+    exists (select 1 from public.projects pr where pr.id = project_members.project_id and (pr.owner_id = auth.uid() or exists (select 1 from public.project_members m where m.project_id = pr.id and m.user_id = auth.uid())))
+  );
+
+drop policy if exists "Project owners can add members" on public.project_members;
+create policy "Project owners can add members" on public.project_members
+  for insert with check (
+    exists (select 1 from public.projects pr where pr.id = project_id and pr.owner_id = auth.uid())
+  );
+
+drop policy if exists "Project owners can remove members" on public.project_members;
+create policy "Project owners can remove members" on public.project_members
   for delete using (
-    bucket_id = 'avatars' 
-    and auth.uid()::text = (storage.foldername(name))[1]
+    exists (select 1 from public.projects pr where pr.id = project_id and pr.owner_id = auth.uid())
   );
 
 
 -- =========================================================================
--- 4. Tasks Table & AI Messages Table
+-- 5. Tasks & AI Messages Tables
 -- =========================================================================
 create table if not exists public.tasks (
   id uuid default uuid_generate_v4() primary key,
-  user_id uuid references auth.users(id) on delete cascade not null,
+  project_id uuid references public.projects(id) on delete cascade not null,
   title text not null,
   description text,
+  assignee_id uuid references public.profiles(id) on delete set null,
+  created_by uuid references public.profiles(id) on delete cascade not null,
   status text check (status in ('todo', 'in_progress', 'done')) default 'todo' not null,
   priority text check (priority in ('low', 'medium', 'high', 'urgent')) default 'medium' not null,
   due_date timestamp with time zone,
@@ -137,22 +240,36 @@ create table if not exists public.tasks (
 
 alter table public.tasks enable row level security;
 
-create policy "Users can view their own tasks" on public.tasks
-  for select using (auth.uid() = user_id);
+drop policy if exists "Project members can view tasks" on public.tasks;
+create policy "Project members can view tasks" on public.tasks
+  for select using (
+    exists (select 1 from public.projects pr where pr.id = tasks.project_id and (pr.owner_id = auth.uid() or exists (select 1 from public.project_members pm where pm.project_id = pr.id and pm.user_id = auth.uid())))
+  );
 
-create policy "Users can create their own tasks" on public.tasks
-  for insert with check (auth.uid() = user_id);
+drop policy if exists "Leaders can create tasks" on public.tasks;
+create policy "Leaders can create tasks" on public.tasks
+  for insert with check (
+    exists (select 1 from public.projects pr where pr.id = project_id and pr.owner_id = auth.uid())
+  );
 
-create policy "Users can update their own tasks" on public.tasks
-  for update using (auth.uid() = user_id);
+drop policy if exists "Leaders or assignees can update tasks" on public.tasks;
+create policy "Leaders or assignees can update tasks" on public.tasks
+  for update using (
+    exists (select 1 from public.projects pr where pr.id = tasks.project_id and pr.owner_id = auth.uid()) or
+    assignee_id = auth.uid()
+  );
 
-create policy "Users can delete their own tasks" on public.tasks
-  for delete using (auth.uid() = user_id);
+drop policy if exists "Leaders can delete tasks" on public.tasks;
+create policy "Leaders can delete tasks" on public.tasks
+  for delete using (
+    exists (select 1 from public.projects pr where pr.id = tasks.project_id and pr.owner_id = auth.uid())
+  );
 
 
 create table if not exists public.ai_messages (
   id uuid default uuid_generate_v4() primary key,
-  user_id uuid references auth.users(id) on delete cascade not null,
+  user_id uuid references public.profiles(id) on delete cascade not null,
+  project_id uuid references public.projects(id) on delete cascade,
   role text check (role in ('user', 'assistant')) not null,
   content text not null,
   created_at timestamp with time zone default timezone('utc'::text, now()) not null
@@ -160,8 +277,10 @@ create table if not exists public.ai_messages (
 
 alter table public.ai_messages enable row level security;
 
+drop policy if exists "Users can view their own ai messages" on public.ai_messages;
 create policy "Users can view their own ai messages" on public.ai_messages
   for select using (auth.uid() = user_id);
 
+drop policy if exists "Users can create their own ai messages" on public.ai_messages;
 create policy "Users can create their own ai messages" on public.ai_messages
   for insert with check (auth.uid() = user_id);

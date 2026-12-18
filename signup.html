@@ -6,7 +6,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     body { font-family: 'Inter', sans-serif; background-color: #FDF8F5; color: #291811; }
     h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
@@ -38,26 +37,39 @@
       <!-- Full Name (Sign Up only) -->
       <div id="field-fullname" class="flex flex-col gap-1.5" hidden>
         <label class="text-xs font-bold text-[#6B4F3A]">Full Name</label>
-        <input id="input-fullname" type="text" placeholder="Faizan Toheed" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309] focus:ring-1 focus:ring-[#B45309]">
+        <input id="input-fullname" type="text" placeholder="Faizan Toheed" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309]">
       </div>
 
       <!-- Username (Sign Up only) -->
       <div id="field-username" class="flex flex-col gap-1.5" hidden>
         <label class="text-xs font-bold text-[#6B4F3A]">Username (min 3 chars)</label>
-        <input id="input-username" type="text" placeholder="faizantoheed" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309] focus:ring-1 focus:ring-[#B45309]">
+        <input id="input-username" type="text" placeholder="faizantoheed" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309]">
+      </div>
+
+      <!-- Leader Role Selector (Sign Up only) -->
+      <div id="field-role" class="flex flex-col gap-1.5" hidden>
+        <label class="text-xs font-bold text-[#6B4F3A]">Are you a Project Leader?</label>
+        <div class="flex gap-4 pt-1">
+          <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+            <input type="radio" name="is_leader" value="true" class="text-[#B45309] focus:ring-[#B45309]"> Yes (Leader)
+          </label>
+          <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+            <input type="radio" name="is_leader" value="false" checked class="text-[#B45309] focus:ring-[#B45309]"> No (Member)
+          </label>
+        </div>
       </div>
 
       <!-- Email (Both) -->
       <div class="flex flex-col gap-1.5">
         <label class="text-xs font-bold text-[#6B4F3A]">Email Address</label>
-        <input id="input-email" type="email" required placeholder="name@company.com" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309] focus:ring-1 focus:ring-[#B45309]">
+        <input id="input-email" type="email" required placeholder="name@company.com" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309]">
       </div>
 
       <!-- Password (Both) -->
       <div class="flex flex-col gap-1.5 relative">
         <label class="text-xs font-bold text-[#6B4F3A]">Password</label>
         <div class="relative">
-          <input id="input-password" type="password" required placeholder="••••••••" class="w-full rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309] focus:ring-1 focus:ring-[#B45309]">
+          <input id="input-password" type="password" required placeholder="••••••••" class="w-full rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309]">
           <button type="button" onclick="togglePassword()" class="absolute right-3 top-3.5 text-xs text-[#6B4F3A] font-semibold">Show</button>
         </div>
       </div>
@@ -65,7 +77,7 @@
       <!-- Confirm Password (Sign Up only) -->
       <div id="field-confirmpass" class="flex flex-col gap-1.5" hidden>
         <label class="text-xs font-bold text-[#6B4F3A]">Confirm Password</label>
-        <input id="input-confirmpass" type="password" placeholder="••••••••" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309] focus:ring-1 focus:ring-[#B45309]">
+        <input id="input-confirmpass" type="password" placeholder="••••••••" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309]">
       </div>
 
       <div id="form-msg" class="text-xs font-bold text-center" hidden></div>
@@ -88,15 +100,12 @@
   </footer>
 
   <script>
-    let currentMode = 'signin'; // 'signin' or 'signup'
+    let currentMode = 'signin';
 
     window.addEventListener('DOMContentLoaded', async () => {
-      // If already logged in, redirect to index
       if (window.supabaseClient) {
         const { data: { session } } = await window.supabaseClient.auth.getSession();
-        if (session) {
-          window.location.href = 'index.html';
-        }
+        if (session) { window.location.href = 'index.html'; }
       }
     });
 
@@ -110,6 +119,7 @@
 
       const fieldFullname = document.getElementById('field-fullname');
       const fieldUsername = document.getElementById('field-username');
+      const fieldRole = document.getElementById('field-role');
       const fieldConfirmPass = document.getElementById('field-confirmpass');
       const msg = document.getElementById('form-msg');
       msg.hidden = true;
@@ -124,6 +134,7 @@
 
         fieldFullname.hidden = false;
         fieldUsername.hidden = false;
+        fieldRole.hidden = false;
         fieldConfirmPass.hidden = false;
         document.getElementById('input-fullname').required = true;
         document.getElementById('input-username').required = true;
@@ -138,6 +149,7 @@
 
         fieldFullname.hidden = true;
         fieldUsername.hidden = true;
+        fieldRole.hidden = true;
         fieldConfirmPass.hidden = true;
         document.getElementById('input-fullname').required = false;
         document.getElementById('input-username').required = false;
@@ -158,18 +170,12 @@
       const email = document.getElementById('input-email').value.trim();
       const password = document.getElementById('input-password').value.trim();
 
-      if (!window.supabaseClient) {
-        msg.className = "text-xs font-bold text-center text-rose-600";
-        msg.textContent = "Supabase client not loaded.";
-        msg.hidden = false;
-        return;
-      }
-
       try {
         if (currentMode === 'signup') {
           const fullName = document.getElementById('input-fullname').value.trim();
           const username = document.getElementById('input-username').value.trim().toLowerCase();
           const confirmPass = document.getElementById('input-confirmpass').value.trim();
+          const isLeader = document.querySelector('input[name="is_leader"]:checked').value === 'true';
 
           if (username.length < 3 || !/^[a-zA-Z0-9_]+$/.test(username)) {
             throw new Error("Username must be at least 3 characters and contain only letters, numbers, or underscores.");
@@ -181,22 +187,14 @@
             throw new Error("Passwords do not match.");
           }
 
-          // Check username availability via RPC
-          const { data: isAvailable, error: rpcError } = await window.supabaseClient.rpc('is_username_available', { input_username: username });
-          if (rpcError) {
-            console.warn("RPC check warning:", rpcError);
-          } else if (isAvailable === false) {
-            throw new Error("Username is already taken.");
-          }
-
-          // Sign up with Supabase Auth
           const { data, error } = await window.supabaseClient.auth.signUp({
             email,
             password,
             options: {
               data: {
                 username: username,
-                full_name: fullName
+                full_name: fullName,
+                is_leader: isLeader
               }
             }
           });
@@ -209,7 +207,6 @@
           setTimeout(() => { window.location.href = 'index.html'; }, 1000);
 
         } else {
-          // Sign In
           const { data, error } = await window.supabaseClient.auth.signInWithPassword({ email, password });
           if (error) throw error;
 
