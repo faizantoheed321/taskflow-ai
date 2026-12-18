@@ -2,39 +2,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TaskFlow AI — Project &amp; Task Management App</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     html { scroll-behavior: smooth; }
-    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
-    [hidden] { display: none !important; }
+    body { font-family: 'Inter', sans-serif; background-color: #FDF8F5; color: #291811; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Plus Jakarta Sans', sans-serif; }
   </style>
 </head>
-<body class="bg-gradient-to-b from-skin-cream to-toasted-latte text-espresso font-body antialiased min-h-[1024px]">
+<body class="bg-gradient-to-b from-[#FDF8F5] to-[#EADBC8] min-h-screen flex flex-col">
 
   <!-- Top Floating Header -->
-  <div class="sticky top-0 z-40 px-gutter-xl pt-gutter-lg">
-    <header class="max-w-6xl mx-auto bg-pure-white/95 border border-light-outline-variant rounded-full px-gutter-xl py-gutter-sm shadow-md flex items-center justify-between gap-gutter-lg">
-      <a href="#top" class="flex items-center gap-gutter-sm shrink-0">
-        <span class="w-8 h-8 rounded-full bg-espresso text-yellow-highlight flex items-center justify-center shrink-0">
-          <span class="font-headline text-title-sm">T</span>
-        </span>
-        <span class="font-headline text-headline-md text-espresso">TaskFlow AI</span>
+  <div class="sticky top-0 z-40 px-6 pt-6">
+    <header class="max-w-6xl mx-auto bg-white/95 border border-[#D9C3A5] rounded-full px-8 py-3 shadow-md flex items-center justify-between gap-6">
+      <a href="#top" class="flex items-center gap-2 shrink-0">
+        <span class="w-8 h-8 rounded-full bg-[#291811] text-[#FACC15] flex items-center justify-center font-bold text-sm">T</span>
+        <span class="font-bold text-xl text-[#291811]">TaskFlow AI</span>
       </a>
 
-      <nav aria-label="Primary" class="flex items-center gap-gutter-xl">
-        <a href="#features" class="font-label text-label-lg text-muted-brown hover:text-espresso transition-colors">Features</a>
-        <a href="#workflows" class="font-label text-label-lg text-muted-brown hover:text-espresso transition-colors">Workflows</a>
-        <a href="#showcase" class="font-label text-label-lg text-muted-brown hover:text-espresso transition-colors">AI Copilot</a>
-        <a href="#faq" class="font-label text-label-lg text-muted-brown hover:text-espresso transition-colors">Pricing</a>
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#features" class="text-sm font-semibold text-[#6B4F3A] hover:text-[#291811] transition-colors">Features</a>
+        <a href="#workflows" class="text-sm font-semibold text-[#6B4F3A] hover:text-[#291811] transition-colors">Workflows</a>
+        <a href="#showcase" class="text-sm font-semibold text-[#6B4F3A] hover:text-[#291811] transition-colors">AI Copilot</a>
+        <a href="#faq" class="text-sm font-semibold text-[#6B4F3A] hover:text-[#291811] transition-colors">Pricing</a>
       </nav>
 
-      <div class="flex items-center gap-gutter-sm shrink-0">
-        <button type="button" onclick="openAuthModal('signin')" class="px-gutter-md py-gutter-xs rounded-full font-label text-label-lg text-espresso hover:bg-golden-sand transition-colors">
+      <div class="flex items-center gap-3 shrink-0">
+        <button type="button" onclick="openAuthModal('signin')" class="px-5 py-2 rounded-full font-semibold text-sm text-[#291811] hover:bg-[#F5EBE0] transition-colors">
           Sign in
         </button>
-        <button type="button" onclick="openAuthModal('signup')" class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-dark-brown transition-colors font-label text-label-lg shrink-0">
+        <button type="button" onclick="openAuthModal('signup')" class="px-6 py-2 rounded-full bg-[#B45309] text-white hover:bg-[#3B1E08] transition-colors font-semibold text-sm shadow-md">
           Start Free
         </button>
       </div>
@@ -42,231 +40,220 @@
   </div>
 
   <!-- Main Container -->
-  <main id="top" class="max-w-6xl mx-auto px-gutter-xl pt-section pb-24 flex flex-col gap-section">
+  <main id="top" class="max-w-6xl mx-auto px-6 pt-12 pb-24 flex flex-col gap-20 w-full">
 
     <!-- Hero Section -->
-    <section class="grid grid-cols-12 gap-gutter-xl items-center py-gutter-lg">
-      <div class="col-span-6 flex flex-col gap-gutter-lg items-start">
-        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-yellow-highlight text-espresso font-label text-label-sm">
-          <span>AI-Native Project Workspace</span>
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+      <div class="md:col-span-6 flex flex-col gap-6 items-start">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FEF08A] text-[#291811] text-xs font-bold uppercase tracking-wider">
+          AI-Native Project Workspace
         </span>
-        <h1 class="font-display text-display-md text-espresso text-balance tracking-tight">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-[#291811] tracking-tight leading-tight">
           MANAGE PROJECTS FASTER. SMARTER.
         </h1>
-        <p class="font-body text-body-md text-muted-brown text-pretty max-w-prose">
+        <p class="text-base text-[#6B4F3A] leading-relaxed">
           Organize sprints, track subtasks, and ship on schedule with TaskFlow AI. Real-time Kanban boards paired with an agentic AI Copilot that triages blockers in seconds.
         </p>
-        <div class="flex items-center gap-gutter-md pt-gutter-xs">
-          <button type="button" onclick="openAuthModal('signup')" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary hover:bg-dark-brown shadow-md transition-colors font-label text-label-lg">
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <button type="button" onclick="openAuthModal('signup')" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#B45309] text-white hover:bg-[#3B1E08] shadow-lg transition-all font-semibold text-sm">
             <span>Launch Workspace</span>
             <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
           </button>
-          <a href="#workflows" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-pure-white text-espresso border border-light-outline-variant hover:bg-golden-sand transition-colors font-label text-label-lg">
+          <a href="#workflows" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white text-[#291811] border border-[#D9C3A5] hover:bg-[#F5EBE0] transition-all font-semibold text-sm">
             <span>Explore Workflows</span>
           </a>
         </div>
-      </div>
-
-      <!-- Right Side: Interactive Kanban Preview Widget -->
-      <div class="col-span-6">
-        <div class="bg-pure-white border border-light-outline-variant rounded-lg p-gutter-xl shadow-xl flex flex-col gap-gutter-lg">
-          <div class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
-            <div class="flex items-center gap-gutter-sm">
-              <span class="w-3 h-3 rounded-full bg-terracotta-sunset"></span>
-              <span class="font-headline text-title-sm text-espresso">Q4 Platform Launch</span>
-            </div>
-            <span class="px-gutter-sm py-0.5 rounded-full bg-yellow-highlight text-espresso font-label text-label-sm tabular-nums">91% Velocity</span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-gutter-md">
-            <div class="bg-golden-sand rounded p-gutter-md border border-light-outline-variant flex flex-col gap-gutter-sm">
-              <div class="flex items-center justify-between">
-                <span class="font-label text-label-md text-espresso">In Progress</span>
-                <span class="px-gutter-xs py-0.5 rounded-full bg-pure-white font-label text-label-sm text-espresso tabular-nums">2</span>
-              </div>
-              <div class="text-left bg-pure-white rounded-sm p-gutter-md border border-light-outline-variant shadow-sm">
-                <div class="flex items-center justify-between gap-gutter-xs mb-gutter-xs">
-                  <span class="font-label text-label-sm text-muted-brown tabular-nums">SAF-149</span>
-                  <span class="px-gutter-sm py-0.5 rounded-full bg-espresso text-yellow-highlight font-label text-label-sm">Urgent</span>
-                </div>
-                <p class="font-headline text-title-sm text-espresso">Enforce RLS guardrails on AI tools</p>
-              </div>
-            </div>
-
-            <div class="bg-golden-sand rounded p-gutter-md border border-light-outline-variant flex flex-col gap-gutter-sm">
-              <div class="flex items-center justify-between">
-                <span class="font-label text-label-md text-espresso">Done</span>
-                <span class="px-gutter-xs py-0.5 rounded-full bg-pure-white font-label text-label-sm text-espresso tabular-nums">2</span>
-              </div>
-              <div class="text-left bg-pure-white rounded-sm p-gutter-md border border-light-outline-variant shadow-sm">
-                <div class="flex items-center justify-between gap-gutter-xs mb-gutter-xs">
-                  <span class="font-label text-label-sm text-muted-brown tabular-nums">SAF-138</span>
-                  <span class="px-gutter-sm py-0.5 rounded-full bg-caramel-light text-espresso font-label text-label-sm">Done</span>
-                </div>
-                <p class="font-headline text-title-sm text-espresso">Multi-tenant workspace schema</p>
-              </div>
-            </div>
-          </div>
+        <div class="flex items-center gap-6 pt-4 text-xs font-semibold text-[#6B4F3A]">
+          <span>99.9% Uptime</span>
+          <span class="w-1 h-1 rounded-full bg-[#8C7A6B]"></span>
+          <span>Safura Database Secured</span>
+          <span class="w-1 h-1 rounded-full bg-[#8C7A6B]"></span>
+          <span>Live AI Tool Calling</span>
         </div>
       </div>
-    </section>
 
-    <!-- Feature Showcase -->
-    <section id="showcase" class="scroll-mt-24 bg-pure-white border border-light-outline-variant rounded-lg p-gutter-xl shadow-lg flex flex-col gap-gutter-xl">
-      <div class="flex flex-wrap items-end justify-between gap-gutter-lg">
-        <div class="flex flex-col gap-gutter-xs">
-          <span class="font-label text-label-sm text-light-primary uppercase tracking-wider">Interactive Feature Showcase</span>
-          <h2 class="font-headline text-headline-lg text-espresso">Every Workflow. One Unified Canvas.</h2>
+      <!-- Right Side: Kanban Preview Widget -->
+      <div class="md:col-span-6">
+        <div class="bg-white border border-[#D9C3A5] rounded-3xl p-6 shadow-2xl flex flex-col gap-6">
+          <div class="flex items-center justify-between pb-4 border-b border-[#D9C3A5]">
+            <div class="flex items-center gap-3">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#DD571C]"></span>
+              <span class="font-bold text-base text-[#291811]">Q4 Platform Launch</span>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-[#FEF08A] text-[#291811] text-xs font-bold">91% Velocity</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-[#F5EBE0] rounded-2xl p-4 border border-[#D9C3A5] flex flex-col gap-3">
+              <div class="flex items-center justify-between text-xs font-bold text-[#291811]">
+                <span>In Progress</span>
+                <span class="px-2 py-0.5 rounded-full bg-white">2</span>
+              </div>
+              <div class="bg-white rounded-xl p-3 border border-[#D9C3A5] shadow-sm">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[10px] font-semibold text-[#6B4F3A]">SAF-149</span>
+                  <span class="px-2 py-0.5 rounded bg-[#291811] text-[#FEF08A] text-[10px] font-bold">Urgent</span>
+                </div>
+                <p class="text-xs font-bold text-[#291811]">Enforce RLS guardrails on AI tools</p>
+              </div>
+            </div>
+
+            <div class="bg-[#F5EBE0] rounded-2xl p-4 border border-[#D9C3A5] flex flex-col gap-3">
+              <div class="flex items-center justify-between text-xs font-bold text-[#291811]">
+                <span>Done</span>
+                <span class="px-2 py-0.5 rounded-full bg-white">2</span>
+              </div>
+              <div class="bg-white rounded-xl p-3 border border-[#D9C3A5] shadow-sm">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[10px] font-semibold text-[#6B4F3A]">SAF-138</span>
+                  <span class="px-2 py-0.5 rounded bg-[#D5CEA3] text-[#291811] text-[10px] font-bold">Done</span>
+                </div>
+                <p class="text-xs font-bold text-[#291811]">Multi-tenant workspace schema</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Workflows -->
-    <section id="workflows" class="scroll-mt-24 flex flex-col gap-gutter-lg">
-      <div class="flex flex-col gap-gutter-xs">
-        <span class="font-label text-label-sm text-dark-brown uppercase tracking-wider">How TaskFlow AI Works</span>
-        <h2 class="font-headline text-headline-lg text-espresso">Ship Faster in 3 Steps.</h2>
+    <section id="workflows" class="scroll-mt-24 flex flex-col gap-8">
+      <div class="flex flex-col gap-2">
+        <span class="text-xs font-bold text-[#B45309] uppercase tracking-wider">How TaskFlow AI Works</span>
+        <h2 class="text-3xl font-extrabold text-[#291811]">Ship Faster in 3 Steps.</h2>
       </div>
-      <div class="grid grid-cols-3 gap-gutter-lg">
-        <article class="bg-pure-white border border-light-outline-variant rounded-lg p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
-          <span class="w-9 h-9 rounded-full bg-yellow-highlight text-espresso flex items-center justify-center font-headline text-title-sm">1</span>
-          <h3 class="font-headline text-headline-md text-espresso">Structure Your Sprint</h3>
-          <p class="font-body text-body-sm text-muted-brown">Set up multi-tenant boards with custom columns, priority tags, and role-based workspace invites.</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="bg-white border border-[#D9C3A5] rounded-3xl p-8 shadow-xl flex flex-col gap-4">
+          <span class="w-10 h-10 rounded-full bg-[#FEF08A] text-[#291811] flex items-center justify-center font-bold text-base">1</span>
+          <h3 class="text-lg font-bold text-[#291811]">Structure Your Sprint</h3>
+          <p class="text-sm text-[#6B4F3A] leading-relaxed">Set up multi-tenant boards with custom columns, priority tags, and role-based workspace invites.</p>
         </article>
-        <article class="bg-golden-sand border border-light-outline-variant rounded-lg p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
-          <span class="w-9 h-9 rounded-full bg-espresso text-yellow-highlight flex items-center justify-center font-headline text-title-sm">2</span>
-          <h3 class="font-headline text-headline-md text-espresso">Triage with AI Copilot</h3>
-          <p class="font-body text-body-sm text-muted-brown">Click the bottom-right Robot assistant to detect overdue blockers, generate subtasks, and balance team load.</p>
+        <article class="bg-[#F5EBE0] border border-[#D9C3A5] rounded-3xl p-8 shadow-xl flex flex-col gap-4">
+          <span class="w-10 h-10 rounded-full bg-[#291811] text-[#FEF08A] flex items-center justify-center font-bold text-base">2</span>
+          <h3 class="text-lg font-bold text-[#291811]">Triage with AI Copilot</h3>
+          <p class="text-sm text-[#6B4F3A] leading-relaxed">Click the bottom-right Robot assistant to detect overdue blockers, generate subtasks, and balance team load.</p>
         </article>
-        <article class="bg-pure-white border border-light-outline-variant rounded-lg p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
-          <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-sm">3</span>
-          <h3 class="font-headline text-headline-md text-espresso">Deliver with Confidence</h3>
-          <p class="font-body text-body-sm text-muted-brown">Track audit logs, @mention collaborators, and export instant sprint summaries for stakeholders.</p>
+        <article class="bg-white border border-[#D9C3A5] rounded-3xl p-8 shadow-xl flex flex-col gap-4">
+          <span class="w-10 h-10 rounded-full bg-[#B45309] text-white flex items-center justify-center font-bold text-base">3</span>
+          <h3 class="text-lg font-bold text-[#291811]">Deliver with Confidence</h3>
+          <p class="text-sm text-[#6B4F3A] leading-relaxed">Track audit logs, @mention collaborators, and export instant sprint summaries for stakeholders.</p>
         </article>
       </div>
     </section>
 
     <!-- Features -->
-    <section id="features" class="scroll-mt-24 flex flex-col gap-gutter-lg">
-      <div class="flex flex-col gap-gutter-xs">
-        <span class="font-label text-label-sm text-dark-brown uppercase tracking-wider">Built for High-Velocity Teams</span>
-        <h2 class="font-headline text-headline-lg text-espresso">Everything You Need to Execute.</h2>
+    <section id="features" class="scroll-mt-24 flex flex-col gap-8">
+      <div class="flex flex-col gap-2">
+        <span class="text-xs font-bold text-[#B45309] uppercase tracking-wider">Built for High-Velocity Teams</span>
+        <h2 class="text-3xl font-extrabold text-[#291811]">Everything You Need to Execute.</h2>
       </div>
-      <div class="grid grid-cols-3 gap-gutter-lg">
-        <article class="bg-pure-white border border-light-outline-variant rounded-lg p-gutter-xl shadow-lg flex flex-col gap-gutter-sm">
-          <span class="material-symbols-outlined text-[24px] text-light-primary">shield_lock</span>
-          <h3 class="font-headline text-title-sm text-espresso">Safura Database &amp; RBAC</h3>
-          <p class="font-body text-body-sm text-muted-brown">Secure authentication with Admin, Member, and Observer permissions enforced at the database level.</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="bg-white border border-[#D9C3A5] rounded-3xl p-8 shadow-xl flex flex-col gap-4">
+          <span class="material-symbols-outlined text-[32px] text-[#B45309]">shield_lock</span>
+          <h3 class="text-lg font-bold text-[#291811]">Safura Database &amp; RBAC</h3>
+          <p class="text-sm text-[#6B4F3A] leading-relaxed">Secure authentication with Admin, Member, and Observer permissions enforced at the database level.</p>
         </article>
-        <article class="bg-mocha-cream border border-light-outline-variant rounded-lg p-gutter-xl shadow-lg flex flex-col gap-gutter-sm">
-          <span class="material-symbols-outlined text-[24px] text-light-primary">smart_toy</span>
-          <h3 class="font-headline text-title-sm text-espresso">Floating Robot Copilot</h3>
-          <p class="font-body text-body-sm text-muted-brown">Always-available AI drawer that reads active board context and executes verified write tools.</p>
+        <article class="bg-[#F5EBE0] border border-[#D9C3A5] rounded-3xl p-8 shadow-xl flex flex-col gap-4">
+          <span class="material-symbols-outlined text-[32px] text-[#B45309]">smart_toy</span>
+          <h3 class="text-lg font-bold text-[#291811]">Floating Robot Copilot</h3>
+          <p class="text-sm text-[#6B4F3A] leading-relaxed">Always-available AI drawer that reads active board context and executes verified write tools.</p>
         </article>
-        <article class="bg-pure-white border border-light-outline-variant rounded-lg p-gutter-xl shadow-lg flex flex-col gap-gutter-sm">
-          <span class="material-symbols-outlined text-[24px] text-light-primary">search</span>
-          <h3 class="font-headline text-title-sm text-espresso">Instant Global Filtering</h3>
-          <p class="font-body text-body-sm text-muted-brown">Filter any workspace by assignee, priority level, color-coded label, or overdue date status.</p>
+        <article class="bg-white border border-[#D9C3A5] rounded-3xl p-8 shadow-xl flex flex-col gap-4">
+          <span class="material-symbols-outlined text-[32px] text-[#B45309]">search</span>
+          <h3 class="text-lg font-bold text-[#291811]">Instant Global Filtering</h3>
+          <p class="text-sm text-[#6B4F3A] leading-relaxed">Filter any workspace by assignee, priority level, color-coded label, or overdue date status.</p>
         </article>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="scroll-mt-24 bg-pure-white border border-light-outline-variant rounded-lg p-gutter-xl shadow-lg flex flex-col gap-gutter-lg">
-      <div class="flex flex-col gap-gutter-xs">
-        <span class="font-label text-label-sm text-light-primary uppercase tracking-wider">Questions</span>
-        <h2 class="font-headline text-headline-lg text-espresso">Frequently Asked.</h2>
+    <section id="faq" class="scroll-mt-24 bg-white border border-[#D9C3A5] rounded-3xl p-10 shadow-xl flex flex-col gap-8">
+      <div class="flex flex-col gap-2">
+        <span class="text-xs font-bold text-[#B45309] uppercase tracking-wider">Questions</span>
+        <h2 class="text-3xl font-extrabold text-[#291811]">Frequently Asked.</h2>
       </div>
-      <div class="flex flex-col divide-y divide-light-outline-variant">
-        <div class="py-gutter-md">
-          <h3 class="font-headline text-title-sm text-espresso">How does TaskFlow AI protect workspace data with Safura Database?</h3>
-          <p class="pt-gutter-sm font-body text-body-sm text-muted-brown">Every workspace is isolated with Safura database security. Role-based access control ensures only authorized users can mutate boards.</p>
+      <div class="flex flex-col divide-y divide-[#D9C3A5]">
+        <div class="py-6">
+          <h3 class="text-base font-bold text-[#291811]">How does TaskFlow AI protect workspace data with Safura Database?</h3>
+          <p class="pt-2 text-sm text-[#6B4F3A] leading-relaxed">Every workspace is isolated with Safura database security. Role-based access control ensures only authorized users can mutate boards.</p>
         </div>
-        <div class="py-gutter-md">
-          <h3 class="font-headline text-title-sm text-espresso">What can the floating Robot AI Copilot execute?</h3>
-          <p class="pt-gutter-sm font-body text-body-sm text-muted-brown">The Copilot runs structured read and write tools including get_board_summary, list_overdue_tasks, create_task, assign_task, and add_checklist_item.</p>
+        <div class="py-6">
+          <h3 class="text-base font-bold text-[#291811]">What can the floating Robot AI Copilot execute?</h3>
+          <p class="pt-2 text-sm text-[#6B4F3A] leading-relaxed">The Copilot runs structured read and write tools including get_board_summary, list_overdue_tasks, create_task, assign_task, and add_checklist_item.</p>
         </div>
       </div>
     </section>
 
-    <footer class="flex flex-wrap items-center justify-between gap-gutter-lg pt-gutter-lg border-t border-light-outline-variant text-muted-brown">
-      <div class="flex flex-col gap-gutter-xs">
-        <span class="font-headline text-title-sm text-espresso">TaskFlow AI</span>
-        <span class="font-body text-body-sm">A project by Faizan Toheed.</span>
+    <footer class="flex flex-wrap items-center justify-between gap-6 pt-8 border-t border-[#D9C3A5] text-[#6B4F3A]">
+      <div>
+        <p class="font-bold text-base text-[#291811]">TaskFlow AI</p>
+        <p class="text-xs">A project by Faizan Toheed.</p>
       </div>
     </footer>
 
   </main>
 
 
-  <!-- ================= POPUP AUTH MODAL (Sign In / Sign Up) ================= -->
+  <!-- ================= POPUP AUTH MODAL ================= -->
   <div id="auth-modal" hidden class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="max-w-md w-full bg-pure-white border border-light-outline-variant rounded-2xl p-8 shadow-2xl flex flex-col gap-6 relative">
+    <div class="max-w-md w-full bg-white border border-[#D9C3A5] rounded-3xl p-8 shadow-2xl flex flex-col gap-6 relative">
       
-      <!-- Close Button -->
-      <button type="button" onclick="closeAuthModal()" class="absolute top-4 right-4 text-muted-brown hover:text-espresso">
+      <button type="button" onclick="closeAuthModal()" class="absolute top-6 right-6 text-[#6B4F3A] hover:text-[#291811]">
         <span class="material-symbols-outlined text-[20px]">close</span>
       </button>
 
-      <!-- Modal Header -->
       <div class="flex flex-col items-center text-center gap-2">
-        <div class="w-12 h-12 rounded-full bg-espresso text-yellow-highlight flex items-center justify-center font-bold text-xl mb-1 shadow-md">T</div>
-        <h2 id="modal-title" class="font-headline text-headline-lg text-espresso">Welcome to TaskFlow AI</h2>
-        <p id="modal-subtitle" class="font-body text-body-sm text-muted-brown">Choose an option to proceed into your workspace.</p>
+        <div class="w-12 h-12 rounded-full bg-[#291811] text-[#FACC15] flex items-center justify-center font-bold text-xl mb-1 shadow-md">T</div>
+        <h2 id="modal-title" class="text-2xl font-bold text-[#291811]">Create Your Account</h2>
+        <p id="modal-subtitle" class="text-sm text-[#6B4F3A]">Sign up to start managing your sprints with AI.</p>
       </div>
 
-      <!-- Mode Switcher Tabs -->
-      <div class="flex rounded-full bg-golden-sand p-1 border border-light-outline-variant">
-        <button type="button" id="tab-signup" onclick="switchAuthTab('signup')" class="flex-1 py-2 text-xs font-semibold rounded-full bg-espresso text-yellow-highlight transition-colors">
+      <!-- Mode Tabs -->
+      <div class="flex rounded-full bg-[#F5EBE0] p-1 border border-[#D9C3A5]">
+        <button type="button" id="tab-signup" onclick="switchAuthTab('signup')" class="flex-1 py-2.5 text-xs font-bold rounded-full bg-[#291811] text-[#FACC15] transition-colors">
           Sign Up (New User)
         </button>
-        <button type="button" id="tab-signin" onclick="switchAuthTab('signin')" class="flex-1 py-2 text-xs font-semibold rounded-full text-muted-brown hover:text-espresso transition-colors">
+        <button type="button" id="tab-signin" onclick="switchAuthTab('signin')" class="flex-1 py-2.5 text-xs font-bold rounded-full text-[#6B4F3A] hover:text-[#291811] transition-colors">
           Sign In (Registered)
         </button>
       </div>
 
-      <!-- Auth Form -->
       <form onsubmit="handleAuthSubmit(event)" class="flex flex-col gap-4">
         
-        <!-- Username (Both) -->
-        <div class="flex flex-col gap-1">
-          <label class="font-label text-label-sm text-muted-brown">Username</label>
-          <input id="auth-username" type="text" required placeholder="faizantoheed" class="rounded-sm border border-light-outline-variant bg-skin-cream px-3 py-2 font-body text-body-sm text-espresso focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        <div class="flex flex-col gap-1.5">
+          <label class="text-xs font-bold text-[#6B4F3A]">Username</label>
+          <input id="auth-username" type="text" required placeholder="faizantoheed" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309] focus:ring-1 focus:ring-[#B45309]">
         </div>
 
-        <!-- Gmail (Sign Up only) -->
-        <div id="group-gmail" class="flex flex-col gap-1">
-          <label class="font-label text-label-sm text-muted-brown">Gmail Address</label>
-          <input id="auth-gmail" type="email" placeholder="name@gmail.com" class="rounded-sm border border-light-outline-variant bg-skin-cream px-3 py-2 font-body text-body-sm text-espresso focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        <div id="group-gmail" class="flex flex-col gap-1.5">
+          <label class="text-xs font-bold text-[#6B4F3A]">Gmail Address</label>
+          <input id="auth-gmail" type="email" placeholder="name@gmail.com" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309] focus:ring-1 focus:ring-[#B45309]">
         </div>
 
-        <!-- Full Name (Sign Up only) -->
-        <div id="group-fullname" class="flex flex-col gap-1">
-          <label class="font-label text-label-sm text-muted-brown">Full Name</label>
-          <input id="auth-fullname" type="text" placeholder="Faizan Toheed" class="rounded-sm border border-light-outline-variant bg-skin-cream px-3 py-2 font-body text-body-sm text-espresso focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        <div id="group-fullname" class="flex flex-col gap-1.5">
+          <label class="text-xs font-bold text-[#6B4F3A]">Full Name</label>
+          <input id="auth-fullname" type="text" placeholder="Faizan Toheed" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309] focus:ring-1 focus:ring-[#B45309]">
         </div>
 
-        <!-- Password (Both) -->
-        <div class="flex flex-col gap-1">
-          <label class="font-label text-label-sm text-muted-brown">Password</label>
-          <input id="auth-password" type="password" required placeholder="••••••••" class="rounded-sm border border-light-outline-variant bg-skin-cream px-3 py-2 font-body text-body-sm text-espresso focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        <div class="flex flex-col gap-1.5">
+          <label class="text-xs font-bold text-[#6B4F3A]">Password</label>
+          <input id="auth-password" type="password" required placeholder="••••••••" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309] focus:ring-1 focus:ring-[#B45309]">
         </div>
 
-        <!-- Confirm Password (Sign Up only) -->
-        <div id="group-confirmpass" class="flex flex-col gap-1">
-          <label class="font-label text-label-sm text-muted-brown">Confirm Password</label>
-          <input id="auth-confirmpass" type="password" placeholder="••••••••" class="rounded-sm border border-light-outline-variant bg-skin-cream px-3 py-2 font-body text-body-sm text-espresso focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        <div id="group-confirmpass" class="flex flex-col gap-1.5">
+          <label class="text-xs font-bold text-[#6B4F3A]">Confirm Password</label>
+          <input id="auth-confirmpass" type="password" placeholder="••••••••" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309] focus:ring-1 focus:ring-[#B45309]">
         </div>
 
-        <div id="auth-message" class="font-label text-label-sm text-center" hidden></div>
+        <div id="auth-message" class="text-xs font-bold text-center" hidden></div>
 
-        <button type="submit" id="auth-submit-btn" class="mt-2 w-full rounded-full bg-light-primary text-light-on-primary hover:bg-dark-brown font-semibold py-3 text-sm transition-colors shadow-md">
+        <button type="submit" id="auth-submit-btn" class="mt-2 w-full rounded-full bg-[#B45309] text-white hover:bg-[#3B1E08] font-semibold py-3.5 text-sm transition-colors shadow-md">
           Sign Up
         </button>
       </form>
 
       <div class="text-center">
-        <button type="button" onclick="alert('Password reset instructions will be sent to your registered Gmail.')" class="font-label text-label-sm text-muted-brown hover:text-espresso underline">
+        <button type="button" onclick="alert('Password reset instructions will be sent to your registered Gmail.')" class="text-xs font-semibold text-[#6B4F3A] hover:text-[#291811] underline">
           Forgot password?
         </button>
       </div>
@@ -275,9 +262,8 @@
   </div>
 
 
-  <!-- ================= SCRIPT LOGIC ================= -->
   <script>
-    let currentAuthMode = 'signup'; // 'signup' or 'signin'
+    let currentAuthMode = 'signup';
 
     function openAuthModal(mode) {
       switchAuthTab(mode);
@@ -305,8 +291,8 @@
         subtitle.textContent = "Sign up to start managing your sprints with AI.";
         submitBtn.textContent = "Sign Up";
 
-        tabSignup.className = "flex-1 py-2 text-xs font-semibold rounded-full bg-espresso text-yellow-highlight transition-colors";
-        tabSignin.className = "flex-1 py-2 text-xs font-semibold rounded-full text-muted-brown hover:text-espresso transition-colors";
+        tabSignup.className = "flex-1 py-2.5 text-xs font-bold rounded-full bg-[#291811] text-[#FACC15] transition-colors";
+        tabSignin.className = "flex-1 py-2.5 text-xs font-bold rounded-full text-[#6B4F3A] hover:text-[#291811] transition-colors";
 
         groupGmail.hidden = false;
         groupFullname.hidden = false;
@@ -319,8 +305,8 @@
         subtitle.textContent = "Sign in with your username and password.";
         submitBtn.textContent = "Sign In";
 
-        tabSignin.className = "flex-1 py-2 text-xs font-semibold rounded-full bg-espresso text-yellow-highlight transition-colors";
-        tabSignup.className = "flex-1 py-2 text-xs font-semibold rounded-full text-muted-brown hover:text-espresso transition-colors";
+        tabSignin.className = "flex-1 py-2.5 text-xs font-bold rounded-full bg-[#291811] text-[#FACC15] transition-colors";
+        tabSignup.className = "flex-1 py-2.5 text-xs font-bold rounded-full text-[#6B4F3A] hover:text-[#291811] transition-colors";
 
         groupGmail.hidden = true;
         groupFullname.hidden = true;
@@ -342,21 +328,22 @@
       if (currentAuthMode === 'signup') {
         const confirmPass = document.getElementById('auth-confirmpass').value.trim();
         if (password !== confirmPass) {
-          msg.className = "font-label text-label-sm text-center text-rose-600";
+          msg.className = "text-xs font-bold text-center text-rose-600";
           msg.textContent = "Passwords do not match.";
           msg.hidden = false;
           return;
         }
       }
 
-      msg.className = "font-label text-label-sm text-center text-emerald-700";
+      msg.className = "text-xs font-bold text-center text-emerald-700";
       msg.textContent = currentAuthMode === 'signup' ? "Account registered with Safura Database! Redirecting..." : "Signed in successfully! Redirecting...";
       msg.hidden = false;
 
       localStorage.setItem('taskflow_user', username);
       setTimeout(() => {
-        window.location.reload();
-      }, 1000);
+        closeAuthModal();
+        alert(`Welcome ${username}! Authenticated via Safura Database.`);
+      }, 800);
     }
   </script>
 
