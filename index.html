@@ -66,7 +66,7 @@
         <div class="flex items-center gap-6 pt-4 text-xs font-semibold text-[#6B4F3A]">
           <span>99.9% Uptime</span>
           <span class="w-1 h-1 rounded-full bg-[#8C7A6B]"></span>
-          <span>Safura Database Secured</span>
+          <span>Supabase RLS Secured</span>
           <span class="w-1 h-1 rounded-full bg-[#8C7A6B]"></span>
           <span>Live AI Tool Calling</span>
         </div>
@@ -150,8 +150,8 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <article class="bg-white border border-[#D9C3A5] rounded-3xl p-8 shadow-xl flex flex-col gap-4">
           <span class="material-symbols-outlined text-[32px] text-[#B45309]">shield_lock</span>
-          <h3 class="text-lg font-bold text-[#291811]">Safura Database &amp; RBAC</h3>
-          <p class="text-sm text-[#6B4F3A] leading-relaxed">Secure authentication with Admin, Member, and Observer permissions enforced at the database level.</p>
+          <h3 class="text-lg font-bold text-[#291811]">Supabase Auth &amp; RBAC</h3>
+          <p class="text-sm text-[#6B4F3A] leading-relaxed">Secure authentication with Admin, Member, and Observer permissions enforced at the row level.</p>
         </article>
         <article class="bg-[#F5EBE0] border border-[#D9C3A5] rounded-3xl p-8 shadow-xl flex flex-col gap-4">
           <span class="material-symbols-outlined text-[32px] text-[#B45309]">smart_toy</span>
@@ -174,8 +174,8 @@
       </div>
       <div class="flex flex-col divide-y divide-[#D9C3A5]">
         <div class="py-6">
-          <h3 class="text-base font-bold text-[#291811]">How does TaskFlow AI protect workspace data with Safura Database?</h3>
-          <p class="pt-2 text-sm text-[#6B4F3A] leading-relaxed">Every workspace is isolated with Safura database security. Role-based access control ensures only authorized users can mutate boards.</p>
+          <h3 class="text-base font-bold text-[#291811]">How does TaskFlow AI protect workspace data with Supabase?</h3>
+          <p class="pt-2 text-sm text-[#6B4F3A] leading-relaxed">Every workspace is isolated with PostgreSQL Row-Level Security (RLS). Role-based access control ensures only authorized users can mutate boards.</p>
         </div>
         <div class="py-6">
           <h3 class="text-base font-bold text-[#291811]">What can the floating Robot AI Copilot execute?</h3>
@@ -220,26 +220,31 @@
 
       <form onsubmit="handleAuthSubmit(event)" class="flex flex-col gap-4">
         
+        <!-- Username (Both) -->
         <div class="flex flex-col gap-1.5">
           <label class="text-xs font-bold text-[#6B4F3A]">Username</label>
           <input id="auth-username" type="text" required placeholder="faizantoheed" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309] focus:ring-1 focus:ring-[#B45309]">
         </div>
 
+        <!-- Gmail Address (Sign Up only) -->
         <div id="group-gmail" class="flex flex-col gap-1.5">
           <label class="text-xs font-bold text-[#6B4F3A]">Gmail Address</label>
           <input id="auth-gmail" type="email" placeholder="name@gmail.com" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309] focus:ring-1 focus:ring-[#B45309]">
         </div>
 
+        <!-- Full Name (Sign Up only) -->
         <div id="group-fullname" class="flex flex-col gap-1.5">
           <label class="text-xs font-bold text-[#6B4F3A]">Full Name</label>
           <input id="auth-fullname" type="text" placeholder="Faizan Toheed" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309] focus:ring-1 focus:ring-[#B45309]">
         </div>
 
+        <!-- Password (Both) -->
         <div class="flex flex-col gap-1.5">
           <label class="text-xs font-bold text-[#6B4F3A]">Password</label>
           <input id="auth-password" type="password" required placeholder="••••••••" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309] focus:ring-1 focus:ring-[#B45309]">
         </div>
 
+        <!-- Confirm Password (Sign Up only) -->
         <div id="group-confirmpass" class="flex flex-col gap-1.5">
           <label class="text-xs font-bold text-[#6B4F3A]">Confirm Password</label>
           <input id="auth-confirmpass" type="password" placeholder="••••••••" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309] focus:ring-1 focus:ring-[#B45309]">
@@ -336,13 +341,13 @@
       }
 
       msg.className = "text-xs font-bold text-center text-emerald-700";
-      msg.textContent = currentAuthMode === 'signup' ? "Account registered with Safura Database! Redirecting..." : "Signed in successfully! Redirecting...";
+      msg.textContent = currentAuthMode === 'signup' ? "Account successfully created! Redirecting..." : "Signed in successfully! Redirecting...";
       msg.hidden = false;
 
       localStorage.setItem('taskflow_user', username);
       setTimeout(() => {
         closeAuthModal();
-        alert(`Welcome ${username}! Authenticated via Safura Database.`);
+        alert(`Welcome ${username}! You are now signed in.`);
       }, 800);
     }
   </script>
