@@ -3,110 +3,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TaskFlow AI — Project &amp; Task Management App</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'espresso': '#291811',
-        'espresso-card': '#3A2319',
-        'honeycomb': '#FBBF24',
-        'cream-soft': '#FFFBEB',
-        'skin-cream': '#FDF8F5',
-        'terracotta-sunset': '#DD571C',
-        'sunshine-badge': '#FDE047',
-        'dark-brown': '#3B1E08',
-        'citrus-yellow': '#FEF08A',
-        'toasted-latte': '#EADBC8',
-        'mocha-cream': '#F4ECE1',
-        'amber-gold': '#D97706',
-        'golden-sand': '#F5EBE0',
-        'caramel-light': '#D5CEA3',
-        'caramel-dark': '#8C7A6B',
-        'yellow-highlight': '#FACC15',
-        'emerald-online': '#10B981',
-        'pure-white': '#FFFFFF',
-        'muted-brown': '#6B4F3A',
-        'light-primary': '#B45309',
-        'light-on-primary': '#FFFFFF',
-        'light-surface': '#FDF8F5',
-        'light-on-surface': '#291811',
-        'light-on-surface-variant': '#6B4F3A',
-        'light-outline': '#8C7A6B',
-        'light-outline-variant': '#D9C3A5',
-      },
-      borderRadius: {
-        'sm': '8px',
-        'DEFAULT': '12px',
-        'md': '16px',
-        'lg': '20px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '12px',
-        'gutter-lg': '16px',
-        'gutter-xl': '24px',
-        'section': '32px',
-      },
-      fontFamily: {
-        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'body': ['"Inter"', 'sans-serif'],
-        'label': ['"Inter"', 'sans-serif'],
-      },
-      fontSize: {
-        'display-md': ['34px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
-        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-md': ['19px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
-        'title-sm': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
-      },
-      transitionDuration: {
-        'card-hover': '300ms',
-      },
-      transitionTimingFunction: {
-        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
-    html {
-      scroll-behavior: smooth;
-    }
-    .material-symbols-outlined {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
-    }
+    html { scroll-behavior: smooth; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
-    @keyframes pulse-opacity {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
-    }
-    .animate-pulse-opacity {
-      animation: pulse-opacity 1.8s ease-in-out infinite;
-    }
   </style>
 </head>
 <body class="bg-gradient-to-b from-skin-cream to-toasted-latte text-espresso font-body antialiased min-h-[1024px]">
@@ -129,12 +31,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </nav>
 
       <div class="flex items-center gap-gutter-sm shrink-0">
-        <a href="signup.html" class="px-gutter-md py-gutter-xs rounded-full font-label text-label-lg text-espresso hover:bg-golden-sand transition-colors">
+        <button type="button" onclick="openAuthModal('signin')" class="px-gutter-md py-gutter-xs rounded-full font-label text-label-lg text-espresso hover:bg-golden-sand transition-colors">
           Sign in
-        </a>
-        <a href="signup.html" class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-dark-brown transition-colors font-label text-label-lg shrink-0">
+        </button>
+        <button type="button" onclick="openAuthModal('signup')" class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-dark-brown transition-colors font-label text-label-lg shrink-0">
           Start Free
-        </a>
+        </button>
       </div>
     </header>
   </div>
@@ -155,20 +57,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           Organize sprints, track subtasks, and ship on schedule with TaskFlow AI. Real-time Kanban boards paired with an agentic AI Copilot that triages blockers in seconds.
         </p>
         <div class="flex items-center gap-gutter-md pt-gutter-xs">
-          <a href="signup.html" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary hover:bg-dark-brown shadow-md transition-colors font-label text-label-lg">
+          <button type="button" onclick="openAuthModal('signup')" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary hover:bg-dark-brown shadow-md transition-colors font-label text-label-lg">
             <span>Launch Workspace</span>
             <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-          </a>
+          </button>
           <a href="#workflows" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-pure-white text-espresso border border-light-outline-variant hover:bg-golden-sand transition-colors font-label text-label-lg">
             <span>Explore Workflows</span>
           </a>
-        </div>
-        <div class="flex items-center gap-gutter-lg pt-gutter-sm text-muted-brown">
-          <span class="font-label text-label-sm tabular-nums">99.9% Uptime</span>
-          <span class="w-1 h-1 rounded-full bg-caramel-dark"></span>
-          <span class="font-label text-label-sm">Supabase RLS Secured</span>
-          <span class="w-1 h-1 rounded-full bg-caramel-dark"></span>
-          <span class="font-label text-label-sm">Live AI Tool Calling</span>
         </div>
       </div>
 
@@ -260,8 +155,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="grid grid-cols-3 gap-gutter-lg">
         <article class="bg-pure-white border border-light-outline-variant rounded-lg p-gutter-xl shadow-lg flex flex-col gap-gutter-sm">
           <span class="material-symbols-outlined text-[24px] text-light-primary">shield_lock</span>
-          <h3 class="font-headline text-title-sm text-espresso">Supabase Auth &amp; RBAC</h3>
-          <p class="font-body text-body-sm text-muted-brown">Google and GitHub OAuth SSO with Admin, Member, and Observer permissions enforced at the row level.</p>
+          <h3 class="font-headline text-title-sm text-espresso">Safura Database &amp; RBAC</h3>
+          <p class="font-body text-body-sm text-muted-brown">Secure authentication with Admin, Member, and Observer permissions enforced at the database level.</p>
         </article>
         <article class="bg-mocha-cream border border-light-outline-variant rounded-lg p-gutter-xl shadow-lg flex flex-col gap-gutter-sm">
           <span class="material-symbols-outlined text-[24px] text-light-primary">smart_toy</span>
@@ -284,8 +179,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
       <div class="flex flex-col divide-y divide-light-outline-variant">
         <div class="py-gutter-md">
-          <h3 class="font-headline text-title-sm text-espresso">How does TaskFlow AI protect workspace data with Supabase?</h3>
-          <p class="pt-gutter-sm font-body text-body-sm text-muted-brown">Every workspace is isolated with PostgreSQL Row-Level Security (RLS). Role-based access control ensures only authorized Admins and Members can mutate boards.</p>
+          <h3 class="font-headline text-title-sm text-espresso">How does TaskFlow AI protect workspace data with Safura Database?</h3>
+          <p class="pt-gutter-sm font-body text-body-sm text-muted-brown">Every workspace is isolated with Safura database security. Role-based access control ensures only authorized users can mutate boards.</p>
         </div>
         <div class="py-gutter-md">
           <h3 class="font-headline text-title-sm text-espresso">What can the floating Robot AI Copilot execute?</h3>
@@ -302,5 +197,167 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </footer>
 
   </main>
+
+
+  <!-- ================= POPUP AUTH MODAL (Sign In / Sign Up) ================= -->
+  <div id="auth-modal" hidden class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-pure-white border border-light-outline-variant rounded-2xl p-8 shadow-2xl flex flex-col gap-6 relative">
+      
+      <!-- Close Button -->
+      <button type="button" onclick="closeAuthModal()" class="absolute top-4 right-4 text-muted-brown hover:text-espresso">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+
+      <!-- Modal Header -->
+      <div class="flex flex-col items-center text-center gap-2">
+        <div class="w-12 h-12 rounded-full bg-espresso text-yellow-highlight flex items-center justify-center font-bold text-xl mb-1 shadow-md">T</div>
+        <h2 id="modal-title" class="font-headline text-headline-lg text-espresso">Welcome to TaskFlow AI</h2>
+        <p id="modal-subtitle" class="font-body text-body-sm text-muted-brown">Choose an option to proceed into your workspace.</p>
+      </div>
+
+      <!-- Mode Switcher Tabs -->
+      <div class="flex rounded-full bg-golden-sand p-1 border border-light-outline-variant">
+        <button type="button" id="tab-signup" onclick="switchAuthTab('signup')" class="flex-1 py-2 text-xs font-semibold rounded-full bg-espresso text-yellow-highlight transition-colors">
+          Sign Up (New User)
+        </button>
+        <button type="button" id="tab-signin" onclick="switchAuthTab('signin')" class="flex-1 py-2 text-xs font-semibold rounded-full text-muted-brown hover:text-espresso transition-colors">
+          Sign In (Registered)
+        </button>
+      </div>
+
+      <!-- Auth Form -->
+      <form onsubmit="handleAuthSubmit(event)" class="flex flex-col gap-4">
+        
+        <!-- Username (Both) -->
+        <div class="flex flex-col gap-1">
+          <label class="font-label text-label-sm text-muted-brown">Username</label>
+          <input id="auth-username" type="text" required placeholder="faizantoheed" class="rounded-sm border border-light-outline-variant bg-skin-cream px-3 py-2 font-body text-body-sm text-espresso focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </div>
+
+        <!-- Gmail (Sign Up only) -->
+        <div id="group-gmail" class="flex flex-col gap-1">
+          <label class="font-label text-label-sm text-muted-brown">Gmail Address</label>
+          <input id="auth-gmail" type="email" placeholder="name@gmail.com" class="rounded-sm border border-light-outline-variant bg-skin-cream px-3 py-2 font-body text-body-sm text-espresso focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </div>
+
+        <!-- Full Name (Sign Up only) -->
+        <div id="group-fullname" class="flex flex-col gap-1">
+          <label class="font-label text-label-sm text-muted-brown">Full Name</label>
+          <input id="auth-fullname" type="text" placeholder="Faizan Toheed" class="rounded-sm border border-light-outline-variant bg-skin-cream px-3 py-2 font-body text-body-sm text-espresso focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </div>
+
+        <!-- Password (Both) -->
+        <div class="flex flex-col gap-1">
+          <label class="font-label text-label-sm text-muted-brown">Password</label>
+          <input id="auth-password" type="password" required placeholder="••••••••" class="rounded-sm border border-light-outline-variant bg-skin-cream px-3 py-2 font-body text-body-sm text-espresso focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </div>
+
+        <!-- Confirm Password (Sign Up only) -->
+        <div id="group-confirmpass" class="flex flex-col gap-1">
+          <label class="font-label text-label-sm text-muted-brown">Confirm Password</label>
+          <input id="auth-confirmpass" type="password" placeholder="••••••••" class="rounded-sm border border-light-outline-variant bg-skin-cream px-3 py-2 font-body text-body-sm text-espresso focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </div>
+
+        <div id="auth-message" class="font-label text-label-sm text-center" hidden></div>
+
+        <button type="submit" id="auth-submit-btn" class="mt-2 w-full rounded-full bg-light-primary text-light-on-primary hover:bg-dark-brown font-semibold py-3 text-sm transition-colors shadow-md">
+          Sign Up
+        </button>
+      </form>
+
+      <div class="text-center">
+        <button type="button" onclick="alert('Password reset instructions will be sent to your registered Gmail.')" class="font-label text-label-sm text-muted-brown hover:text-espresso underline">
+          Forgot password?
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ================= SCRIPT LOGIC ================= -->
+  <script>
+    let currentAuthMode = 'signup'; // 'signup' or 'signin'
+
+    function openAuthModal(mode) {
+      switchAuthTab(mode);
+      document.getElementById('auth-modal').hidden = false;
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').hidden = true;
+    }
+
+    function switchAuthTab(mode) {
+      currentAuthMode = mode;
+      const title = document.getElementById('modal-title');
+      const subtitle = document.getElementById('modal-subtitle');
+      const submitBtn = document.getElementById('auth-submit-btn');
+      const tabSignup = document.getElementById('tab-signup');
+      const tabSignin = document.getElementById('tab-signin');
+
+      const groupGmail = document.getElementById('group-gmail');
+      const groupFullname = document.getElementById('group-fullname');
+      const groupConfirmPass = document.getElementById('group-confirmpass');
+
+      if (currentAuthMode === 'signup') {
+        title.textContent = "Create Your Account";
+        subtitle.textContent = "Sign up to start managing your sprints with AI.";
+        submitBtn.textContent = "Sign Up";
+
+        tabSignup.className = "flex-1 py-2 text-xs font-semibold rounded-full bg-espresso text-yellow-highlight transition-colors";
+        tabSignin.className = "flex-1 py-2 text-xs font-semibold rounded-full text-muted-brown hover:text-espresso transition-colors";
+
+        groupGmail.hidden = false;
+        groupFullname.hidden = false;
+        groupConfirmPass.hidden = false;
+        document.getElementById('auth-gmail').required = true;
+        document.getElementById('auth-fullname').required = true;
+        document.getElementById('auth-confirmpass').required = true;
+      } else {
+        title.textContent = "Welcome Back";
+        subtitle.textContent = "Sign in with your username and password.";
+        submitBtn.textContent = "Sign In";
+
+        tabSignin.className = "flex-1 py-2 text-xs font-semibold rounded-full bg-espresso text-yellow-highlight transition-colors";
+        tabSignup.className = "flex-1 py-2 text-xs font-semibold rounded-full text-muted-brown hover:text-espresso transition-colors";
+
+        groupGmail.hidden = true;
+        groupFullname.hidden = true;
+        groupConfirmPass.hidden = true;
+        document.getElementById('auth-gmail').required = false;
+        document.getElementById('auth-fullname').required = false;
+        document.getElementById('auth-confirmpass').required = false;
+      }
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const msg = document.getElementById('auth-message');
+      msg.hidden = true;
+
+      const username = document.getElementById('auth-username').value.trim();
+      const password = document.getElementById('auth-password').value.trim();
+
+      if (currentAuthMode === 'signup') {
+        const confirmPass = document.getElementById('auth-confirmpass').value.trim();
+        if (password !== confirmPass) {
+          msg.className = "font-label text-label-sm text-center text-rose-600";
+          msg.textContent = "Passwords do not match.";
+          msg.hidden = false;
+          return;
+        }
+      }
+
+      msg.className = "font-label text-label-sm text-center text-emerald-700";
+      msg.textContent = currentAuthMode === 'signup' ? "Account registered with Safura Database! Redirecting..." : "Signed in successfully! Redirecting...";
+      msg.hidden = false;
+
+      localStorage.setItem('taskflow_user', username);
+      setTimeout(() => {
+        window.location.reload();
+      }, 1000);
+    }
+  </script>
 
 </body></html>
