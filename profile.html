@@ -1,29 +1,33 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TaskFlow AI — Profile &amp; Settings</title>
+  <title>TaskFlow AI — Profile &amp; Account Settings</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
     body { font-family: 'Inter', sans-serif; background-color: #FDF8F5; color: #291811; }
     h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    [hidden] { display: none !important; }
   </style>
 </head>
 <body class="bg-gradient-to-b from-[#FDF8F5] to-[#EADBC8] min-h-screen flex flex-col">
 
   <!-- Top Floating Header -->
   <div class="sticky top-0 z-40 px-6 pt-6">
-    <header class="max-w-6xl mx-auto bg-white/95 border border-[#D9C3A5] rounded-full px-8 py-3 shadow-md flex items-center justify-between gap-6">
+    <header class="max-w-5xl mx-auto bg-white/95 border border-[#D9C3A5] rounded-full px-6 md:px-8 py-3 shadow-md flex items-center justify-between gap-4">
       <a href="index.html" class="flex items-center gap-2 shrink-0">
         <span class="w-8 h-8 rounded-full bg-[#291811] text-[#FACC15] flex items-center justify-center font-bold text-sm">T</span>
-        <span class="font-bold text-xl text-[#291811]">TaskFlow AI</span>
+        <span class="font-bold text-lg md:text-xl text-[#291811]">TaskFlow AI</span>
       </a>
 
-      <div class="flex items-center gap-4">
-        <a href="index.html" class="text-sm font-semibold text-[#6B4F3A] hover:text-[#291811]">Workspace</a>
+      <div class="flex items-center gap-3">
+        <span id="header-role-badge" class="hidden sm:inline-flex px-3 py-1 rounded-full bg-[#FEF08A] text-[#291811] text-xs font-bold uppercase tracking-wider">...</span>
+        <a href="index.html" class="text-sm font-semibold text-[#6B4F3A] hover:text-[#291811] px-2">Workspace</a>
         <button onclick="handleSignOut()" class="px-4 py-1.5 rounded-full bg-rose-100 text-rose-700 hover:bg-rose-200 text-xs font-semibold transition-colors">
           Sign Out
         </button>
@@ -31,98 +35,355 @@
     </header>
   </div>
 
-  <main class="max-w-4xl mx-auto px-6 py-12 flex-1 flex flex-col gap-8 w-full">
-    <div class="flex flex-col gap-2">
-      <h1 class="text-3xl font-extrabold text-[#291811]">Profile & Role Settings</h1>
-      <p class="text-sm text-[#6B4F3A]">Manage your account details and leader status.</p>
+  <!-- Toast Banner -->
+  <div id="toast-msg" class="fixed top-24 right-6 z-50 max-w-sm px-5 py-3.5 rounded-2xl text-xs font-bold shadow-2xl border" hidden></div>
+
+  <main class="max-w-4xl mx-auto px-6 py-10 flex-1 flex flex-col gap-8 w-full">
+
+    <div class="flex flex-col gap-1">
+      <span class="text-xs font-bold text-[#B45309] uppercase tracking-wider">Account Settings</span>
+      <h1 class="text-3xl font-extrabold text-[#291811]">Profile &amp; Preferences</h1>
+      <p class="text-sm text-[#6B4F3A]">Update your photo, details, project leader role, and password.</p>
     </div>
 
-    <div id="toast-msg" class="p-4 rounded-xl text-xs font-bold shadow-sm" hidden></div>
+    <!-- Profile Card -->
+    <div class="bg-white border border-[#D9C3A5] rounded-3xl p-6 md:p-10 shadow-xl flex flex-col gap-8">
 
-    <div class="bg-white border border-[#D9C3A5] rounded-3xl p-8 shadow-xl flex flex-col gap-6">
-      <h2 class="text-xl font-bold text-[#291811] border-b border-[#D9C3A5] pb-4">Account Details</h2>
+      <!-- Avatar Section -->
+      <div class="flex flex-col sm:flex-row items-center gap-6 pb-8 border-b border-[#D9C3A5]">
+        <div class="relative shrink-0">
+          <div id="avatar-preview" class="w-24 h-24 rounded-full bg-[#F5EBE0] border-2 border-[#D9C3A5] flex items-center justify-center overflow-hidden shadow-inner">
+            <span class="material-symbols-outlined text-[42px] text-[#B89F82]">person</span>
+          </div>
+          <label for="avatar-input" title="Upload profile picture" class="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-[#291811] text-[#FACC15] flex items-center justify-center cursor-pointer shadow-lg hover:bg-[#B45309] hover:text-white transition-all">
+            <span class="material-symbols-outlined text-[16px]">add_a_photo</span>
+            <input type="file" id="avatar-input" accept="image/*" class="hidden" onchange="uploadAvatar(event)">
+          </label>
+        </div>
 
+        <div class="flex flex-col items-center sm:items-start gap-2 text-center sm:text-left">
+          <h2 id="profile-display-title" class="text-xl font-bold text-[#291811]">Loading...</h2>
+          <p id="profile-display-email" class="text-xs font-medium text-[#6B4F3A]">—</p>
+          <div class="flex items-center gap-2 pt-1">
+            <label for="avatar-input" class="px-4 py-1.5 rounded-full bg-[#F5EBE0] border border-[#D9C3A5] text-xs font-bold text-[#291811] hover:bg-[#EADBC8] cursor-pointer transition-colors">
+              Upload Photo
+            </label>
+            <button type="button" id="remove-avatar-btn" onclick="removeAvatar()" hidden class="px-4 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700 hover:bg-rose-100 transition-colors">
+              Remove
+            </button>
+          </div>
+          <span class="text-[11px] text-[#6B4F3A]">JPG, PNG, or WebP. Max 2 MB.</span>
+        </div>
+      </div>
+
+      <!-- Profile Form -->
       <form onsubmit="handleUpdateProfile(event)" class="flex flex-col gap-6">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="flex flex-col gap-1.5">
             <label class="text-xs font-bold text-[#6B4F3A]">Full Name</label>
-            <input id="input-fullname" type="text" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811]">
+            <input id="input-fullname" type="text" required placeholder="Faizan Toheed" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:outline-none focus:border-[#B45309] focus:ring-1 focus:ring-[#B45309]">
           </div>
           <div class="flex flex-col gap-1.5">
             <label class="text-xs font-bold text-[#6B4F3A]">Username</label>
-            <input id="input-username" type="text" required class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811]">
+            <input id="input-username" type="text" required placeholder="faizantoheed" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:outline-none focus:border-[#B45309] focus:ring-1 focus:ring-[#B45309]">
           </div>
         </div>
 
         <div class="flex flex-col gap-1.5">
-          <label class="text-xs font-bold text-[#6B4F3A]">Project Leader Status</label>
-          <div class="flex gap-6 pt-1">
-            <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
-              <input type="radio" id="role-leader" name="is_leader" value="true" class="text-[#B45309]"> Yes (Leader)
+          <label class="text-xs font-bold text-[#6B4F3A]">Email (Read-only)</label>
+          <input id="input-email" type="email" disabled class="rounded-xl border border-[#D9C3A5] bg-[#EADBC8]/40 px-4 py-3 text-sm text-[#6B4F3A] cursor-not-allowed">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-xs font-bold text-[#6B4F3A]">Bio / Role Note</label>
+          <textarea id="input-bio" rows="2" placeholder="Tell your team what you work on..." class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:outline-none focus:border-[#B45309] focus:ring-1 focus:ring-[#B45309]"></textarea>
+        </div>
+
+        <!-- Leader Status Radio Cards -->
+        <div class="flex flex-col gap-2">
+          <label class="text-xs font-bold text-[#6B4F3A]">Are you a Project Leader?</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex items-center gap-3 p-4 rounded-2xl border border-[#D9C3A5] bg-[#FDF8F5] cursor-pointer hover:border-[#B45309] transition-colors">
+              <input type="radio" id="role-leader" name="is_leader" value="true" class="accent-[#B45309]">
+              <span class="flex flex-col">
+                <span class="text-sm font-bold text-[#291811]">👑 Yes — Project Leader</span>
+                <span class="text-xs text-[#6B4F3A]">Create projects, add members &amp; assign tasks.</span>
+              </span>
             </label>
-            <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
-              <input type="radio" id="role-member" name="is_leader" value="false" class="text-[#B45309]"> No (Member)
+            <label class="flex items-center gap-3 p-4 rounded-2xl border border-[#D9C3A5] bg-[#FDF8F5] cursor-pointer hover:border-[#B45309] transition-colors">
+              <input type="radio" id="role-member" name="is_leader" value="false" class="accent-[#B45309]">
+              <span class="flex flex-col">
+                <span class="text-sm font-bold text-[#291811]">👤 No — Team Member</span>
+                <span class="text-xs text-[#6B4F3A]">View assigned tasks &amp; mark them done.</span>
+              </span>
             </label>
           </div>
         </div>
 
-        <div class="flex justify-end">
-          <button type="submit" class="px-8 py-3 rounded-full bg-[#B45309] text-white hover:bg-[#3B1E08] font-semibold text-sm shadow-md">
-            Save Changes
+        <div class="flex justify-end pt-2">
+          <button type="submit" id="save-profile-btn" class="px-8 py-3 rounded-full bg-[#B45309] text-white hover:bg-[#3B1E08] font-semibold text-sm shadow-md transition-colors disabled:opacity-60">
+            Save Profile Changes
           </button>
         </div>
       </form>
     </div>
+
+    <!-- Security / Password Card -->
+    <div class="bg-white border border-[#D9C3A5] rounded-3xl p-6 md:p-10 shadow-xl flex flex-col gap-6">
+      <div>
+        <h2 class="text-xl font-bold text-[#291811]">Security &amp; Password</h2>
+        <p class="text-xs text-[#6B4F3A] mt-1">Change your login password (minimum 8 characters).</p>
+      </div>
+
+      <form onsubmit="handleChangePassword(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+        <div class="flex flex-col gap-1.5">
+          <label class="text-xs font-bold text-[#6B4F3A]">New Password</label>
+          <input id="new-password" type="password" required minlength="8" placeholder="••••••••" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:outline-none focus:border-[#B45309]">
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label class="text-xs font-bold text-[#6B4F3A]">Confirm New Password</label>
+          <input id="confirm-password" type="password" required minlength="8" placeholder="••••••••" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:outline-none focus:border-[#B45309]">
+        </div>
+        <div class="md:col-span-2 flex justify-end pt-1">
+          <button type="submit" id="save-pass-btn" class="px-7 py-3 rounded-full bg-[#291811] text-[#FACC15] hover:bg-[#3B1E08] font-semibold text-sm shadow-md transition-colors disabled:opacity-60">
+            Update Password
+          </button>
+        </div>
+      </form>
+    </div>
+
   </main>
 
   <script>
     let currentUser = null;
+    let currentAvatarUrl = null;
+    let toastTimer = null;
 
-    window.addEventListener('DOMContentLoaded', async () => {
-      const { data: { session } } = await window.supabaseClient.auth.getSession();
-      if (!session) { window.location.href = 'signup.html'; return; }
-      currentUser = session.user;
+    function showToast(text, type = "success") {
+      const toast = document.getElementById("toast-msg");
+      toast.textContent = text;
+      toast.hidden = false;
+      toast.className = "fixed top-24 right-6 z-50 max-w-sm px-5 py-3.5 rounded-2xl text-xs font-bold shadow-2xl border " + (
+        type === "error"
+          ? "bg-rose-50 text-rose-800 border-rose-200"
+          : "bg-emerald-50 text-emerald-800 border-emerald-200"
+      );
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 3500);
+    }
 
-      const { data: profile } = await window.supabaseClient.from('profiles').select('*').eq('id', currentUser.id).single();
-      if (profile) {
-        document.getElementById('input-fullname').value = profile.full_name || '';
-        document.getElementById('input-username').value = profile.username || '';
-        if (profile.is_leader) {
-          document.getElementById('role-leader').checked = true;
-        } else {
-          document.getElementById('role-member').checked = true;
-        }
+    function renderAvatar(url) {
+      currentAvatarUrl = url || null;
+      const container = document.getElementById("avatar-preview");
+      const removeBtn = document.getElementById("remove-avatar-btn");
+      container.innerHTML = "";
+      if (url) {
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = "Profile picture";
+        img.className = "w-full h-full object-cover";
+        container.appendChild(img);
+        removeBtn.hidden = false;
+      } else {
+        const icon = document.createElement("span");
+        icon.className = "material-symbols-outlined text-[42px] text-[#B89F82]";
+        icon.textContent = "person";
+        container.appendChild(icon);
+        removeBtn.hidden = true;
       }
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      if (!window.supabaseClient) {
+        showToast("Supabase client failed to load.", "error");
+        return;
+      }
+      const { data: { session } } = await window.supabaseClient.auth.getSession();
+      if (!session) {
+        window.location.href = "signup.html";
+        return;
+      }
+
+      currentUser = session.user;
+      document.getElementById("input-email").value = currentUser.email || "";
+      document.getElementById("profile-display-email").textContent = currentUser.email || "";
+
+      const { data: profile } = await window.supabaseClient
+        .from("profiles")
+        .select("*")
+        .eq("id", currentUser.id)
+        .maybeSingle();
+
+      const fallbackUsername = (currentUser.user_metadata?.username || currentUser.email?.split("@")[0] || "user").toLowerCase();
+      const fullName = profile?.full_name || currentUser.user_metadata?.full_name || fallbackUsername;
+      const username = profile?.username || fallbackUsername;
+      const isLeader = Boolean(profile?.is_leader ?? currentUser.user_metadata?.is_leader ?? false);
+
+      document.getElementById("input-fullname").value = fullName;
+      document.getElementById("input-username").value = username;
+      document.getElementById("input-bio").value = profile?.bio || "";
+      document.getElementById("profile-display-title").textContent = fullName;
+      document.getElementById("header-role-badge").textContent = isLeader ? "👑 Leader" : "👤 Member";
+
+      if (isLeader) {
+        document.getElementById("role-leader").checked = true;
+      } else {
+        document.getElementById("role-member").checked = true;
+      }
+
+      renderAvatar(profile?.avatar_url || null);
     });
+
+    async function uploadAvatar(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      if (!file.type.startsWith("image/")) {
+        showToast("Please select a valid image file.", "error");
+        return;
+      }
+      if (file.size > 2 * 1024 * 1024) {
+        showToast("Image must be 2 MB or smaller.", "error");
+        return;
+      }
+
+      const ext = file.name.split(".").pop().toLowerCase() || "png";
+      const filePath = `${currentUser.id}/avatar-${Date.now()}.${ext}`;
+
+      const { error: uploadError } = await window.supabaseClient.storage
+        .from("avatars")
+        .upload(filePath, file, { upsert: true });
+
+      if (uploadError) {
+        showToast("Upload failed: " + uploadError.message, "error");
+        return;
+      }
+
+      const { data: { publicUrl } } = window.supabaseClient.storage
+        .from("avatars")
+        .getPublicUrl(filePath);
+
+      const { error: updateError } = await window.supabaseClient
+        .from("profiles")
+        .upsert({
+          id: currentUser.id,
+          username: document.getElementById("input-username").value.trim().toLowerCase() || currentUser.email.split("@")[0],
+          email: currentUser.email,
+          avatar_url: publicUrl,
+          updated_at: new Date().toISOString(),
+        }, { onConflict: "id" });
+
+      if (updateError) {
+        showToast("Could not save avatar URL: " + updateError.message, "error");
+        return;
+      }
+
+      renderAvatar(publicUrl);
+      showToast("Profile picture updated!");
+    }
+
+    async function removeAvatar() {
+      const { error } = await window.supabaseClient
+        .from("profiles")
+        .update({ avatar_url: null, updated_at: new Date().toISOString() })
+        .eq("id", currentUser.id);
+
+      if (error) {
+        showToast("Failed to remove photo: " + error.message, "error");
+        return;
+      }
+      renderAvatar(null);
+      showToast("Profile picture removed.");
+    }
 
     async function handleUpdateProfile(e) {
       e.preventDefault();
-      const full_name = document.getElementById('input-fullname').value.trim();
-      const username = document.getElementById('input-username').value.trim().toLowerCase();
-      const is_leader = document.querySelector('input[name="is_leader"]:checked').value === 'true';
-      const role = is_leader ? 'leader' : 'member';
+      const btn = document.getElementById("save-profile-btn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
 
-      const { error } = await window.supabaseClient
-        .from('profiles')
-        .update({ full_name, username, is_leader, role, updated_ai: new Date() })
-        .eq('id', currentUser.id);
+      try {
+        const full_name = document.getElementById("input-fullname").value.trim();
+        const username = document.getElementById("input-username").value.trim().toLowerCase();
+        const bio = document.getElementById("input-bio").value.trim();
+        const is_leader = document.querySelector('input[name="is_leader"]:checked')?.value === "true";
+        const role = is_leader ? "leader" : "member";
 
-      const toast = document.getElementById('toast-msg');
-      toast.hidden = false;
+        if (username.length < 3 || !/^[a-z0-9_]+$/.test(username)) {
+          throw new Error("Username must be at least 3 characters (letters, numbers, or underscores only).");
+        }
+
+        // Check duplicate username excluding current user
+        const { data: available, error: rpcErr } = await window.supabaseClient.rpc("is_username_available", {
+          input_username: username,
+          exclude_user_id: currentUser.id,
+        });
+        if (!rpcErr && available === false) {
+          throw new Error("That username is already taken by another user.");
+        }
+
+        const { error } = await window.supabaseClient
+          .from("profiles")
+          .upsert({
+            id: currentUser.id,
+            full_name,
+            username,
+            email: currentUser.email,
+            bio,
+            is_leader,
+            role,
+            avatar_url: currentAvatarUrl,
+            updated_at: new Date().toISOString(),
+          }, { onConflict: "id" });
+
+        if (error) throw error;
+
+        document.getElementById("profile-display-title").textContent = full_name;
+        document.getElementById("header-role-badge").textContent = is_leader ? "👑 Leader" : "👤 Member";
+        showToast("Profile saved successfully!");
+      } catch (err) {
+        showToast(err.message || "Failed to update profile.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Profile Changes";
+      }
+    }
+
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      const newPass = document.getElementById("new-password").value;
+      const confirmPass = document.getElementById("confirm-password").value;
+      if (newPass.length < 8) {
+        showToast("Password must be at least 8 characters.", "error");
+        return;
+      }
+      if (newPass !== confirmPass) {
+        showToast("Passwords do not match.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("save-pass-btn");
+      btn.disabled = true;
+      btn.textContent = "Updating...";
+
+      const { error } = await window.supabaseClient.auth.updateUser({ password: newPass });
+      btn.disabled = false;
+      btn.textContent = "Update Password";
+
       if (error) {
-        toast.className = "p-4 rounded-xl text-xs font-bold shadow-sm bg-rose-50 text-rose-800 border border-rose-200";
-        toast.textContent = "Error: " + error.message;
+        showToast(error.message, "error");
       } else {
-        toast.className = "p-4 rounded-xl text-xs font-bold shadow-sm bg-emerald-50 text-emerald-800 border border-emerald-200";
-        toast.textContent = "Profile updated successfully! Refreshing...";
-        setTimeout(() => window.location.href = 'index.html', 1000);
+        document.getElementById("new-password").value = "";
+        document.getElementById("confirm-password").value = "";
+        showToast("Password updated successfully!");
       }
     }
 
     async function handleSignOut() {
       await window.supabaseClient.auth.signOut();
-      window.location.href = 'signup.html';
+      window.location.href = "signup.html";
     }
   </script>
 
-</body></html>
+</body>
+</html>

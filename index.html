@@ -1,12 +1,14 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TaskFlow AI — Project &amp; Team Workflow</title>
+  <title>TaskFlow AI — Project &amp; Team Workspace</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
     html { scroll-behavior: smooth; }
     body { font-family: 'Inter', sans-serif; background-color: #FDF8F5; color: #291811; }
@@ -17,34 +19,38 @@
 <body class="bg-gradient-to-b from-[#FDF8F5] to-[#EADBC8] min-h-screen flex flex-col">
 
   <!-- Top Floating Header -->
-  <div class="sticky top-0 z-40 px-6 pt-6">
-    <header class="max-w-6xl mx-auto bg-white/95 border border-[#D9C3A5] rounded-full px-8 py-3 shadow-md flex items-center justify-between gap-6">
-      <a href="index.html" class="flex items-center gap-2 shrink-0">
+  <div class="sticky top-0 z-40 px-4 md:px-6 pt-5">
+    <header class="max-w-6xl mx-auto bg-white/95 backdrop-blur border border-[#D9C3A5] rounded-full px-5 md:px-8 py-3 shadow-md flex items-center justify-between gap-4">
+      <a href="index.html" onclick="if(activeProject){event.preventDefault();backToProjects();}" class="flex items-center gap-2 shrink-0">
         <span class="w-8 h-8 rounded-full bg-[#291811] text-[#FACC15] flex items-center justify-center font-bold text-sm">T</span>
-        <span class="font-bold text-xl text-[#291811]">TaskFlow AI</span>
+        <span class="font-bold text-lg md:text-xl text-[#291811]">TaskFlow AI</span>
       </a>
 
-      <div class="flex items-center gap-4">
-        <div id="header-role-badge" class="px-3 py-1 rounded-full bg-[#FEF08A] text-[#291811] text-xs font-bold uppercase tracking-wider" hidden>
-          Loading Role...
-        </div>
-        <a href="profile.html" class="text-sm font-semibold text-[#6B4F3A] hover:text-[#291811]">Settings</a>
-        <button onclick="handleSignOut()" class="px-4 py-1.5 rounded-full bg-rose-100 text-rose-700 hover:bg-rose-200 text-xs font-semibold transition-colors">
+      <div class="flex items-center gap-2.5 md:gap-4">
+        <span id="header-role-badge" class="hidden sm:inline-flex px-3 py-1 rounded-full bg-[#FEF08A] text-[#291811] text-xs font-bold uppercase tracking-wider" hidden></span>
+        <a href="profile.html" class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#D9C3A5] bg-[#FDF8F5] hover:bg-[#F5EBE0] transition-colors">
+          <span id="header-avatar" class="w-6 h-6 rounded-full bg-[#291811] text-[#FACC15] text-[11px] font-bold flex items-center justify-center overflow-hidden">U</span>
+          <span id="header-username" class="text-xs font-bold text-[#291811] max-w-[110px] truncate">Settings</span>
+        </a>
+        <button onclick="handleSignOut()" class="px-3.5 py-1.5 rounded-full bg-rose-100 text-rose-700 hover:bg-rose-200 text-xs font-semibold transition-colors">
           Sign Out
         </button>
       </div>
     </header>
   </div>
 
-  <!-- Main Workspace Container -->
-  <main class="max-w-6xl mx-auto px-6 pt-8 pb-24 flex-1 flex flex-col gap-8 w-full">
+  <!-- Toast Banner -->
+  <div id="toast-msg" class="fixed top-24 right-6 z-50 max-w-sm px-5 py-3.5 rounded-2xl text-xs font-bold shadow-2xl border" hidden></div>
 
-    <!-- Projects Selector & Header -->
-    <div class="bg-white border border-[#D9C3A5] rounded-3xl p-8 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <div class="flex flex-col gap-2">
+  <!-- Main Workspace Container -->
+  <main class="max-w-6xl mx-auto px-4 md:px-6 pt-8 pb-28 flex-1 flex flex-col gap-8 w-full">
+
+    <!-- Projects Header -->
+    <div id="projects-header-card" class="bg-white border border-[#D9C3A5] rounded-3xl p-6 md:p-8 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex flex-col gap-1.5">
         <span class="text-xs font-bold text-[#B45309] uppercase tracking-wider">Active Workspace</span>
-        <h1 id="workspace-title" class="text-3xl font-extrabold text-[#291811]">My Projects</h1>
-        <p class="text-sm text-[#6B4F3A]">Select a project to collaborate, assign tasks, and track real-time progress.</p>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-[#291811]">My Projects</h1>
+        <p id="workspace-subtitle" class="text-sm text-[#6B4F3A]">Select a project to collaborate, assign tasks, and track real-time progress.</p>
       </div>
 
       <div id="leader-actions-container" hidden class="flex items-center gap-3">
@@ -54,76 +60,94 @@
       </div>
     </div>
 
-    <!-- Projects List Grid -->
+    <!-- Projects Grid -->
     <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-white border border-[#D9C3A5] rounded-3xl p-6 shadow-md text-sm text-[#6B4F3A]">
+      <div class="col-span-full bg-white border border-[#D9C3A5] rounded-3xl p-6 shadow-md text-sm text-[#6B4F3A]">
         Loading projects...
       </div>
     </div>
 
-    <!-- Active Project Board View (Hidden until a project is selected) -->
-    <div id="active-project-view" hidden class="flex flex-col gap-8">
-      
-      <div class="bg-white border border-[#D9C3A5] rounded-3xl p-8 shadow-xl flex flex-col gap-6">
-        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-[#D9C3A5] pb-6">
-          <div class="flex flex-col gap-1">
-            <button onclick="backToProjects()" class="text-xs font-bold text-[#B45309] hover:underline w-fit mb-2">← Back to All Projects</button>
-            <h2 id="active-proj-title" class="text-2xl font-bold text-[#291811]">Project Title</h2>
+    <!-- Active Project Board View -->
+    <div id="active-project-view" hidden class="flex flex-col gap-6">
+      <div class="bg-white border border-[#D9C3A5] rounded-3xl p-6 md:p-8 shadow-xl flex flex-col gap-6">
+
+        <!-- Project Top Bar -->
+        <div class="flex flex-col md:flex-row items-start md:items-start justify-between gap-4 border-b border-[#D9C3A5] pb-6">
+          <div class="flex flex-col gap-1.5 flex-1">
+            <button onclick="backToProjects()" class="text-xs font-bold text-[#B45309] hover:underline w-fit mb-1">← Back to All Projects</button>
+            <h2 id="active-proj-title" class="text-2xl md:text-3xl font-extrabold text-[#291811]">Project Title</h2>
             <p id="active-proj-desc" class="text-sm text-[#6B4F3A]">Project description...</p>
           </div>
 
-          <div id="active-proj-leader-actions" hidden class="flex items-center gap-3">
-            <button onclick="openAddTaskModal()" class="px-5 py-2.5 rounded-full bg-[#B45309] text-white hover:bg-[#3B1E08] font-semibold text-xs shadow-md flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-[16px]">add</span> Add Task
+          <div id="active-proj-leader-actions" hidden class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button onclick="openAddTaskModal()" class="px-4 py-2.5 rounded-full bg-[#B45309] text-white hover:bg-[#3B1E08] font-semibold text-xs shadow-md flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]">add_task</span> Add Task
             </button>
-            <button onclick="openAddMemberModal()" class="px-5 py-2.5 rounded-full bg-[#291811] text-[#FACC15] hover:bg-[#3B1E08] font-semibold text-xs shadow-md flex items-center gap-1.5">
+            <button onclick="openAddMemberModal()" class="px-4 py-2.5 rounded-full bg-[#291811] text-[#FACC15] hover:bg-[#3B1E08] font-semibold text-xs shadow-md flex items-center gap-1.5">
               <span class="material-symbols-outlined text-[16px]">person_add</span> Add Members
+            </button>
+            <button onclick="handleDeleteProject()" title="Delete project" class="px-3 py-2.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 font-semibold text-xs flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px]">delete</span>
             </button>
           </div>
         </div>
 
-        <!-- Project Members Chips -->
+        <!-- Progress Bar -->
         <div class="flex flex-col gap-2">
-          <span class="text-xs font-bold text-[#6B4F3A]">Team Members:</span>
-          <div id="active-proj-members" class="flex flex-wrap gap-2">
-            <!-- Rendered dynamically -->
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="text-[#6B4F3A]">Overall Progress</span>
+            <span id="active-proj-progress-text" class="text-[#291811]">0% (0 / 0 done)</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-[#F5EBE0] border border-[#D9C3A5]/60 overflow-hidden">
+            <div id="active-proj-progress-bar" class="h-full bg-[#B45309] rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Project Members + Filters -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1.5">
+            <span class="text-xs font-bold text-[#6B4F3A]">Joined Team Members</span>
+            <div id="active-proj-members" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="filter-all-btn" onclick="setTaskFilter('all')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#291811] text-[#FACC15]">All Tasks</button>
+            <button id="filter-mine-btn" onclick="setTaskFilter('mine')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F5EBE0] text-[#6B4F3A] hover:text-[#291811]">My Tasks</button>
           </div>
         </div>
 
         <!-- Kanban Board (3 Columns) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
-          
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+
           <!-- To Do -->
           <div class="bg-[#F5EBE0] rounded-2xl p-4 border border-[#D9C3A5] flex flex-col gap-3">
             <div class="flex items-center justify-between text-xs font-bold text-[#291811]">
               <span>To Do</span>
-              <span id="count-todo" class="px-2 py-0.5 rounded-full bg-white">0</span>
+              <span id="count-todo" class="px-2 py-0.5 rounded-full bg-white border border-[#D9C3A5]/50">0</span>
             </div>
-            <div id="list-todo" class="flex flex-col gap-3 min-h-[200px]"></div>
+            <div id="list-todo" class="flex flex-col gap-3 min-h-[180px]"></div>
           </div>
 
           <!-- In Progress -->
           <div class="bg-[#F5EBE0] rounded-2xl p-4 border border-[#D9C3A5] flex flex-col gap-3">
             <div class="flex items-center justify-between text-xs font-bold text-[#291811]">
               <span>In Progress</span>
-              <span id="count-inprogress" class="px-2 py-0.5 rounded-full bg-white">0</span>
+              <span id="count-inprogress" class="px-2 py-0.5 rounded-full bg-white border border-[#D9C3A5]/50">0</span>
             </div>
-            <div id="list-inprogress" class="flex flex-col gap-3 min-h-[200px]"></div>
+            <div id="list-inprogress" class="flex flex-col gap-3 min-h-[180px]"></div>
           </div>
 
           <!-- Done -->
           <div class="bg-[#F5EBE0] rounded-2xl p-4 border border-[#D9C3A5] flex flex-col gap-3">
             <div class="flex items-center justify-between text-xs font-bold text-[#291811]">
               <span>Done</span>
-              <span id="count-done" class="px-2 py-0.5 rounded-full bg-white">0</span>
+              <span id="count-done" class="px-2 py-0.5 rounded-full bg-white border border-[#D9C3A5]/50">0</span>
             </div>
-            <div id="list-done" class="flex flex-col gap-3 min-h-[200px]"></div>
+            <div id="list-done" class="flex flex-col gap-3 min-h-[180px]"></div>
           </div>
 
         </div>
-
       </div>
-
     </div>
 
   </main>
@@ -131,20 +155,20 @@
 
   <!-- ================= NEW PROJECT MODAL ================= -->
   <div id="project-modal" hidden class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="max-w-md w-full bg-white border border-[#D9C3A5] rounded-3xl p-8 shadow-2xl flex flex-col gap-6 relative">
+    <div class="max-w-md w-full bg-white border border-[#D9C3A5] rounded-3xl p-8 shadow-2xl flex flex-col gap-5">
       <h3 class="text-xl font-bold text-[#291811]">Create New Project</h3>
       <form onsubmit="handleCreateProject(event)" class="flex flex-col gap-4">
         <div class="flex flex-col gap-1.5">
           <label class="text-xs font-bold text-[#6B4F3A]">Project Title</label>
-          <input id="proj-title" type="text" required placeholder="e.g. Website Rebrand" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309]">
+          <input id="proj-title" type="text" required placeholder="e.g. Website Rebrand" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:outline-none focus:border-[#B45309]">
         </div>
         <div class="flex flex-col gap-1.5">
           <label class="text-xs font-bold text-[#6B4F3A]">Description</label>
-          <textarea id="proj-desc" rows="3" placeholder="Brief overview of project goals..." class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309]"></textarea>
+          <textarea id="proj-desc" rows="3" placeholder="Brief overview of project goals..." class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:outline-none focus:border-[#B45309]"></textarea>
         </div>
-        <div class="flex justify-end gap-3 mt-2">
+        <div class="flex justify-end gap-3 mt-1">
           <button type="button" onclick="closeNewProjectModal()" class="px-5 py-2.5 rounded-full bg-[#EADBC8] text-[#291811] font-semibold text-xs">Cancel</button>
-          <button type="submit" class="px-6 py-2.5 rounded-full bg-[#B45309] text-white font-semibold text-xs shadow-md">Create Project</button>
+          <button type="submit" class="px-6 py-2.5 rounded-full bg-[#B45309] text-white hover:bg-[#3B1E08] font-semibold text-xs shadow-md">Create Project</button>
         </div>
       </form>
     </div>
@@ -153,23 +177,25 @@
 
   <!-- ================= ADD TASK MODAL ================= -->
   <div id="task-modal" hidden class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="max-w-md w-full bg-white border border-[#D9C3A5] rounded-3xl p-8 shadow-2xl flex flex-col gap-6 relative">
-      <h3 class="text-xl font-bold text-[#291811]">Create New Task</h3>
+    <div class="max-w-md w-full bg-white border border-[#D9C3A5] rounded-3xl p-8 shadow-2xl flex flex-col gap-5">
+      <h3 class="text-xl font-bold text-[#291811]">Create &amp; Assign Task</h3>
       <form onsubmit="handleCreateTask(event)" class="flex flex-col gap-4">
         <div class="flex flex-col gap-1.5">
           <label class="text-xs font-bold text-[#6B4F3A]">Task Title</label>
-          <input id="task-title" type="text" required placeholder="e.g. Implement OAuth" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309]">
+          <input id="task-title" type="text" required placeholder="e.g. Build Login Page" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:outline-none focus:border-[#B45309]">
         </div>
         <div class="flex flex-col gap-1.5">
-          <label class="text-xs font-bold text-[#6B4F3A]">Assignee</label>
-          <select id="task-assignee" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309]">
-            <!-- Populated with project members -->
-          </select>
+          <label class="text-xs font-bold text-[#6B4F3A]">Description (optional)</label>
+          <textarea id="task-desc" rows="2" placeholder="Steps or acceptance criteria..." class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-2.5 text-sm text-[#291811] focus:outline-none focus:border-[#B45309]"></textarea>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label class="text-xs font-bold text-[#6B4F3A]">Assign To</label>
+          <select id="task-assignee" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:outline-none focus:border-[#B45309]"></select>
         </div>
         <div class="grid grid-cols-2 gap-4">
           <div class="flex flex-col gap-1.5">
             <label class="text-xs font-bold text-[#6B4F3A]">Priority</label>
-            <select id="task-priority" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-3 py-2 text-sm text-[#291811]">
+            <select id="task-priority" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-3 py-2.5 text-sm text-[#291811]">
               <option value="low">Low</option>
               <option value="medium" selected>Medium</option>
               <option value="high">High</option>
@@ -178,12 +204,12 @@
           </div>
           <div class="flex flex-col gap-1.5">
             <label class="text-xs font-bold text-[#6B4F3A]">Due Date</label>
-            <input id="task-duedate" type="date" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-3 py-2 text-sm text-[#291811]">
+            <input id="task-duedate" type="date" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-3 py-2.5 text-sm text-[#291811]">
           </div>
         </div>
-        <div class="flex justify-end gap-3 mt-2">
+        <div class="flex justify-end gap-3 mt-1">
           <button type="button" onclick="closeAddTaskModal()" class="px-5 py-2.5 rounded-full bg-[#EADBC8] text-[#291811] font-semibold text-xs">Cancel</button>
-          <button type="submit" class="px-6 py-2.5 rounded-full bg-[#B45309] text-white font-semibold text-xs shadow-md">Create Task</button>
+          <button type="submit" class="px-6 py-2.5 rounded-full bg-[#B45309] text-white hover:bg-[#3B1E08] font-semibold text-xs shadow-md">Create Task</button>
         </div>
       </form>
     </div>
@@ -192,18 +218,19 @@
 
   <!-- ================= ADD MEMBER MODAL ================= -->
   <div id="member-modal" hidden class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="max-w-md w-full bg-white border border-[#D9C3A5] rounded-3xl p-8 shadow-2xl flex flex-col gap-6 relative">
-      <h3 class="text-xl font-bold text-[#291811]">Add Team Member</h3>
+    <div class="max-w-md w-full bg-white border border-[#D9C3A5] rounded-3xl p-8 shadow-2xl flex flex-col gap-5">
+      <div>
+        <h3 class="text-xl font-bold text-[#291811]">Add Team Members</h3>
+        <p class="text-xs text-[#6B4F3A] mt-0.5">Invites are auto-accepted so members join instantly.</p>
+      </div>
       <div class="flex flex-col gap-3">
         <div class="flex gap-2">
-          <input id="member-search-input" type="text" placeholder="Search by username or email..." class="flex-1 rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309]">
-          <button onclick="searchUsers()" class="px-5 py-3 rounded-full bg-[#291811] text-[#FACC15] font-semibold text-xs">Search</button>
+          <input id="member-search-input" type="text" oninput="searchUsers()" placeholder="Search name, username, or email..." class="flex-1 rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-2.5 text-sm text-[#291811] focus:outline-none focus:border-[#B45309]">
+          <button onclick="searchUsers()" class="px-4 py-2.5 rounded-full bg-[#291811] text-[#FACC15] font-semibold text-xs">Search</button>
         </div>
-        <div id="member-search-results" class="flex flex-col gap-2 max-h-48 overflow-y-auto">
-          <!-- Search results -->
-        </div>
+        <div id="member-search-results" class="flex flex-col gap-2 max-h-60 overflow-y-auto"></div>
       </div>
-      <div class="flex justify-end mt-2">
+      <div class="flex justify-end">
         <button type="button" onclick="closeAddMemberModal()" class="px-5 py-2.5 rounded-full bg-[#EADBC8] text-[#291811] font-semibold text-xs">Done</button>
       </div>
     </div>
@@ -211,31 +238,36 @@
 
 
   <!-- ================= AI COPILOT DRAWER ================= -->
-  <div id="ai-drawer" hidden class="fixed bottom-20 right-6 z-50 w-80 bg-white/95 backdrop-blur-md border border-[#D9C3A5] rounded-3xl shadow-2xl overflow-hidden flex flex-col">
-    <div class="px-4 py-3 bg-[#291811] text-[#FFFBEB] flex items-center justify-between">
+  <div id="ai-drawer" hidden class="fixed bottom-20 right-4 md:right-6 z-50 w-[calc(100vw-2rem)] max-w-sm h-[480px] bg-white/95 backdrop-blur-md border border-[#D9C3A5] rounded-3xl shadow-2xl overflow-hidden flex flex-col">
+    <div class="px-4 py-3 bg-[#291811] text-[#FFFBEB] flex items-center justify-between shrink-0">
       <div class="flex items-center gap-2">
         <span class="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
         <span class="font-bold text-xs text-[#FACC15]">TaskFlow AI Copilot</span>
       </div>
       <button onclick="toggleAiDrawer()" class="text-[#EADBC8] hover:text-white">
-        <span class="material-symbols-outlined text-sm">close</span>
+        <span class="material-symbols-outlined text-[18px]">close</span>
       </button>
     </div>
-    <div id="ai-messages" class="p-4 flex flex-col gap-3 max-h-60 overflow-y-auto text-xs">
-      <div class="bg-[#F5EBE0] rounded-xl p-3 border border-[#D9C3A5]">
-        <p class="text-[#291811]">Hello! Ask me to summarize your active project or generate tasks.</p>
-      </div>
+
+    <!-- Quick Prompt Chips -->
+    <div class="px-3 py-2 bg-[#FDF8F5] border-b border-[#D9C3A5] flex gap-1.5 overflow-x-auto shrink-0">
+      <button type="button" onclick="sendQuickPrompt('List available team members (User A, B, C)')" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-white border border-[#D9C3A5] text-[10px] font-bold text-[#6B4F3A] hover:border-[#B45309]">List members</button>
+      <button type="button" onclick="sendQuickPrompt('Create 3 tasks for this project and assign them to User A, User B, and User C')" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-white border border-[#D9C3A5] text-[10px] font-bold text-[#6B4F3A] hover:border-[#B45309]">Auto-assign A/B/C</button>
+      <button type="button" onclick="sendQuickPrompt('Summarize this project progress and overdue tasks')" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-white border border-[#D9C3A5] text-[10px] font-bold text-[#6B4F3A] hover:border-[#B45309]">Summary</button>
     </div>
-    <form onsubmit="handleAiChat(event)" class="p-3 border-t border-[#D9C3A5] bg-white flex items-center gap-2">
-      <input id="ai-input" type="text" placeholder="Ask AI Copilot..." class="flex-1 rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-3 py-2 text-xs focus:ring-1 focus:ring-[#B45309]">
-      <button type="submit" class="w-7 h-7 rounded-xl bg-[#B45309] text-white flex items-center justify-center">
-        <span class="material-symbols-outlined text-sm">arrow_upward</span>
+
+    <div id="ai-messages" class="flex-1 p-4 flex flex-col gap-3 overflow-y-auto text-xs"></div>
+
+    <form onsubmit="handleAiChat(event)" class="p-3 border-t border-[#D9C3A5] bg-white flex items-center gap-2 shrink-0">
+      <input id="ai-input" type="text" placeholder="Ask Copilot to plan or assign tasks..." class="flex-1 rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-3 py-2.5 text-xs focus:outline-none focus:ring-1 focus:ring-[#B45309]">
+      <button type="submit" id="ai-send-btn" class="w-9 h-9 rounded-xl bg-[#B45309] text-white hover:bg-[#3B1E08] flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[18px]">arrow_upward</span>
       </button>
     </form>
   </div>
 
-  <button onclick="toggleAiDrawer()" aria-label="Open AI Copilot" class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-[#291811] text-[#FACC15] border-2 border-[#D9C3A5] shadow-2xl hover:scale-105 transition-transform flex items-center justify-center">
-    🤖
+  <button onclick="toggleAiDrawer()" aria-label="Open AI Copilot" class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#291811] text-[#FACC15] border-2 border-[#D9C3A5] shadow-2xl hover:scale-105 active:scale-95 transition-transform flex items-center justify-center">
+    <span class="material-symbols-outlined text-[28px]">smart_toy</span>
   </button>
 
 
@@ -244,427 +276,755 @@
     let currentUser = null;
     let currentProfile = null;
     let projectsList = [];
+    let projectTaskStats = {};
     let activeProject = null;
     let projectMembersList = [];
     let projectTasksList = [];
+    let currentTaskFilter = "all";
+    let toastTimer = null;
 
-    const SUPABASE_EDGE_AI_URL = "https://eutshovijegpsrosedbp.supabase.co/functions/v1/ai-copilot";
+    function showToast(text, type = "success") {
+      const toast = document.getElementById("toast-msg");
+      toast.textContent = text;
+      toast.hidden = false;
+      toast.className = "fixed top-24 right-6 z-50 max-w-sm px-5 py-3.5 rounded-2xl text-xs font-bold shadow-2xl border " + (
+        type === "error"
+          ? "bg-rose-50 text-rose-800 border-rose-200"
+          : "bg-emerald-50 text-emerald-800 border-emerald-200"
+      );
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 3500);
+    }
 
-    window.addEventListener('DOMContentLoaded', async () => {
+    function escapeInitial(name) {
+      return (name || "U").trim().charAt(0).toUpperCase();
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
       if (!window.supabaseClient) {
-        alert("Supabase client failed to load.");
-        window.location.href = 'signup.html';
+        window.location.href = "signup.html";
         return;
       }
 
       const { data: { session } } = await window.supabaseClient.auth.getSession();
       if (!session) {
-        window.location.href = 'signup.html';
+        window.location.href = "signup.html";
         return;
       }
 
       currentUser = session.user;
       await loadUserProfile();
       await loadProjects();
+      appendAiMessage("assistant", "Hi! I'm your TaskFlow AI Copilot. Open a project and ask me to list members, create tasks for User A/B/C, or summarize progress.");
     });
 
     async function loadUserProfile() {
       const { data: profile } = await window.supabaseClient
-        .from('profiles')
-        .select('*')
-        .eq('id', currentUser.id)
+        .from("profiles")
+        .select("*")
+        .eq("id", currentUser.id)
         .maybeSingle();
 
-      currentProfile = profile || { username: currentUser.email.split('@')[0], is_leader: false };
-      
-      const roleBadge = document.getElementById('header-role-badge');
-      roleBadge.hidden = false;
-      roleBadge.textContent = currentProfile.is_leader ? '👑 Leader' : '👤 Member';
+      const fallbackUsername = currentUser.user_metadata?.username || currentUser.email.split("@")[0];
+      currentProfile = profile || {
+        username: fallbackUsername,
+        full_name: currentUser.user_metadata?.full_name || fallbackUsername,
+        is_leader: Boolean(currentUser.user_metadata?.is_leader),
+      };
 
-      if (currentProfile.is_leader) {
-        document.getElementById('leader-actions-container').hidden = false;
+      const roleBadge = document.getElementById("header-role-badge");
+      roleBadge.hidden = false;
+      roleBadge.textContent = currentProfile.is_leader ? "👑 Leader" : "👤 Member";
+
+      document.getElementById("header-username").textContent = currentProfile.username || "Profile";
+      const avatarEl = document.getElementById("header-avatar");
+      if (currentProfile.avatar_url) {
+        avatarEl.innerHTML = "";
+        const img = document.createElement("img");
+        img.src = currentProfile.avatar_url;
+        img.alt = currentProfile.username || "Avatar";
+        img.className = "w-full h-full object-cover";
+        avatarEl.appendChild(img);
+      } else {
+        avatarEl.textContent = escapeInitial(currentProfile.full_name || currentProfile.username);
       }
+
+      document.getElementById("leader-actions-container").hidden = !currentProfile.is_leader;
+      document.getElementById("workspace-subtitle").textContent = currentProfile.is_leader
+        ? "Create projects, add team members, and assign tasks manually or with AI Copilot."
+        : "View projects you joined, work on your assigned tasks, and mark them done.";
     }
 
     async function loadProjects() {
-      try {
-        // Fetch projects owned or joined
-        const { data: ownedProjects } = await window.supabaseClient
-          .from('projects')
-          .select('*')
-          .eq('owner_id', currentUser.id);
+      const { data: ownedProjects, error: e1 } = await window.supabaseClient
+        .from("projects")
+        .select("*")
+        .eq("owner_id", currentUser.id)
+        .order("created_at", { ascending: false });
 
-        const { data: memberMemberships } = await window.supabaseClient
-          .from('project_members')
-          .select('project_id')
-          .eq('user_id', currentUser.id);
-
-        let joinedProjIds = (memberMemberships || []).map(m => m.project_id);
-        let joinedProjects = [];
-        if (joinedProjIds.length > 0) {
-          const { data: jp } = await window.supabaseClient
-            .from('projects')
-            .select('*')
-            .in('id', joinedProjIds);
-          joinedProjects = jp || [];
-        }
-
-        // Combine unique
-        const map = new Map();
-        [...(ownedProjects || []), ...joinedProjects].forEach(p => map.set(p.id, p));
-        projectsList = Array.from(map.values());
-
-        renderProjectsGrid();
-      } catch (err) {
-        console.error("Error loading projects:", err);
-      }
-    }
-
-    function renderProjectsGrid() {
-      const grid = document.getElementById('projects-grid');
-      grid.innerHTML = '';
-
-      if (projectsList.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-3 bg-white border border-[#D9C3A5] rounded-3xl p-8 text-center text-sm text-[#6B4F3A]">
-            No projects found. ${currentProfile.is_leader ? 'Click "New Project" above to create your first project!' : 'Ask a project leader to add you to a project.'}
-          </div>
-        `;
+      if (e1) {
+        showToast("Error loading projects: " + e1.message, "error");
         return;
       }
 
-      projectsList.forEach(proj => {
-        const card = document.createElement('div');
+      const { data: memberships } = await window.supabaseClient
+        .from("project_members")
+        .select("project_id")
+        .eq("user_id", currentUser.id);
+
+      const joinedIds = (memberships || []).map((m) => m.project_id);
+      let joinedProjects = [];
+      if (joinedIds.length > 0) {
+        const { data: jp } = await window.supabaseClient
+          .from("projects")
+          .select("*")
+          .in("id", joinedIds);
+        joinedProjects = jp || [];
+      }
+
+      const map = new Map();
+      [...(ownedProjects || []), ...joinedProjects].forEach((p) => map.set(p.id, p));
+      projectsList = Array.from(map.values());
+
+      // Load task progress stats per project
+      projectTaskStats = {};
+      if (projectsList.length > 0) {
+        const ids = projectsList.map((p) => p.id);
+        const { data: allTasks } = await window.supabaseClient
+          .from("tasks")
+          .select("project_id, status")
+          .in("project_id", ids);
+        (allTasks || []).forEach((t) => {
+          if (!projectTaskStats[t.project_id]) projectTaskStats[t.project_id] = { total: 0, done: 0 };
+          projectTaskStats[t.project_id].total++;
+          if (t.status === "done") projectTaskStats[t.project_id].done++;
+        });
+      }
+
+      renderProjectsGrid();
+    }
+
+    function renderProjectsGrid() {
+      const grid = document.getElementById("projects-grid");
+      grid.innerHTML = "";
+
+      if (projectsList.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "col-span-full bg-white border border-[#D9C3A5] rounded-3xl p-10 text-center text-sm text-[#6B4F3A] shadow-md";
+        empty.textContent = currentProfile.is_leader
+          ? 'No projects yet. Click "+ New Project" above to create your first project!'
+          : "You haven't been added to any project yet. Ask a Project Leader to add you.";
+        grid.appendChild(empty);
+        return;
+      }
+
+      projectsList.forEach((proj) => {
+        const stat = projectTaskStats[proj.id] || { total: 0, done: 0 };
+        const pct = stat.total > 0 ? Math.round((stat.done / stat.total) * 100) : 0;
+
+        const card = document.createElement("div");
         card.className = "bg-white border border-[#D9C3A5] rounded-3xl p-6 shadow-md hover:shadow-xl transition-all flex flex-col gap-4 cursor-pointer";
         card.onclick = () => selectProject(proj.id);
-        card.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="px-3 py-1 rounded-full bg-[#FEF08A] text-[#291811] text-[10px] font-bold uppercase">${proj.status}</span>
-            <span class="text-xs text-[#6B4F3A]">Open Project →</span>
-          </div>
-          <h3 class="text-lg font-bold text-[#291811]">${proj.title}</h3>
-          <p class="text-xs text-[#6B4F3A] line-clamp-2">${proj.description || 'No description provided.'}</p>
-        `;
+
+        const top = document.createElement("div");
+        top.className = "flex items-center justify-between";
+        const statusBadge = document.createElement("span");
+        statusBadge.className = "px-3 py-1 rounded-full bg-[#FEF08A] text-[#291811] text-[10px] font-bold uppercase";
+        statusBadge.textContent = proj.status;
+        const openTxt = document.createElement("span");
+        openTxt.className = "text-xs font-bold text-[#B45309]";
+        openTxt.textContent = "Open →";
+        top.append(statusBadge, openTxt);
+
+        const titleEl = document.createElement("h3");
+        titleEl.className = "text-lg font-bold text-[#291811]";
+        titleEl.textContent = proj.title;
+
+        const descEl = document.createElement("p");
+        descEl.className = "text-xs text-[#6B4F3A] line-clamp-2 flex-1";
+        descEl.textContent = proj.description || "No description provided.";
+
+        const progWrap = document.createElement("div");
+        progWrap.className = "flex flex-col gap-1.5 pt-2";
+        const progRow = document.createElement("div");
+        progRow.className = "flex items-center justify-between text-[11px] font-bold text-[#6B4F3A]";
+        const progLeft = document.createElement("span");
+        progLeft.textContent = `${stat.done}/${stat.total} tasks done`;
+        const progRight = document.createElement("span");
+        progRight.className = "text-[#291811]";
+        progRight.textContent = `${pct}%`;
+        progRow.append(progLeft, progRight);
+
+        const track = document.createElement("div");
+        track.className = "w-full h-2 rounded-full bg-[#F5EBE0] overflow-hidden";
+        const bar = document.createElement("div");
+        bar.className = "h-full bg-[#B45309] rounded-full";
+        bar.style.width = `${pct}%`;
+        track.appendChild(bar);
+        progWrap.append(progRow, track);
+
+        card.append(top, titleEl, descEl, progWrap);
         grid.appendChild(card);
       });
     }
 
     async function selectProject(projId) {
-      activeProject = projectsList.find(p => p.id === projId);
+      activeProject = projectsList.find((p) => p.id === projId);
       if (!activeProject) return;
 
-      document.getElementById('projects-grid').hidden = true;
-      document.getElementById('active-project-view').hidden = false;
+      document.getElementById("projects-header-card").hidden = true;
+      document.getElementById("projects-grid").hidden = true;
+      document.getElementById("active-project-view").hidden = false;
 
-      document.getElementById('active-proj-title').textContent = activeProject.title;
-      document.getElementById('active-proj-desc').textContent = activeProject.description || 'No description.';
+      document.getElementById("active-proj-title").textContent = activeProject.title;
+      document.getElementById("active-proj-desc").textContent = activeProject.description || "No description provided.";
 
-      const isProjLeader = activeProject.owner_id === currentUser.id;
-      if (isProjLeader) {
-        document.getElementById('active-proj-leader-actions').hidden = false;
-      } else {
-        document.getElementById('active-proj-leader-actions').hidden = true;
-      }
+      const isProjOwner = activeProject.owner_id === currentUser.id;
+      document.getElementById("active-proj-leader-actions").hidden = !isProjOwner;
 
       await loadProjectDetails();
     }
 
     function backToProjects() {
       activeProject = null;
-      document.getElementById('active-project-view').hidden = true;
-      document.getElementById('projects-grid').hidden = false;
+      document.getElementById("active-project-view").hidden = true;
+      document.getElementById("projects-header-card").hidden = false;
+      document.getElementById("projects-grid").hidden = false;
       loadProjects();
     }
 
     async function loadProjectDetails() {
       if (!activeProject) return;
 
-      // Load members
       const { data: mems } = await window.supabaseClient
-        .from('project_members')
-        .select('user_id, role, profiles(id, username, full_name, avatar_url)')
-        .eq('project_id', activeProject.id);
+        .from("project_members")
+        .select("user_id, role, profiles(id, username, full_name, email, avatar_url)")
+        .eq("project_id", activeProject.id);
 
       projectMembersList = mems || [];
       renderMembersChips();
       populateAssigneeDropdown();
 
-      // Load tasks
       const { data: tasks } = await window.supabaseClient
-        .from('tasks')
-        .select('*, profiles:assignee_id(username, full_name)')
-        .eq('project_id', activeProject.id);
+        .from("tasks")
+        .select("*, profiles:assignee_id(id, username, full_name)")
+        .eq("project_id", activeProject.id)
+        .order("created_at", { ascending: false });
 
       projectTasksList = tasks || [];
+      updateProgressBar();
       renderKanbanBoard();
     }
 
+    function updateProgressBar() {
+      const total = projectTasksList.length;
+      const done = projectTasksList.filter((t) => t.status === "done").length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById("active-proj-progress-text").textContent = `${pct}% (${done} / ${total} done)`;
+      document.getElementById("active-proj-progress-bar").style.width = `${pct}%`;
+    }
+
     function renderMembersChips() {
-      const container = document.getElementById('active-proj-members');
-      container.innerHTML = '';
+      const container = document.getElementById("active-proj-members");
+      container.innerHTML = "";
+      const isProjOwner = activeProject && activeProject.owner_id === currentUser.id;
 
       if (projectMembersList.length === 0) {
-        container.innerHTML = `<span class="text-xs text-[#6B4F3A] italic">No team members added yet.</span>`;
+        const empty = document.createElement("span");
+        empty.className = "text-xs text-[#6B4F3A] italic";
+        empty.textContent = "No team members added yet.";
+        container.appendChild(empty);
         return;
       }
 
-      projectMembersList.forEach(m => {
+      projectMembersList.forEach((m) => {
         const prof = m.profiles;
-        const chip = document.createElement('div');
-        chip.className = "flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5EBE0] border border-[#D9C3A5] text-xs font-semibold text-[#291811]";
-        chip.innerHTML = `<span>👤</span> <span>${prof?.full_name || prof?.username || 'Member'}</span>`;
+        const name = prof?.full_name || prof?.username || "Member";
+
+        const chip = document.createElement("div");
+        chip.className = "flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-[#F5EBE0] border border-[#D9C3A5] text-xs font-semibold text-[#291811]";
+
+        const badge = document.createElement("span");
+        badge.className = "w-5 h-5 rounded-full bg-[#291811] text-[#FACC15] text-[10px] font-bold flex items-center justify-center overflow-hidden";
+        if (prof?.avatar_url) {
+          const img = document.createElement("img");
+          img.src = prof.avatar_url;
+          img.className = "w-full h-full object-cover";
+          badge.appendChild(img);
+        } else {
+          badge.textContent = escapeInitial(name);
+        }
+
+        const label = document.createElement("span");
+        label.textContent = m.role === "leader" ? `${name} (Leader)` : name;
+
+        chip.append(badge, label);
+
+        if (isProjOwner && m.user_id !== activeProject.owner_id) {
+          const rmBtn = document.createElement("button");
+          rmBtn.type = "button";
+          rmBtn.textContent = "×";
+          rmBtn.title = "Remove member";
+          rmBtn.className = "ml-1 text-rose-600 hover:text-rose-800 font-bold text-sm leading-none";
+          rmBtn.onclick = () => removeMember(m.user_id, name);
+          chip.appendChild(rmBtn);
+        }
+
         container.appendChild(chip);
       });
     }
 
     function populateAssigneeDropdown() {
-      const select = document.getElementById('task-assignee');
-      select.innerHTML = '<option value="">-- Unassigned --</option>';
+      const select = document.getElementById("task-assignee");
+      select.innerHTML = "";
 
-      projectMembersList.forEach(m => {
+      const noneOpt = document.createElement("option");
+      noneOpt.value = "";
+      noneOpt.textContent = "-- Unassigned --";
+      select.appendChild(noneOpt);
+
+      projectMembersList.forEach((m) => {
         const prof = m.profiles;
-        if (prof) {
-          const opt = document.createElement('option');
-          opt.value = prof.id;
-          opt.textContent = prof.full_name || prof.username;
-          select.appendChild(opt);
-        }
+        if (!prof) return;
+        const opt = document.createElement("option");
+        opt.value = prof.id;
+        opt.textContent = `${prof.full_name || prof.username} (@${prof.username})`;
+        select.appendChild(opt);
       });
     }
 
-    function renderKanbanBoard() {
-      const todoList = document.getElementById('list-todo');
-      const inprogList = document.getElementById('list-inprogress');
-      const doneList = document.getElementById('list-done');
+    function setTaskFilter(filter) {
+      currentTaskFilter = filter;
+      const allBtn = document.getElementById("filter-all-btn");
+      const mineBtn = document.getElementById("filter-mine-btn");
+      if (filter === "all") {
+        allBtn.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#291811] text-[#FACC15]";
+        mineBtn.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F5EBE0] text-[#6B4F3A] hover:text-[#291811]";
+      } else {
+        mineBtn.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#291811] text-[#FACC15]";
+        allBtn.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F5EBE0] text-[#6B4F3A] hover:text-[#291811]";
+      }
+      renderKanbanBoard();
+    }
 
-      todoList.innerHTML = '';
-      inprogList.innerHTML = '';
-      doneList.innerHTML = '';
+    function renderKanbanBoard() {
+      const todoList = document.getElementById("list-todo");
+      const inprogList = document.getElementById("list-inprogress");
+      const doneList = document.getElementById("list-done");
+      todoList.innerHTML = "";
+      inprogList.innerHTML = "";
+      doneList.innerHTML = "";
+
+      const isProjOwner = activeProject && activeProject.owner_id === currentUser.id;
+      const visibleTasks = currentTaskFilter === "mine"
+        ? projectTasksList.filter((t) => t.assignee_id === currentUser.id)
+        : projectTasksList;
 
       let cTodo = 0, cInprog = 0, cDone = 0;
 
-      projectTasksList.forEach(t => {
-        const assigneeName = t.profiles?.full_name || t.profiles?.username || 'Unassigned';
-        const card = document.createElement('div');
-        card.className = "bg-white rounded-2xl p-4 border border-[#D9C3A5] shadow-sm flex flex-col gap-2";
-        card.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#FDF8F5] border border-[#D9C3A5] text-[#6B4F3A] uppercase">${t.priority}</span>
-            <span class="text-[10px] font-semibold text-[#6B4F3A]">Assigned: ${assigneeName}</span>
-          </div>
-          <p class="text-xs font-bold text-[#291811]">${t.title}</p>
-          <div class="flex items-center justify-between pt-2">
-            <select onchange="updateTaskStatus('${t.id}', this.value)" class="rounded-lg border border-[#D9C3A5] bg-[#FDF8F5] px-2 py-1 text-[11px] font-semibold text-[#291811]">
-              <option value="todo" ${t.status === 'todo' ? 'selected' : ''}>To Do</option>
-              <option value="in_progress" ${t.status === 'in_progress' ? 'selected' : ''}>In Progress</option>
-              <option value="done" ${t.status === 'done' ? 'selected' : ''}>Done</option>
-            </select>
-            ${t.status !== 'done' ? `<button onclick="markAsDone('${t.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 hover:bg-emerald-200 text-[10px] font-bold">Mark as Done</button>` : ''}
-          </div>
-        `;
+      visibleTasks.forEach((t) => {
+        const assigneeName = t.profiles?.full_name || t.profiles?.username || "Unassigned";
+        const canUpdate = isProjOwner || t.assignee_id === currentUser.id;
 
-        if (t.status === 'todo') { todoList.appendChild(card); cTodo++; }
-        else if (t.status === 'in_progress') { inprogList.appendChild(card); cInprog++; }
-        else if (t.status === 'done') { doneList.appendChild(card); cDone++; }
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl p-4 border border-[#D9C3A5] shadow-sm flex flex-col gap-2.5";
+
+        const topRow = document.createElement("div");
+        topRow.className = "flex items-center justify-between gap-2";
+
+        const prioBadge = document.createElement("span");
+        prioBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded uppercase " + (
+          t.priority === "urgent" ? "bg-[#291811] text-[#FACC15]" :
+          t.priority === "high" ? "bg-rose-100 text-rose-800" :
+          t.priority === "low" ? "bg-slate-100 text-slate-700" :
+          "bg-[#FEF08A] text-[#291811]"
+        );
+        prioBadge.textContent = t.priority;
+
+        const rightTop = document.createElement("div");
+        rightTop.className = "flex items-center gap-1.5";
+        const assignTxt = document.createElement("span");
+        assignTxt.className = "text-[10px] font-semibold text-[#6B4F3A]";
+        assignTxt.textContent = assigneeName;
+        rightTop.appendChild(assignTxt);
+
+        if (isProjOwner) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.textContent = "×";
+          delBtn.title = "Delete task";
+          delBtn.className = "text-rose-500 hover:text-rose-700 font-bold text-sm leading-none ml-1";
+          delBtn.onclick = () => deleteTask(t.id);
+          rightTop.appendChild(delBtn);
+        }
+
+        topRow.append(prioBadge, rightTop);
+
+        const titleEl = document.createElement("p");
+        titleEl.className = "text-xs font-bold text-[#291811]";
+        titleEl.textContent = t.title;
+        card.append(topRow, titleEl);
+
+        if (t.description) {
+          const descEl = document.createElement("p");
+          descEl.className = "text-[11px] text-[#6B4F3A]";
+          descEl.textContent = t.description;
+          card.appendChild(descEl);
+        }
+
+        if (t.due_date) {
+          const dueEl = document.createElement("span");
+          dueEl.className = "text-[10px] font-semibold text-[#B45309]";
+          dueEl.textContent = `Due: ${t.due_date.slice(0, 10)}`;
+          card.appendChild(dueEl);
+        }
+
+        if (canUpdate) {
+          const actions = document.createElement("div");
+          actions.className = "flex flex-wrap items-center gap-1.5 pt-1";
+
+          if (t.status === "todo") {
+            const startBtn = document.createElement("button");
+            startBtn.className = "px-2.5 py-1 rounded-lg bg-[#FEF08A] text-[#291811] hover:bg-[#FACC15] text-[10px] font-bold";
+            startBtn.textContent = "Start";
+            startBtn.onclick = () => updateTaskStatus(t.id, "in_progress");
+            actions.appendChild(startBtn);
+          }
+          if (t.status !== "done") {
+            const doneBtn = document.createElement("button");
+            doneBtn.className = "px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 hover:bg-emerald-200 text-[10px] font-bold";
+            doneBtn.textContent = "Mark Done ✓";
+            doneBtn.onclick = () => updateTaskStatus(t.id, "done");
+            actions.appendChild(doneBtn);
+          } else {
+            const reopenBtn = document.createElement("button");
+            reopenBtn.className = "px-2.5 py-1 rounded-lg bg-[#F5EBE0] text-[#6B4F3A] hover:text-[#291811] text-[10px] font-bold";
+            reopenBtn.textContent = "Reopen";
+            reopenBtn.onclick = () => updateTaskStatus(t.id, "todo");
+            actions.appendChild(reopenBtn);
+          }
+
+          card.appendChild(actions);
+        }
+
+        if (t.status === "todo") { todoList.appendChild(card); cTodo++; }
+        else if (t.status === "in_progress") { inprogList.appendChild(card); cInprog++; }
+        else if (t.status === "done") { doneList.appendChild(card); cDone++; }
       });
 
-      document.getElementById('count-todo').textContent = cTodo;
-      document.getElementById('count-inprogress').textContent = cInprog;
-      document.getElementById('count-done').textContent = cDone;
+      document.getElementById("count-todo").textContent = cTodo;
+      document.getElementById("count-inprogress").textContent = cInprog;
+      document.getElementById("count-done").textContent = cDone;
     }
 
     async function updateTaskStatus(taskId, newStatus) {
       const { error } = await window.supabaseClient
-        .from('tasks')
-        .update({ status: newStatus, updated_at: new Date() })
-        .eq('id', taskId);
+        .from("tasks")
+        .update({ status: newStatus, updated_at: new Date().toISOString() })
+        .eq("id", taskId);
 
       if (error) {
-        alert("Failed to update task status: " + error.message);
+        showToast("Failed to update task: " + error.message, "error");
       } else {
-        selectProject(activeProject.id);
+        showToast(`Task moved to ${newStatus.replace("_", " ")}!`);
+        await loadProjectDetails();
       }
     }
 
-    async function markAsDone(taskId) {
-      await updateTaskStatus(taskId, 'done');
+    async function deleteTask(taskId) {
+      const { error } = await window.supabaseClient.from("tasks").delete().eq("id", taskId);
+      if (error) {
+        showToast("Failed to delete task: " + error.message, "error");
+      } else {
+        showToast("Task deleted.");
+        await loadProjectDetails();
+      }
+    }
+
+    async function removeMember(userId, name) {
+      const { error } = await window.supabaseClient
+        .from("project_members")
+        .delete()
+        .eq("project_id", activeProject.id)
+        .eq("user_id", userId);
+      if (error) {
+        showToast("Failed to remove member: " + error.message, "error");
+      } else {
+        showToast(`Removed ${name} from project.`);
+        await loadProjectDetails();
+      }
+    }
+
+    async function handleDeleteProject() {
+      if (!activeProject) return;
+      if (!confirm(`Delete project "${activeProject.title}" and all its tasks?`)) return;
+      const { error } = await window.supabaseClient.from("projects").delete().eq("id", activeProject.id);
+      if (error) {
+        showToast("Failed to delete project: " + error.message, "error");
+      } else {
+        showToast("Project deleted.");
+        backToProjects();
+      }
     }
 
     // --- Modals ---
-    function openNewProjectModal() { document.getElementById('project-modal').hidden = false; }
-    function closeNewProjectModal() { document.getElementById('project-modal').hidden = true; }
+    function openNewProjectModal() { document.getElementById("project-modal").hidden = false; }
+    function closeNewProjectModal() { document.getElementById("project-modal").hidden = true; }
 
     async function handleCreateProject(e) {
       e.preventDefault();
-      const title = document.getElementById('proj-title').value.trim();
-      const description = document.getElementById('proj-desc').value.trim();
+      const title = document.getElementById("proj-title").value.trim();
+      const description = document.getElementById("proj-desc").value.trim();
 
       const { data, error } = await window.supabaseClient
-        .from('projects')
-        .insert({ title, description, owner_id: currentUser.id })
+        .from("projects")
+        .insert({ title, description, owner_id: currentUser.id, status: "active" })
         .select()
         .single();
 
       if (error) {
-        alert("Failed to create project: " + error.message);
-      } else {
-        // Also add owner as project member
-        await window.supabaseClient.from('project_members').insert({
-          project_id: data.id,
-          user_id: currentUser.id,
-          role: 'leader'
-        });
-
-        document.getElementById('proj-title').value = '';
-        document.getElementById('proj-desc').value = '';
-        closeNewProjectModal();
-        loadProjects();
+        showToast("Failed to create project: " + error.message, "error");
+        return;
       }
+
+      await window.supabaseClient.from("project_members").upsert({
+        project_id: data.id,
+        user_id: currentUser.id,
+        role: "leader",
+        invite_status: "accepted",
+      }, { onConflict: "project_id,user_id" });
+
+      document.getElementById("proj-title").value = "";
+      document.getElementById("proj-desc").value = "";
+      closeNewProjectModal();
+      showToast("Project created!");
+      await loadProjects();
     }
 
-    function openAddTaskModal() { document.getElementById('task-modal').hidden = false; }
-    function closeAddTaskModal() { document.getElementById('task-modal').hidden = true; }
+    function openAddTaskModal() { document.getElementById("task-modal").hidden = false; }
+    function closeAddTaskModal() { document.getElementById("task-modal").hidden = true; }
 
     async function handleCreateTask(e) {
       e.preventDefault();
-      const title = document.getElementById('task-title').value.trim();
-      const assignee_id = document.getElementById('task-assignee').value || null;
-      const priority = document.getElementById('task-priority').value;
-      const due_date = document.getElementById('task-duedate').value || null;
+      const title = document.getElementById("task-title").value.trim();
+      const description = document.getElementById("task-desc").value.trim() || null;
+      const assignee_id = document.getElementById("task-assignee").value || null;
+      const priority = document.getElementById("task-priority").value;
+      const due_date = document.getElementById("task-duedate").value || null;
 
       const { error } = await window.supabaseClient
-        .from('tasks')
+        .from("tasks")
         .insert({
           project_id: activeProject.id,
           title,
+          description,
           assignee_id,
           priority,
           due_date,
           created_by: currentUser.id,
-          status: 'todo'
+          status: "todo",
         });
 
       if (error) {
-        alert("Failed to create task: " + error.message);
-      } else {
-        document.getElementById('task-title').value = '';
-        closeAddTaskModal();
-        selectProject(activeProject.id);
-      }
-    }
-
-    function openAddMemberModal() { document.getElementById('member-modal').hidden = false; }
-    function closeAddMemberModal() { document.getElementById('member-modal').hidden = true; }
-
-    async function searchUsers() {
-      const query = document.getElementById('member-search-input').value.trim();
-      const resContainer = document.getElementById('member-search-results');
-      resContainer.innerHTML = '<span class="text-xs text-[#6B4F3A]">Searching...</span>';
-
-      const { data: users, error } = await window.supabaseClient
-        .rpc('search_users', { search_query: query });
-
-      resContainer.innerHTML = '';
-      if (error || !users || users.length === 0) {
-        resContainer.innerHTML = '<span class="text-xs text-rose-600">No users found.</span>';
+        showToast("Failed to create task: " + error.message, "error");
         return;
       }
 
-      users.forEach(u => {
-        const item = document.createElement('div');
-        item.className = "flex items-center justify-between p-2 rounded-xl bg-[#F5EBE0] border border-[#D9C3A5] text-xs";
-        item.innerHTML = `
-          <span><b>${u.full_name || u.username}</b> (${u.email || u.username})</span>
-          <button onclick="addMemberToProject('${u.id}')" class="px-3 py-1 rounded-full bg-[#B45309] text-white font-semibold">Add</button>
-        `;
-        resContainer.appendChild(item);
+      document.getElementById("task-title").value = "";
+      document.getElementById("task-desc").value = "";
+      closeAddTaskModal();
+      showToast("Task created!");
+      await loadProjectDetails();
+    }
+
+    function openAddMemberModal() {
+      document.getElementById("member-modal").hidden = false;
+      searchUsers(); // Automatically display registered users (User A, B, C)
+    }
+    function closeAddMemberModal() { document.getElementById("member-modal").hidden = true; }
+
+    async function searchUsers() {
+      const query = document.getElementById("member-search-input").value.trim();
+      const resContainer = document.getElementById("member-search-results");
+      resContainer.innerHTML = "";
+
+      const loading = document.createElement("span");
+      loading.className = "text-xs text-[#6B4F3A]";
+      loading.textContent = "Loading users...";
+      resContainer.appendChild(loading);
+
+      const { data: users, error } = await window.supabaseClient.rpc("search_users", {
+        search_query: query,
+      });
+
+      resContainer.innerHTML = "";
+      if (error) {
+        const errEl = document.createElement("span");
+        errEl.className = "text-xs text-rose-600";
+        errEl.textContent = "Search failed: " + error.message;
+        resContainer.appendChild(errEl);
+        return;
+      }
+      if (!users || users.length === 0) {
+        const none = document.createElement("span");
+        none.className = "text-xs text-[#6B4F3A]";
+        none.textContent = "No matching users found.";
+        resContainer.appendChild(none);
+        return;
+      }
+
+      const existingIds = new Set(projectMembersList.map((m) => m.user_id));
+
+      users.forEach((u) => {
+        const row = document.createElement("div");
+        row.className = "flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#F5EBE0] border border-[#D9C3A5] text-xs";
+
+        const info = document.createElement("div");
+        info.className = "flex flex-col min-w-0";
+        const nameEl = document.createElement("span");
+        nameEl.className = "font-bold text-[#291811] truncate";
+        nameEl.textContent = `${u.full_name || u.username} (@${u.username})`;
+        const mailEl = document.createElement("span");
+        mailEl.className = "text-[10px] text-[#6B4F3A] truncate";
+        mailEl.textContent = u.email || (u.is_leader ? "Leader" : "Member");
+        info.append(nameEl, mailEl);
+
+        if (existingIds.has(u.id)) {
+          const joined = document.createElement("span");
+          joined.className = "px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px] shrink-0";
+          joined.textContent = "Joined";
+          row.append(info, joined);
+        } else {
+          const addBtn = document.createElement("button");
+          addBtn.type = "button";
+          addBtn.className = "px-3 py-1 rounded-full bg-[#B45309] text-white hover:bg-[#3B1E08] font-semibold text-[11px] shrink-0";
+          addBtn.textContent = "Add";
+          addBtn.onclick = () => addMemberToProject(u.id, u.full_name || u.username);
+          row.append(info, addBtn);
+        }
+
+        resContainer.appendChild(row);
       });
     }
 
-    async function addMemberToProject(userId) {
+    async function addMemberToProject(userId, displayName) {
       const { error } = await window.supabaseClient
-        .from('project_members')
+        .from("project_members")
         .insert({
           project_id: activeProject.id,
           user_id: userId,
-          role: 'member',
-          invite_status: 'accepted'
+          role: "member",
+          invite_status: "accepted",
         });
 
       if (error) {
-        if (error.code === '23505') {
-          alert("User is already a member of this project.");
+        if (error.code === "23505") {
+          showToast("User is already in this project.", "error");
         } else {
-          alert("Failed to add member: " + error.message);
+          showToast("Failed to add member: " + error.message, "error");
         }
-      } else {
-        alert("Member added successfully!");
-        closeAddMemberModal();
-        selectProject(activeProject.id);
+        return;
       }
+
+      showToast(`${displayName} added to project!`);
+      await loadProjectDetails();
+      searchUsers();
     }
 
     // --- AI Copilot ---
     function toggleAiDrawer() {
-      const drawer = document.getElementById('ai-drawer');
+      const drawer = document.getElementById("ai-drawer");
       drawer.hidden = !drawer.hidden;
+    }
+
+    function appendAiMessage(role, text, isError = false) {
+      const feed = document.getElementById("ai-messages");
+      const bubble = document.createElement("div");
+      if (isError) {
+        bubble.className = "bg-rose-50 rounded-2xl p-3 border border-rose-200 text-rose-700 whitespace-pre-wrap";
+      } else if (role === "user") {
+        bubble.className = "bg-[#291811] text-white rounded-2xl p-3 self-end max-w-[88%] whitespace-pre-wrap";
+      } else {
+        bubble.className = "bg-[#F5EBE0] text-[#291811] rounded-2xl p-3 border border-[#D9C3A5] self-start max-w-[92%] whitespace-pre-wrap";
+      }
+      bubble.textContent = text;
+      feed.appendChild(bubble);
+      feed.scrollTop = feed.scrollHeight;
+      return bubble;
+    }
+
+    function sendQuickPrompt(text) {
+      const input = document.getElementById("ai-input");
+      input.value = text;
+      handleAiChat(new Event("submit"));
     }
 
     async function handleAiChat(e) {
       e.preventDefault();
-      const input = document.getElementById('ai-input');
+      const input = document.getElementById("ai-input");
+      const sendBtn = document.getElementById("ai-send-btn");
       const prompt = input.value.trim();
       if (!prompt) return;
 
-      const feed = document.getElementById('ai-messages');
-      feed.innerHTML += `<div class="bg-white rounded-xl p-2.5 border border-[#D9C3A5] ml-2"><p class="text-[#291811]"><b>You:</b> ${prompt}</p></div>`;
-      input.value = '';
-      feed.scrollTop = feed.scrollHeight;
+      appendAiMessage("user", prompt);
+      input.value = "";
+      sendBtn.disabled = true;
 
-      const loadId = 'load-' + Date.now();
-      feed.innerHTML += `<div id="${loadId}" class="bg-[#F5EBE0] rounded-xl p-2.5 border border-[#D9C3A5] mr-2"><p class="text-[#6B4F3A] animate-pulse">Thinking...</p></div>`;
-      feed.scrollTop = feed.scrollHeight;
+      const loadingBubble = appendAiMessage("assistant", "Thinking...");
+      loadingBubble.classList.add("animate-pulse");
 
       try {
         const { data: { session } } = await window.supabaseClient.auth.getSession();
-        const token = session?.access_token || '';
+        if (!session?.access_token) {
+          throw new Error("Session expired. Please sign in again.");
+        }
 
-        const res = await fetch(SUPABASE_EDGE_AI_URL, {
-          method: 'POST',
+        const res = await fetch(window.SUPABASE_EDGE_AI_URL, {
+          method: "POST",
           headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
+            "Content-Type": "application/json",
+            "apikey": window.SUPABASE_ANON_KEY,
+            "Authorization": `Bearer ${session.access_token}`,
           },
           body: JSON.stringify({
-            prompt: prompt,
-            project_id: activeProject ? activeProject.id : null
-          })
+            prompt,
+            project_id: activeProject ? activeProject.id : null,
+          }),
         });
 
-        const data = await res.json();
-        document.getElementById(loadId).remove();
-
-        if (data.error) {
-          throw new Error(data.error + (data.details ? ': ' + data.details : ''));
+        const rawText = await res.text();
+        let data = {};
+        try {
+          data = JSON.parse(rawText);
+        } catch {
+          throw new Error(`Unexpected response (HTTP ${res.status}): ${rawText.slice(0, 120)}`);
         }
 
-        feed.innerHTML += `<div class="bg-[#F5EBE0] rounded-xl p-2.5 border border-[#D9C3A5] mr-2"><p class="text-[#291811]"><b>Copilot:</b> ${data.response}</p></div>`;
-        feed.scrollTop = feed.scrollHeight;
+        loadingBubble.remove();
 
-        if (activeProject) {
-          selectProject(activeProject.id);
+        if (!res.ok || data.error) {
+          throw new Error(data.error + (data.details ? ` — ${data.details}` : ""));
         }
 
+        appendAiMessage("assistant", data.response || "Done!");
+
+        if (data.refresh_required) {
+          if (activeProject) await loadProjectDetails();
+          else await loadProjects();
+        }
       } catch (err) {
-        document.getElementById(loadId).remove();
-        feed.innerHTML += `<div class="bg-rose-50 rounded-xl p-2.5 border border-rose-200 mr-2"><p class="text-rose-700">AI Error: ${err.message}</p></div>`;
+        loadingBubble.remove();
+        appendAiMessage("assistant", `AI Error: ${err.message}`, true);
+      } finally {
+        sendBtn.disabled = false;
       }
     }
 
     async function handleSignOut() {
       await window.supabaseClient.auth.signOut();
-      window.location.href = 'signup.html';
+      window.location.href = "signup.html";
     }
   </script>
 
-</body></html>
+</body>
+</html>

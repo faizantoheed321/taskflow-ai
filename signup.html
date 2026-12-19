@@ -1,184 +1,266 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TaskFlow AI — Sign In / Sign Up</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
     body { font-family: 'Inter', sans-serif; background-color: #FDF8F5; color: #291811; }
     h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    [hidden] { display: none !important; }
   </style>
 </head>
 <body class="bg-gradient-to-b from-[#FDF8F5] to-[#EADBC8] min-h-screen flex flex-col items-center justify-center p-6">
 
   <div class="max-w-md w-full bg-white border border-[#D9C3A5] rounded-3xl p-8 shadow-2xl flex flex-col gap-6">
-    
+
+    <!-- Brand Header -->
     <div class="flex flex-col items-center text-center gap-2">
-      <a href="index.html" class="w-12 h-12 rounded-full bg-[#291811] text-[#FACC15] flex items-center justify-center font-bold text-xl mb-1 shadow-md">T</a>
-      <h1 id="form-title" class="text-2xl font-bold text-[#291811]">Welcome Back</h1>
+      <div class="w-12 h-12 rounded-2xl bg-[#291811] text-[#FACC15] flex items-center justify-center font-bold text-xl mb-1 shadow-md">T</div>
+      <h1 id="form-title" class="text-2xl font-extrabold text-[#291811]">Welcome Back</h1>
       <p id="form-subtitle" class="text-sm text-[#6B4F3A]">Sign in to access your project boards.</p>
     </div>
 
     <!-- Toggle Tabs -->
     <div class="flex rounded-full bg-[#F5EBE0] p-1 border border-[#D9C3A5]">
-      <button type="button" id="tab-signin" onclick="switchMode('signin')" class="flex-1 py-2.5 text-xs font-bold rounded-full bg-[#291811] text-[#FACC15] transition-colors">
+      <button type="button" id="tab-signin" onclick="switchMode('signin')" class="flex-1 py-2.5 text-xs font-bold rounded-full bg-[#291811] text-[#FACC15] transition-all">
         Sign In
       </button>
-      <button type="button" id="tab-signup" onclick="switchMode('signup')" class="flex-1 py-2.5 text-xs font-bold rounded-full text-[#6B4F3A] hover:text-[#291811] transition-colors">
+      <button type="button" id="tab-signup" onclick="switchMode('signup')" class="flex-1 py-2.5 text-xs font-bold rounded-full text-[#6B4F3A] hover:text-[#291811] transition-all">
         Create Account
       </button>
     </div>
 
     <!-- Form -->
     <form onsubmit="handleAuth(event)" class="flex flex-col gap-4">
-      
+
       <!-- Full Name (Sign Up only) -->
       <div id="field-fullname" class="flex flex-col gap-1.5" hidden>
         <label class="text-xs font-bold text-[#6B4F3A]">Full Name</label>
-        <input id="input-fullname" type="text" placeholder="Faizan Toheed" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309]">
+        <input id="input-fullname" type="text" placeholder="Faizan Toheed" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:outline-none focus:border-[#B45309] focus:ring-1 focus:ring-[#B45309]">
       </div>
 
       <!-- Username (Sign Up only) -->
       <div id="field-username" class="flex flex-col gap-1.5" hidden>
-        <label class="text-xs font-bold text-[#6B4F3A]">Username (min 3 chars)</label>
-        <input id="input-username" type="text" placeholder="faizantoheed" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309]">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-bold text-[#6B4F3A]">Username (min 3 chars)</label>
+          <span id="username-status" class="text-[11px] font-bold"></span>
+        </div>
+        <input id="input-username" type="text" oninput="debouncedCheckUsername()" placeholder="faizantoheed" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:outline-none focus:border-[#B45309] focus:ring-1 focus:ring-[#B45309]">
       </div>
 
       <!-- Leader Role Selector (Sign Up only) -->
-      <div id="field-role" class="flex flex-col gap-1.5" hidden>
+      <div id="field-role" class="flex flex-col gap-2" hidden>
         <label class="text-xs font-bold text-[#6B4F3A]">Are you a Project Leader?</label>
-        <div class="flex gap-4 pt-1">
-          <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
-            <input type="radio" name="is_leader" value="true" class="text-[#B45309] focus:ring-[#B45309]"> Yes (Leader)
+        <div class="grid grid-cols-2 gap-3">
+          <label class="relative flex items-center gap-2.5 p-3 rounded-2xl border border-[#D9C3A5] bg-[#FDF8F5] cursor-pointer hover:border-[#B45309] transition-colors">
+            <input type="radio" name="is_leader" value="true" class="accent-[#B45309]">
+            <span class="flex flex-col">
+              <span class="text-xs font-bold text-[#291811]">Yes — Leader</span>
+              <span class="text-[10px] text-[#6B4F3A]">Create &amp; assign</span>
+            </span>
           </label>
-          <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
-            <input type="radio" name="is_leader" value="false" checked class="text-[#B45309] focus:ring-[#B45309]"> No (Member)
+          <label class="relative flex items-center gap-2.5 p-3 rounded-2xl border border-[#D9C3A5] bg-[#FDF8F5] cursor-pointer hover:border-[#B45309] transition-colors">
+            <input type="radio" name="is_leader" value="false" checked class="accent-[#B45309]">
+            <span class="flex flex-col">
+              <span class="text-xs font-bold text-[#291811]">No — Member</span>
+              <span class="text-[10px] text-[#6B4F3A]">Complete tasks</span>
+            </span>
           </label>
         </div>
       </div>
 
       <!-- Email (Both) -->
       <div class="flex flex-col gap-1.5">
-        <label class="text-xs font-bold text-[#6B4F3A]">Email Address</label>
-        <input id="input-email" type="email" required placeholder="name@company.com" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309]">
+        <label class="text-xs font-bold text-[#6B4F3A]">Email / Gmail Address</label>
+        <input id="input-email" type="email" required placeholder="name@gmail.com" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:outline-none focus:border-[#B45309] focus:ring-1 focus:ring-[#B45309]">
       </div>
 
       <!-- Password (Both) -->
-      <div class="flex flex-col gap-1.5 relative">
+      <div class="flex flex-col gap-1.5">
         <label class="text-xs font-bold text-[#6B4F3A]">Password</label>
         <div class="relative">
-          <input id="input-password" type="password" required placeholder="••••••••" class="w-full rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309]">
-          <button type="button" onclick="togglePassword()" class="absolute right-3 top-3.5 text-xs text-[#6B4F3A] font-semibold">Show</button>
+          <input id="input-password" type="password" required placeholder="••••••••" class="w-full rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 pr-14 text-sm text-[#291811] focus:outline-none focus:border-[#B45309] focus:ring-1 focus:ring-[#B45309]">
+          <button type="button" id="toggle-pass-btn" onclick="togglePassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#6B4F3A] hover:text-[#291811] font-semibold">Show</button>
         </div>
       </div>
 
       <!-- Confirm Password (Sign Up only) -->
       <div id="field-confirmpass" class="flex flex-col gap-1.5" hidden>
         <label class="text-xs font-bold text-[#6B4F3A]">Confirm Password</label>
-        <input id="input-confirmpass" type="password" placeholder="••••••••" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:border-[#B45309]">
+        <input id="input-confirmpass" type="password" placeholder="••••••••" class="rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-4 py-3 text-sm text-[#291811] focus:outline-none focus:border-[#B45309] focus:ring-1 focus:ring-[#B45309]">
       </div>
 
-      <div id="form-msg" class="text-xs font-bold text-center" hidden></div>
+      <div id="form-msg" class="text-xs font-bold text-center p-3 rounded-xl" hidden></div>
 
-      <button type="submit" id="submit-btn" class="mt-2 w-full rounded-full bg-[#B45309] text-white hover:bg-[#3B1E08] font-semibold py-3.5 text-sm transition-colors shadow-md">
+      <button type="submit" id="submit-btn" class="mt-2 w-full rounded-full bg-[#B45309] text-white hover:bg-[#3B1E08] font-semibold py-3.5 text-sm transition-colors shadow-md disabled:opacity-60">
         Sign In
       </button>
 
     </form>
 
-    <div class="flex items-center justify-between text-xs font-semibold text-[#6B4F3A]">
-      <a href="index.html" class="hover:text-[#291811] underline">← Home</a>
+    <div class="flex items-center justify-between text-xs font-semibold text-[#6B4F3A] pt-1">
+      <a href="index.html" class="hover:text-[#291811] underline">← Workspace</a>
       <button type="button" onclick="handleForgotPassword()" class="hover:text-[#291811] underline">Forgot password?</button>
     </div>
 
   </div>
 
   <footer class="mt-8 text-xs text-[#6B4F3A]">
-    TaskFlow AI — Full-Stack Project & Task Management App by Faizan Toheed
+    TaskFlow AI — Project &amp; Team Management App
   </footer>
 
   <script>
-    let currentMode = 'signin';
+    let currentMode = "signin";
+    let usernameCheckTimer = null;
 
-    window.addEventListener('DOMContentLoaded', async () => {
-      if (window.supabaseClient) {
-        const { data: { session } } = await window.supabaseClient.auth.getSession();
-        if (session) { window.location.href = 'index.html'; }
+    window.addEventListener("DOMContentLoaded", async () => {
+      if (!window.supabaseClient) {
+        showMsg("Supabase client failed to load. Check supabase-config.js.", "error");
+        return;
+      }
+      const { data: { session } } = await window.supabaseClient.auth.getSession();
+      if (session) {
+        window.location.href = "index.html";
       }
     });
 
+    function showMsg(text, type) {
+      const msg = document.getElementById("form-msg");
+      msg.textContent = text;
+      msg.hidden = false;
+      msg.className = "text-xs font-bold text-center p-3 rounded-xl " + (
+        type === "error"
+          ? "bg-rose-50 text-rose-700 border border-rose-200"
+          : "bg-emerald-50 text-emerald-700 border border-emerald-200"
+      );
+    }
+
     function switchMode(mode) {
       currentMode = mode;
-      const title = document.getElementById('form-title');
-      const subtitle = document.getElementById('form-subtitle');
-      const submitBtn = document.getElementById('submit-btn');
-      const tabSignin = document.getElementById('tab-signin');
-      const tabSignup = document.getElementById('tab-signup');
+      const title = document.getElementById("form-title");
+      const subtitle = document.getElementById("form-subtitle");
+      const submitBtn = document.getElementById("submit-btn");
+      const tabSignin = document.getElementById("tab-signin");
+      const tabSignup = document.getElementById("tab-signup");
 
-      const fieldFullname = document.getElementById('field-fullname');
-      const fieldUsername = document.getElementById('field-username');
-      const fieldRole = document.getElementById('field-role');
-      const fieldConfirmPass = document.getElementById('field-confirmpass');
-      const msg = document.getElementById('form-msg');
-      msg.hidden = true;
+      const fieldFullname = document.getElementById("field-fullname");
+      const fieldUsername = document.getElementById("field-username");
+      const fieldRole = document.getElementById("field-role");
+      const fieldConfirmPass = document.getElementById("field-confirmpass");
+      document.getElementById("form-msg").hidden = true;
 
-      if (currentMode === 'signup') {
+      if (currentMode === "signup") {
         title.textContent = "Create Your Account";
-        subtitle.textContent = "Sign up to start managing your sprints with AI.";
+        subtitle.textContent = "Join TaskFlow AI to manage your projects.";
         submitBtn.textContent = "Create Account";
 
-        tabSignup.className = "flex-1 py-2.5 text-xs font-bold rounded-full bg-[#291811] text-[#FACC15] transition-colors";
-        tabSignin.className = "flex-1 py-2.5 text-xs font-bold rounded-full text-[#6B4F3A] hover:text-[#291811] transition-colors";
+        tabSignup.className = "flex-1 py-2.5 text-xs font-bold rounded-full bg-[#291811] text-[#FACC15] transition-all";
+        tabSignin.className = "flex-1 py-2.5 text-xs font-bold rounded-full text-[#6B4F3A] hover:text-[#291811] transition-all";
 
         fieldFullname.hidden = false;
         fieldUsername.hidden = false;
         fieldRole.hidden = false;
         fieldConfirmPass.hidden = false;
-        document.getElementById('input-fullname').required = true;
-        document.getElementById('input-username').required = true;
-        document.getElementById('input-confirmpass').required = true;
+        document.getElementById("input-fullname").required = true;
+        document.getElementById("input-username").required = true;
+        document.getElementById("input-confirmpass").required = true;
       } else {
         title.textContent = "Welcome Back";
         subtitle.textContent = "Sign in to access your project boards.";
         submitBtn.textContent = "Sign In";
 
-        tabSignin.className = "flex-1 py-2.5 text-xs font-bold rounded-full bg-[#291811] text-[#FACC15] transition-colors";
-        tabSignup.className = "flex-1 py-2.5 text-xs font-bold rounded-full text-[#6B4F3A] hover:text-[#291811] transition-colors";
+        tabSignin.className = "flex-1 py-2.5 text-xs font-bold rounded-full bg-[#291811] text-[#FACC15] transition-all";
+        tabSignup.className = "flex-1 py-2.5 text-xs font-bold rounded-full text-[#6B4F3A] hover:text-[#291811] transition-all";
 
         fieldFullname.hidden = true;
         fieldUsername.hidden = true;
         fieldRole.hidden = true;
         fieldConfirmPass.hidden = true;
-        document.getElementById('input-fullname').required = false;
-        document.getElementById('input-username').required = false;
-        document.getElementById('input-confirmpass').required = false;
+        document.getElementById("input-fullname").required = false;
+        document.getElementById("input-username").required = false;
+        document.getElementById("input-confirmpass").required = false;
       }
     }
 
     function togglePassword() {
-      const passInput = document.getElementById('input-password');
-      passInput.type = passInput.type === 'password' ? 'text' : 'password';
+      const passInput = document.getElementById("input-password");
+      const btn = document.getElementById("toggle-pass-btn");
+      if (passInput.type === "password") {
+        passInput.type = "text";
+        btn.textContent = "Hide";
+      } else {
+        passInput.type = "password";
+        btn.textContent = "Show";
+      }
+    }
+
+    function debouncedCheckUsername() {
+      const status = document.getElementById("username-status");
+      const val = document.getElementById("input-username").value.trim().toLowerCase();
+      clearTimeout(usernameCheckTimer);
+
+      if (val.length === 0) {
+        status.textContent = "";
+        return;
+      }
+      if (val.length < 3 || !/^[a-z0-9_]+$/.test(val)) {
+        status.textContent = "Use 3+ letters, numbers, or _";
+        status.className = "text-[11px] font-bold text-rose-600";
+        return;
+      }
+
+      status.textContent = "Checking...";
+      status.className = "text-[11px] font-bold text-[#6B4F3A]";
+
+      usernameCheckTimer = setTimeout(async () => {
+        try {
+          const { data: available, error } = await window.supabaseClient.rpc("is_username_available", {
+            input_username: val,
+            exclude_user_id: null,
+          });
+          if (error) {
+            status.textContent = "";
+            return;
+          }
+          if (available) {
+            status.textContent = "Available ✓";
+            status.className = "text-[11px] font-bold text-emerald-700";
+          } else {
+            status.textContent = "Already taken";
+            status.className = "text-[11px] font-bold text-rose-600";
+          }
+        } catch {
+          status.textContent = "";
+        }
+      }, 350);
     }
 
     async function handleAuth(e) {
       e.preventDefault();
-      const msg = document.getElementById('form-msg');
-      msg.hidden = true;
+      document.getElementById("form-msg").hidden = true;
+      const submitBtn = document.getElementById("submit-btn");
+      submitBtn.disabled = true;
+      const originalText = currentMode === "signup" ? "Create Account" : "Sign In";
+      submitBtn.textContent = "Processing...";
 
-      const email = document.getElementById('input-email').value.trim();
-      const password = document.getElementById('input-password').value.trim();
+      const email = document.getElementById("input-email").value.trim();
+      const password = document.getElementById("input-password").value;
 
       try {
-        if (currentMode === 'signup') {
-          const fullName = document.getElementById('input-fullname').value.trim();
-          const username = document.getElementById('input-username').value.trim().toLowerCase();
-          const confirmPass = document.getElementById('input-confirmpass').value.trim();
-          const isLeader = document.querySelector('input[name="is_leader"]:checked').value === 'true';
+        if (currentMode === "signup") {
+          const fullName = document.getElementById("input-fullname").value.trim();
+          const username = document.getElementById("input-username").value.trim().toLowerCase();
+          const confirmPass = document.getElementById("input-confirmpass").value;
+          const isLeader = document.querySelector('input[name="is_leader"]:checked').value === "true";
 
-          if (username.length < 3 || !/^[a-zA-Z0-9_]+$/.test(username)) {
-            throw new Error("Username must be at least 3 characters and contain only letters, numbers, or underscores.");
+          if (username.length < 3 || !/^[a-z0-9_]+$/.test(username)) {
+            throw new Error("Username must be at least 3 characters (letters, numbers, or underscores only).");
           }
           if (password.length < 8) {
             throw new Error("Password must be at least 8 characters long.");
@@ -187,64 +269,73 @@
             throw new Error("Passwords do not match.");
           }
 
+          // Pre-check username availability via RPC
+          const { data: available, error: rpcErr } = await window.supabaseClient.rpc("is_username_available", {
+            input_username: username,
+            exclude_user_id: null,
+          });
+          if (!rpcErr && available === false) {
+            throw new Error("That username is already taken. Please choose another one.");
+          }
+
           const { data, error } = await window.supabaseClient.auth.signUp({
             email,
             password,
             options: {
               data: {
-                username: username,
+                username,
                 full_name: fullName,
-                is_leader: isLeader
-              }
-            }
+                is_leader: isLeader,
+                role: isLeader ? "leader" : "member",
+              },
+            },
           });
 
-          if (error) throw error;
+          if (error) {
+            if (error.message.toLowerCase().includes("already registered")) {
+              throw new Error("An account with this email already exists. Please Sign In instead.");
+            }
+            throw error;
+          }
 
-          msg.className = "text-xs font-bold text-center text-emerald-700";
-          msg.textContent = "Account created successfully! Redirecting...";
-          msg.hidden = false;
-          setTimeout(() => { window.location.href = 'index.html'; }, 1000);
-
+          if (data.session) {
+            showMsg("Account created! Opening your workspace...", "success");
+            setTimeout(() => { window.location.href = "index.html"; }, 900);
+          } else {
+            showMsg("Account created! Please check your Gmail inbox to verify your email, then Sign In.", "success");
+          }
         } else {
-          const { data, error } = await window.supabaseClient.auth.signInWithPassword({ email, password });
+          const { error } = await window.supabaseClient.auth.signInWithPassword({ email, password });
           if (error) throw error;
 
-          msg.className = "text-xs font-bold text-center text-emerald-700";
-          msg.textContent = "Signed in successfully! Redirecting...";
-          msg.hidden = false;
-          setTimeout(() => { window.location.href = 'index.html'; }, 800);
+          showMsg("Signed in! Opening your workspace...", "success");
+          setTimeout(() => { window.location.href = "index.html"; }, 700);
         }
       } catch (err) {
-        msg.className = "text-xs font-bold text-center text-rose-600";
-        msg.textContent = err.message || "Authentication failed.";
-        msg.hidden = false;
+        showMsg(err.message || "Authentication failed.", "error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
       }
     }
 
     async function handleForgotPassword() {
-      const email = document.getElementById('input-email').value.trim();
-      const msg = document.getElementById('form-msg');
+      const email = document.getElementById("input-email").value.trim();
       if (!email) {
-        msg.className = "text-xs font-bold text-center text-rose-600";
-        msg.textContent = "Please enter your email address above first.";
-        msg.hidden = false;
+        showMsg("Enter your email address above first, then click Forgot password.", "error");
         return;
       }
       try {
         const { error } = await window.supabaseClient.auth.resetPasswordForEmail(email, {
-          redirectTo: window.location.origin + '/profile.html'
+          redirectTo: window.location.origin + "/profile.html",
         });
         if (error) throw error;
-        msg.className = "text-xs font-bold text-center text-emerald-700";
-        msg.textContent = `Password reset email sent to ${email}`;
-        msg.hidden = false;
+        showMsg(`Password reset link sent to ${email}.`, "success");
       } catch (err) {
-        msg.className = "text-xs font-bold text-center text-rose-600";
-        msg.textContent = err.message || "Failed to send reset email.";
-        msg.hidden = false;
+        showMsg(err.message || "Failed to send reset email.", "error");
       }
     }
   </script>
 
-</body></html>
+</body>
+</html>

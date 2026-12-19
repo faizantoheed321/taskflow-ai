@@ -4,14 +4,15 @@
   "description": "A project management web application paired with an action-capable AI Side-Chat Copilot, built by Faizan Toheed.",
   "main": "supabase-config.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "seed:demo": "node scripts/seed_demo_users.mjs",
+    "test": "echo \"No automated tests configured\" && exit 0"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/faizantoheed321/taskflow-ai.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "Faizan Toheed",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
