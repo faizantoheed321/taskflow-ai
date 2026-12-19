@@ -11,149 +11,534 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
     html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', sans-serif; background-color: #FDF8F5; color: #291811; }
+    body { font-family: 'Inter', sans-serif; background-color: #FDF8F5; color: #291811; overflow-x: hidden; }
     h1, h2, h3, h4, h5, h6 { font-family: 'Plus Jakarta Sans', sans-serif; }
     [hidden] { display: none !important; }
+
+    /* Smooth Floating & Entrance Animations */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-6px) scale(1.02); }
+    }
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(22px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes softPulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(180, 83, 9, 0.28), 0 18px 34px -10px rgba(41, 24, 17, 0.45); }
+      70% { box-shadow: 0 0 0 12px rgba(180, 83, 9, 0), 0 18px 34px -10px rgba(41, 24, 17, 0.45); }
+      100% { box-shadow: 0 0 0 0 rgba(180, 83, 9, 0), 0 18px 34px -10px rgba(41, 24, 17, 0.45); }
+    }
+    @keyframes panelFade {
+      0% { opacity: 0; transform: translateX(12px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    .hero-enter { opacity: 0; animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .hero-delay-1 { animation-delay: 0.08s; }
+    .hero-delay-2 { animation-delay: 0.16s; }
+    .hero-delay-3 { animation-delay: 0.24s; }
+    .hero-delay-4 { animation-delay: 0.32s; }
+
+    .float-board { animation: floatSoft 6s ease-in-out infinite; }
+    .float-board:hover { animation-play-state: paused; }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Tactile Cards that smoothly slide sideways on hover/touch */
+    .slide-card {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+      will-change: transform;
+    }
+    .slide-card:hover,
+    .slide-card.touch-slide {
+      transform: translateX(10px) translateY(-4px);
+      box-shadow: -8px 16px 32px -12px rgba(41, 24, 17, 0.18);
+      border-color: #B45309 !important;
+    }
+    .slide-card:active {
+      transform: translateX(14px) translateY(-2px) scale(0.99);
+    }
+
+    /* Preview mini-cards inside Hero board */
+    .preview-slide {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.25s ease;
+    }
+    .preview-slide:hover,
+    .preview-slide:active {
+      transform: translateX(8px);
+      border-color: #B45309;
+      box-shadow: -4px 10px 20px -10px rgba(41, 24, 17, 0.22);
+    }
+
+    /* Sleek Floating AI Orb Button */
+    .floating-ai-btn {
+      background: radial-gradient(130% 130% at 30% 20%, #5B3820 0%, #291811 58%, #1B0F0A 100%);
+      border: 1px solid rgba(250, 204, 21, 0.38);
+      backdrop-filter: blur(12px);
+      animation: floatOrb 4.2s ease-in-out infinite, softPulseRing 3.4s ease-out infinite;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+    .floating-ai-btn:hover {
+      animation-play-state: paused;
+      transform: translateY(-4px) scale(1.06);
+      border-color: rgba(250, 204, 21, 0.85);
+    }
+    .floating-ai-btn:active {
+      transform: scale(0.95);
+    }
+
+    .showcase-panel-anim {
+      animation: panelFade 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
   </style>
 </head>
-<body class="bg-gradient-to-b from-[#FDF8F5] to-[#EADBC8] min-h-screen flex flex-col">
-
-  <!-- Top Floating Header -->
-  <div class="sticky top-0 z-40 px-4 md:px-6 pt-5">
-    <header class="max-w-6xl mx-auto bg-white/95 backdrop-blur border border-[#D9C3A5] rounded-full px-5 md:px-8 py-3 shadow-md flex items-center justify-between gap-4">
-      <a href="index.html" onclick="if(activeProject){event.preventDefault();backToProjects();}" class="flex items-center gap-2 shrink-0">
-        <span class="w-8 h-8 rounded-full bg-[#291811] text-[#FACC15] flex items-center justify-center font-bold text-sm">T</span>
-        <span class="font-bold text-lg md:text-xl text-[#291811]">TaskFlow AI</span>
-      </a>
-
-      <div class="flex items-center gap-2.5 md:gap-4">
-        <span id="header-role-badge" class="hidden sm:inline-flex px-3 py-1 rounded-full bg-[#FEF08A] text-[#291811] text-xs font-bold uppercase tracking-wider" hidden></span>
-        <a href="profile.html" class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#D9C3A5] bg-[#FDF8F5] hover:bg-[#F5EBE0] transition-colors">
-          <span id="header-avatar" class="w-6 h-6 rounded-full bg-[#291811] text-[#FACC15] text-[11px] font-bold flex items-center justify-center overflow-hidden">U</span>
-          <span id="header-username" class="text-xs font-bold text-[#291811] max-w-[110px] truncate">Settings</span>
-        </a>
-        <button onclick="handleSignOut()" class="px-3.5 py-1.5 rounded-full bg-rose-100 text-rose-700 hover:bg-rose-200 text-xs font-semibold transition-colors">
-          Sign Out
-        </button>
-      </div>
-    </header>
-  </div>
+<body class="bg-gradient-to-b from-[#FDF8F5] via-[#F7EFE6] to-[#EADBC8] min-h-screen flex flex-col">
 
   <!-- Toast Banner -->
   <div id="toast-msg" class="fixed top-24 right-6 z-50 max-w-sm px-5 py-3.5 rounded-2xl text-xs font-bold shadow-2xl border" hidden></div>
 
-  <!-- Main Workspace Container -->
-  <main class="max-w-6xl mx-auto px-4 md:px-6 pt-8 pb-28 flex-1 flex flex-col gap-8 w-full">
+  <!-- =================================================================== -->
+  <!-- 1. PUBLIC LANDING PAGE (SHOWN WHEN USER IS NOT SIGNED IN)           -->
+  <!-- =================================================================== -->
+  <div id="landing-view" class="flex-1 flex flex-col">
 
-    <!-- Projects Header -->
-    <div id="projects-header-card" class="bg-white border border-[#D9C3A5] rounded-3xl p-6 md:p-8 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <div class="flex flex-col gap-1.5">
-        <span class="text-xs font-bold text-[#B45309] uppercase tracking-wider">Active Workspace</span>
-        <h1 class="text-2xl md:text-3xl font-extrabold text-[#291811]">My Projects</h1>
-        <p id="workspace-subtitle" class="text-sm text-[#6B4F3A]">Select a project to collaborate, assign tasks, and track real-time progress.</p>
-      </div>
+    <!-- Floating Landing Header -->
+    <div class="sticky top-0 z-40 px-4 md:px-6 pt-5">
+      <header class="max-w-6xl mx-auto bg-white/95 backdrop-blur border border-[#D9C3A5] rounded-full px-5 md:px-8 py-3 shadow-md flex items-center justify-between gap-4">
+        <a href="#top" class="flex items-center gap-2 shrink-0">
+          <span class="w-8 h-8 rounded-full bg-[#291811] text-[#FACC15] flex items-center justify-center font-bold text-sm">T</span>
+          <span class="font-bold text-lg md:text-xl text-[#291811]">TaskFlow AI</span>
+        </a>
 
-      <div id="leader-actions-container" hidden class="flex items-center gap-3">
-        <button onclick="openNewProjectModal()" class="px-6 py-3 rounded-full bg-[#B45309] text-white hover:bg-[#3B1E08] font-semibold text-sm shadow-md flex items-center gap-2 transition-colors">
-          <span class="material-symbols-outlined text-[18px]">add</span> New Project
-        </button>
-      </div>
+        <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-[#6B4F3A]">
+          <a href="#features" class="hover:text-[#291811] transition-colors">Features</a>
+          <a href="#workflows" class="hover:text-[#291811] transition-colors">Workflows</a>
+          <a href="#showcase" class="hover:text-[#291811] transition-colors">AI Copilot</a>
+          <a href="#faq" class="hover:text-[#291811] transition-colors">Pricing</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <a href="signup.html" class="px-4 md:px-5 py-2 rounded-full text-sm font-semibold text-[#291811] hover:bg-[#F5EBE0] transition-colors">
+            Sign in
+          </a>
+          <a href="signup.html" class="px-5 md:px-6 py-2 rounded-full bg-[#B45309] text-white hover:bg-[#3B1E08] transition-colors font-semibold text-sm shadow-md">
+            Start Free
+          </a>
+        </div>
+      </header>
     </div>
 
-    <!-- Projects Grid -->
-    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="col-span-full bg-white border border-[#D9C3A5] rounded-3xl p-6 shadow-md text-sm text-[#6B4F3A]">
-        Loading projects...
-      </div>
+    <!-- Landing Main Content -->
+    <main id="top" class="max-w-6xl mx-auto px-4 md:px-6 pt-12 pb-20 flex flex-col gap-16 md:gap-20 w-full">
+
+      <!-- Hero Section -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 flex flex-col gap-5 items-start">
+          <span class="hero-enter hero-delay-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FACC15] text-[#291811] text-xs font-bold tracking-wide shadow-sm">
+            AI-Native Project Workspace
+          </span>
+          <h1 class="hero-enter hero-delay-2 text-4xl md:text-5xl font-extrabold text-[#291811] tracking-tight leading-[1.08]">
+            MANAGE PROJECTS<br>FASTER. SMARTER.
+          </h1>
+          <p class="hero-enter hero-delay-3 text-sm md:text-base text-[#6B4F3A] leading-relaxed max-w-lg">
+            Organize sprints, track subtasks, and ship on schedule with TaskFlow AI. Real-time Kanban boards paired with an agentic AI Copilot that triages blockers in seconds.
+          </p>
+          <div class="hero-enter hero-delay-4 flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="signup.html" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#B45309] text-white hover:bg-[#3B1E08] shadow-lg transition-all font-semibold text-sm">
+              <span>Launch Workspace</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+            <a href="#workflows" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#291811] border border-[#D9C3A5] hover:bg-[#F5EBE0] transition-all font-semibold text-sm">
+              <span>Explore Workflows</span>
+            </a>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-3 text-xs font-semibold text-[#6B4F3A]">
+            <span>99.9% Uptime</span>
+            <span class="w-1 h-1 rounded-full bg-[#B89F82]"></span>
+            <span>Supabase RLS Secured</span>
+            <span class="w-1 h-1 rounded-full bg-[#B89F82]"></span>
+            <span>Live AI Tool Calling</span>
+          </div>
+        </div>
+
+        <!-- Hero Right: Interactive Board Preview Card -->
+        <div class="lg:col-span-6">
+          <div class="hero-enter hero-delay-3 float-board bg-white/95 backdrop-blur border border-[#D9C3A5] rounded-3xl p-5 md:p-6 shadow-2xl flex flex-col gap-5">
+            <div class="flex items-center justify-between pb-4 border-b border-[#EADBC8]">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-[#DD571C]"></span>
+                <span class="font-bold text-sm md:text-base text-[#291811]">Q4 Platform Launch</span>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-[#FEF08A] text-[#291811] text-[11px] font-bold">91% Velocity</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- In Progress Column -->
+              <div class="bg-[#F5EBE0] rounded-2xl p-3.5 border border-[#D9C3A5]/80 flex flex-col gap-3">
+                <div class="flex items-center justify-between text-xs font-bold text-[#291811]">
+                  <span>In Progress</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white text-[11px]">2</span>
+                </div>
+
+                <button type="button" onclick="inspectPreviewCard('SAF-149: Enforce RLS guardrails on AI tools (Urgent, In Progress)')" class="preview-slide text-left bg-white rounded-xl p-3 border border-[#D9C3A5] shadow-sm cursor-pointer">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[10px] font-semibold text-[#6B4F3A]">SAF-149</span>
+                    <span class="px-2 py-0.5 rounded bg-[#291811] text-[#FEF08A] text-[10px] font-bold">Urgent</span>
+                  </div>
+                  <p class="text-xs font-bold text-[#291811]">Enforce RLS guardrails on AI tools</p>
+                </button>
+
+                <button type="button" onclick="inspectPreviewCard('SAF-142: Streamline SSE Copilot responses (High, In Progress)')" class="preview-slide text-left bg-white rounded-xl p-3 border border-[#D9C3A5] shadow-sm cursor-pointer">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[10px] font-semibold text-[#6B4F3A]">SAF-142</span>
+                    <span class="px-2 py-0.5 rounded bg-[#FACC15] text-[#291811] text-[10px] font-bold">High</span>
+                  </div>
+                  <p class="text-xs font-bold text-[#291811]">Streamline SSE Copilot responses</p>
+                </button>
+              </div>
+
+              <!-- Done Column -->
+              <div class="bg-[#F5EBE0] rounded-2xl p-3.5 border border-[#D9C3A5]/80 flex flex-col gap-3">
+                <div class="flex items-center justify-between text-xs font-bold text-[#291811]">
+                  <span>Done</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white text-[11px]">2</span>
+                </div>
+
+                <button type="button" onclick="inspectPreviewCard('SAF-138: Multi-tenant workspace schema (Done)')" class="preview-slide text-left bg-white rounded-xl p-3 border border-[#D9C3A5] shadow-sm cursor-pointer">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[10px] font-semibold text-[#6B4F3A]">SAF-138</span>
+                    <span class="px-2 py-0.5 rounded bg-[#E7E2C5] text-[#291811] text-[10px] font-bold">Done</span>
+                  </div>
+                  <p class="text-xs font-bold text-[#291811]">Multi-tenant workspace schema</p>
+                </button>
+
+                <button type="button" onclick="inspectPreviewCard('SAF-140: Google & GitHub OAuth SSO (Done)')" class="preview-slide text-left bg-white rounded-xl p-3 border border-[#D9C3A5] shadow-sm cursor-pointer">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[10px] font-semibold text-[#6B4F3A]">SAF-140</span>
+                    <span class="px-2 py-0.5 rounded bg-[#E7E2C5] text-[#291811] text-[10px] font-bold">Done</span>
+                  </div>
+                  <p class="text-xs font-bold text-[#291811]">Google &amp; GitHub OAuth SSO</p>
+                </button>
+              </div>
+            </div>
+
+            <button type="button" onclick="openCopilotAndGreet()" class="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#FDF8F5] border border-[#D9C3A5] text-[11px] font-semibold text-[#6B4F3A] hover:border-[#B45309] transition-colors">
+              <span>Click any card above to inspect or triage with AI Copilot.</span>
+              <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0 ml-2"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Feature Showcase -->
+      <section id="showcase" class="reveal scroll-mt-24 bg-white/95 backdrop-blur border border-[#D9C3A5] rounded-3xl p-6 md:p-8 shadow-xl flex flex-col gap-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <span class="text-[11px] font-bold text-[#B45309] uppercase tracking-wider">Interactive Feature Showcase</span>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-[#291811]">Every Workflow. One Unified Canvas.</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 bg-[#F5EBE0] p-1.5 rounded-full border border-[#D9C3A5]/80">
+            <button type="button" data-showcase="boards" onclick="switchShowcaseTab('boards')" class="showcase-tab px-4 py-1.5 rounded-full text-xs font-bold bg-[#291811] text-[#FACC15] transition-colors">01 Boards</button>
+            <button type="button" data-showcase="copilot" onclick="switchShowcaseTab('copilot')" class="showcase-tab px-4 py-1.5 rounded-full text-xs font-bold text-[#6B4F3A] hover:text-[#291811] transition-colors">02 AI Copilot</button>
+            <button type="button" data-showcase="checklists" onclick="switchShowcaseTab('checklists')" class="showcase-tab px-4 py-1.5 rounded-full text-xs font-bold text-[#6B4F3A] hover:text-[#291811] transition-colors">03 Checklists</button>
+            <button type="button" data-showcase="analytics" onclick="switchShowcaseTab('analytics')" class="showcase-tab px-4 py-1.5 rounded-full text-xs font-bold text-[#6B4F3A] hover:text-[#291811] transition-colors">04 Analytics</button>
+          </div>
+        </div>
+
+        <div id="showcase-panel" class="bg-[#F5EBE0] border border-[#D9C3A5] rounded-2xl p-5 md:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-6 flex flex-col gap-3 items-start">
+            <span id="sc-badge" class="px-3 py-1 rounded-full bg-[#FACC15] text-[#291811] text-[11px] font-bold">01 · Multi-View Boards</span>
+            <h3 id="sc-title" class="text-xl md:text-2xl font-extrabold text-[#291811] leading-snug">
+              Switch effortlessly between Kanban, Table, and Timeline
+            </h3>
+            <p id="sc-desc" class="text-sm text-[#6B4F3A] leading-relaxed">
+              Drag tasks across custom sprint columns, invite team members with instant auto-accept, and filter by assignee or status in real time.
+            </p>
+          </div>
+
+          <div class="md:col-span-6 bg-white border border-[#D9C3A5] rounded-2xl p-5 shadow-md flex flex-col gap-3.5">
+            <div class="flex items-center justify-between pb-2.5 border-b border-[#EADBC8]">
+              <span id="sc-panel-title" class="text-xs font-bold text-[#291811]">Board Summary · Sprint 14</span>
+              <span class="text-[11px] font-bold text-[#B45309]">Live Sync</span>
+            </div>
+            <div id="sc-panel-rows" class="flex flex-col gap-2.5 text-xs">
+              <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#FDF8F5] border border-[#D9C3A5]/60">
+                <span class="font-semibold text-[#6B4F3A]">To Do · 4 tasks</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#F5EBE0] font-bold text-[#291811]">25%</span>
+              </div>
+              <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#FDF8F5] border border-[#D9C3A5]/60">
+                <span class="font-semibold text-[#6B4F3A]">In Progress · 6 tasks</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#FACC15] font-bold text-[#291811]">50%</span>
+              </div>
+              <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#FDF8F5] border border-[#D9C3A5]/60">
+                <span class="font-semibold text-[#6B4F3A]">Done · 8 tasks</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#E7E2C5] font-bold text-[#291811]">100%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How TaskFlow AI Works -->
+      <section id="workflows" class="reveal scroll-mt-24 flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <span class="text-[11px] font-bold text-[#B45309] uppercase tracking-wider">How TaskFlow AI Works</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-[#291811]">Ship Faster in 3 Steps.</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="slide-card bg-white/95 border border-[#D9C3A5] rounded-3xl p-7 shadow-lg flex flex-col gap-3 cursor-pointer">
+            <span class="w-9 h-9 rounded-full bg-[#FACC15] text-[#291811] flex items-center justify-center font-extrabold text-sm">1</span>
+            <h3 class="text-lg font-bold text-[#291811]">Structure Your Sprint</h3>
+            <p class="text-sm text-[#6B4F3A] leading-relaxed">Sign up as a Project Leader, create multi-tenant boards with custom priorities, and add team members instantly.</p>
+          </article>
+
+          <article class="slide-card bg-[#F5EBE0] border border-[#D9C3A5] rounded-3xl p-7 shadow-lg flex flex-col gap-3 cursor-pointer">
+            <span class="w-9 h-9 rounded-full bg-[#291811] text-[#FACC15] flex items-center justify-center font-extrabold text-sm">2</span>
+            <h3 class="text-lg font-bold text-[#291811]">Triage with AI Copilot</h3>
+            <p class="text-sm text-[#6B4F3A] leading-relaxed">Click the bottom-right Robot assistant to generate tasks, assign them to User A, B, C, and inspect overdue blockers.</p>
+          </article>
+
+          <article class="slide-card bg-white/95 border border-[#D9C3A5] rounded-3xl p-7 shadow-lg flex flex-col gap-3 cursor-pointer">
+            <span class="w-9 h-9 rounded-full bg-[#B45309] text-white flex items-center justify-center font-extrabold text-sm">3</span>
+            <h3 class="text-lg font-bold text-[#291811]">Deliver with Confidence</h3>
+            <p class="text-sm text-[#6B4F3A] leading-relaxed">Members filter their own tasks, mark items In Progress or Done, and update project progress bars live.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section id="features" class="reveal scroll-mt-24 flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <span class="text-[11px] font-bold text-[#B45309] uppercase tracking-wider">Built for High-Velocity Teams</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-[#291811]">Everything You Need to Execute.</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="slide-card bg-white/95 border border-[#D9C3A5] rounded-3xl p-7 shadow-lg flex flex-col gap-3 cursor-pointer">
+            <span class="material-symbols-outlined text-[28px] text-[#B45309]">shield_lock</span>
+            <h3 class="text-lg font-bold text-[#291811]">Supabase Auth &amp; RBAC</h3>
+            <p class="text-sm text-[#6B4F3A] leading-relaxed">Secure authentication with Leader and Member permissions enforced at the PostgreSQL row level (RLS).</p>
+          </article>
+
+          <article class="slide-card bg-[#F5EBE0] border border-[#D9C3A5] rounded-3xl p-7 shadow-lg flex flex-col gap-3 cursor-pointer">
+            <span class="material-symbols-outlined text-[28px] text-[#B45309]">smart_toy</span>
+            <h3 class="text-lg font-bold text-[#291811]">Floating Robot Copilot</h3>
+            <p class="text-sm text-[#6B4F3A] leading-relaxed">Always-available AI drawer that answers onboarding questions before login and runs live task tools after login.</p>
+          </article>
+
+          <article class="slide-card bg-white/95 border border-[#D9C3A5] rounded-3xl p-7 shadow-lg flex flex-col gap-3 cursor-pointer">
+            <span class="material-symbols-outlined text-[28px] text-[#B45309]">search</span>
+            <h3 class="text-lg font-bold text-[#291811]">Instant Global Filtering</h3>
+            <p class="text-sm text-[#6B4F3A] leading-relaxed">Search team members in seconds, filter between All Tasks and My Tasks, and track completion percentages.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="reveal scroll-mt-24 bg-white/95 backdrop-blur border border-[#D9C3A5] rounded-3xl p-7 md:p-10 shadow-xl flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <span class="text-[11px] font-bold text-[#B45309] uppercase tracking-wider">Questions</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-[#291811]">Frequently Asked.</h2>
+        </div>
+
+        <div class="flex flex-col divide-y divide-[#EADBC8]">
+          <details class="py-4 group">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm md:text-base text-[#291811]">
+              <span>How does TaskFlow AI protect workspace data with Supabase?</span>
+              <span class="text-[#B45309] text-lg font-bold group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="pt-3 text-sm text-[#6B4F3A] leading-relaxed">Every project, membership, task, and chat log is protected by PostgreSQL Row-Level Security (RLS). Leaders control their own projects while members can view joined boards and update their assigned tasks.</p>
+          </details>
+
+          <details class="py-4 group">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm md:text-base text-[#291811]">
+              <span>What can the floating Robot AI Copilot execute?</span>
+              <span class="text-[#B45309] text-lg font-bold group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="pt-3 text-sm text-[#6B4F3A] leading-relaxed">Before you sign in, it acts as a helpful guide explaining Sign In, Sign Up, Leader roles, and how to invite members. Once signed in, it calls live Gemini tools to create projects, add members, create &amp; assign tasks, update statuses, and summarize progress.</p>
+          </details>
+
+          <details class="py-4 group">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm md:text-base text-[#291811]">
+              <span>How do I sign up as a Leader or Member?</span>
+              <span class="text-[#B45309] text-lg font-bold group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="pt-3 text-sm text-[#6B4F3A] leading-relaxed">Click <strong>Start Free</strong> at the top right, choose the <strong>Create Account</strong> tab, fill in your details, and pick <strong>Yes — Leader</strong> (to create projects and assign tasks) or <strong>No — Member</strong> (to complete assigned tasks).</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Landing Footer -->
+      <footer class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[#D9C3A5] text-[#6B4F3A]">
+        <div>
+          <p class="font-bold text-sm text-[#291811]">TaskFlow AI</p>
+          <p class="text-xs">A project by Faizan Toheed.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="mailto:faizantoheed321@gmail.com" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#D9C3A5] text-xs font-semibold text-[#291811] hover:bg-[#F5EBE0]">
+            <span class="material-symbols-outlined text-[15px]">mail</span>
+            <span>faizantoheed321@gmail.com</span>
+          </a>
+          <a href="signup.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#291811] text-[#FACC15] text-xs font-bold hover:bg-[#3B1E08]">
+            <span>LinkedIn · Faizan Toheed ↗</span>
+          </a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+
+  <!-- =================================================================== -->
+  <!-- 2. AUTHENTICATED WORKSPACE (SHOWN AUTOMATICALLY AFTER SIGN IN)      -->
+  <!-- =================================================================== -->
+  <div id="workspace-view" hidden class="flex-1 flex flex-col">
+
+    <!-- Top Floating Header -->
+    <div class="sticky top-0 z-40 px-4 md:px-6 pt-5">
+      <header class="max-w-6xl mx-auto bg-white/95 backdrop-blur border border-[#D9C3A5] rounded-full px-5 md:px-8 py-3 shadow-md flex items-center justify-between gap-4">
+        <a href="index.html" onclick="if(activeProject){event.preventDefault();backToProjects();}" class="flex items-center gap-2 shrink-0">
+          <span class="w-8 h-8 rounded-full bg-[#291811] text-[#FACC15] flex items-center justify-center font-bold text-sm">T</span>
+          <span class="font-bold text-lg md:text-xl text-[#291811]">TaskFlow AI</span>
+        </a>
+
+        <div class="flex items-center gap-2.5 md:gap-4">
+          <span id="header-role-badge" class="hidden sm:inline-flex px-3 py-1 rounded-full bg-[#FEF08A] text-[#291811] text-xs font-bold uppercase tracking-wider" hidden></span>
+          <a href="profile.html" class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#D9C3A5] bg-[#FDF8F5] hover:bg-[#F5EBE0] transition-colors">
+            <span id="header-avatar" class="w-6 h-6 rounded-full bg-[#291811] text-[#FACC15] text-[11px] font-bold flex items-center justify-center overflow-hidden">U</span>
+            <span id="header-username" class="text-xs font-bold text-[#291811] max-w-[110px] truncate">Settings</span>
+          </a>
+          <button onclick="handleSignOut()" class="px-3.5 py-1.5 rounded-full bg-rose-100 text-rose-700 hover:bg-rose-200 text-xs font-semibold transition-colors">
+            Sign Out
+          </button>
+        </div>
+      </header>
     </div>
 
-    <!-- Active Project Board View -->
-    <div id="active-project-view" hidden class="flex flex-col gap-6">
-      <div class="bg-white border border-[#D9C3A5] rounded-3xl p-6 md:p-8 shadow-xl flex flex-col gap-6">
+    <!-- Main Workspace Container -->
+    <main class="max-w-6xl mx-auto px-4 md:px-6 pt-8 pb-28 flex-1 flex flex-col gap-8 w-full">
 
-        <!-- Project Top Bar -->
-        <div class="flex flex-col md:flex-row items-start md:items-start justify-between gap-4 border-b border-[#D9C3A5] pb-6">
-          <div class="flex flex-col gap-1.5 flex-1">
-            <button onclick="backToProjects()" class="text-xs font-bold text-[#B45309] hover:underline w-fit mb-1">← Back to All Projects</button>
-            <h2 id="active-proj-title" class="text-2xl md:text-3xl font-extrabold text-[#291811]">Project Title</h2>
-            <p id="active-proj-desc" class="text-sm text-[#6B4F3A]">Project description...</p>
-          </div>
-
-          <div id="active-proj-leader-actions" hidden class="flex flex-wrap items-center gap-2.5 shrink-0">
-            <button onclick="openAddTaskModal()" class="px-4 py-2.5 rounded-full bg-[#B45309] text-white hover:bg-[#3B1E08] font-semibold text-xs shadow-md flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-[16px]">add_task</span> Add Task
-            </button>
-            <button onclick="openAddMemberModal()" class="px-4 py-2.5 rounded-full bg-[#291811] text-[#FACC15] hover:bg-[#3B1E08] font-semibold text-xs shadow-md flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-[16px]">person_add</span> Add Members
-            </button>
-            <button onclick="handleDeleteProject()" title="Delete project" class="px-3 py-2.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 font-semibold text-xs flex items-center gap-1">
-              <span class="material-symbols-outlined text-[16px]">delete</span>
-            </button>
-          </div>
+      <!-- Projects Header -->
+      <div id="projects-header-card" class="bg-white border border-[#D9C3A5] rounded-3xl p-6 md:p-8 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="flex flex-col gap-1.5">
+          <span class="text-xs font-bold text-[#B45309] uppercase tracking-wider">Active Workspace</span>
+          <h1 class="text-2xl md:text-3xl font-extrabold text-[#291811]">My Projects</h1>
+          <p id="workspace-subtitle" class="text-sm text-[#6B4F3A]">Select a project to collaborate, assign tasks, and track real-time progress.</p>
         </div>
 
-        <!-- Progress Bar -->
-        <div class="flex flex-col gap-2">
-          <div class="flex items-center justify-between text-xs font-bold">
-            <span class="text-[#6B4F3A]">Overall Progress</span>
-            <span id="active-proj-progress-text" class="text-[#291811]">0% (0 / 0 done)</span>
-          </div>
-          <div class="w-full h-3 rounded-full bg-[#F5EBE0] border border-[#D9C3A5]/60 overflow-hidden">
-            <div id="active-proj-progress-bar" class="h-full bg-[#B45309] rounded-full transition-all duration-300" style="width: 0%;"></div>
-          </div>
-        </div>
-
-        <!-- Project Members + Filters -->
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div class="flex flex-col gap-1.5">
-            <span class="text-xs font-bold text-[#6B4F3A]">Joined Team Members</span>
-            <div id="active-proj-members" class="flex flex-wrap gap-2"></div>
-          </div>
-
-          <div class="flex items-center gap-2 shrink-0">
-            <button id="filter-all-btn" onclick="setTaskFilter('all')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#291811] text-[#FACC15]">All Tasks</button>
-            <button id="filter-mine-btn" onclick="setTaskFilter('mine')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F5EBE0] text-[#6B4F3A] hover:text-[#291811]">My Tasks</button>
-          </div>
-        </div>
-
-        <!-- Kanban Board (3 Columns) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
-
-          <!-- To Do -->
-          <div class="bg-[#F5EBE0] rounded-2xl p-4 border border-[#D9C3A5] flex flex-col gap-3">
-            <div class="flex items-center justify-between text-xs font-bold text-[#291811]">
-              <span>To Do</span>
-              <span id="count-todo" class="px-2 py-0.5 rounded-full bg-white border border-[#D9C3A5]/50">0</span>
-            </div>
-            <div id="list-todo" class="flex flex-col gap-3 min-h-[180px]"></div>
-          </div>
-
-          <!-- In Progress -->
-          <div class="bg-[#F5EBE0] rounded-2xl p-4 border border-[#D9C3A5] flex flex-col gap-3">
-            <div class="flex items-center justify-between text-xs font-bold text-[#291811]">
-              <span>In Progress</span>
-              <span id="count-inprogress" class="px-2 py-0.5 rounded-full bg-white border border-[#D9C3A5]/50">0</span>
-            </div>
-            <div id="list-inprogress" class="flex flex-col gap-3 min-h-[180px]"></div>
-          </div>
-
-          <!-- Done -->
-          <div class="bg-[#F5EBE0] rounded-2xl p-4 border border-[#D9C3A5] flex flex-col gap-3">
-            <div class="flex items-center justify-between text-xs font-bold text-[#291811]">
-              <span>Done</span>
-              <span id="count-done" class="px-2 py-0.5 rounded-full bg-white border border-[#D9C3A5]/50">0</span>
-            </div>
-            <div id="list-done" class="flex flex-col gap-3 min-h-[180px]"></div>
-          </div>
-
+        <div id="leader-actions-container" hidden class="flex items-center gap-3">
+          <button onclick="openNewProjectModal()" class="px-6 py-3 rounded-full bg-[#B45309] text-white hover:bg-[#3B1E08] font-semibold text-sm shadow-md flex items-center gap-2 transition-colors">
+            <span class="material-symbols-outlined text-[18px]">add</span> New Project
+          </button>
         </div>
       </div>
-    </div>
 
-  </main>
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="col-span-full bg-white border border-[#D9C3A5] rounded-3xl p-6 shadow-md text-sm text-[#6B4F3A]">
+          Loading projects...
+        </div>
+      </div>
+
+      <!-- Active Project Board View -->
+      <div id="active-project-view" hidden class="flex flex-col gap-6">
+        <div class="bg-white border border-[#D9C3A5] rounded-3xl p-6 md:p-8 shadow-xl flex flex-col gap-6">
+
+          <!-- Project Top Bar -->
+          <div class="flex flex-col md:flex-row items-start justify-between gap-4 border-b border-[#D9C3A5] pb-6">
+            <div class="flex flex-col gap-1.5 flex-1">
+              <button onclick="backToProjects()" class="text-xs font-bold text-[#B45309] hover:underline w-fit mb-1">← Back to All Projects</button>
+              <h2 id="active-proj-title" class="text-2xl md:text-3xl font-extrabold text-[#291811]">Project Title</h2>
+              <p id="active-proj-desc" class="text-sm text-[#6B4F3A]">Project description...</p>
+            </div>
+
+            <div id="active-proj-leader-actions" hidden class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button onclick="openAddTaskModal()" class="px-4 py-2.5 rounded-full bg-[#B45309] text-white hover:bg-[#3B1E08] font-semibold text-xs shadow-md flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[16px]">add_task</span> Add Task
+              </button>
+              <button onclick="openAddMemberModal()" class="px-4 py-2.5 rounded-full bg-[#291811] text-[#FACC15] hover:bg-[#3B1E08] font-semibold text-xs shadow-md flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[16px]">person_add</span> Add Members
+              </button>
+              <button onclick="handleDeleteProject()" title="Delete project" class="px-3 py-2.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 font-semibold text-xs flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]">delete</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-[#6B4F3A]">Overall Progress</span>
+              <span id="active-proj-progress-text" class="text-[#291811]">0% (0 / 0 done)</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-[#F5EBE0] border border-[#D9C3A5]/60 overflow-hidden">
+              <div id="active-proj-progress-bar" class="h-full bg-[#B45309] rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Project Members + Filters -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <span class="text-xs font-bold text-[#6B4F3A]">Joined Team Members</span>
+              <div id="active-proj-members" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="filter-all-btn" onclick="setTaskFilter('all')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#291811] text-[#FACC15]">All Tasks</button>
+              <button id="filter-mine-btn" onclick="setTaskFilter('mine')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F5EBE0] text-[#6B4F3A] hover:text-[#291811]">My Tasks</button>
+            </div>
+          </div>
+
+          <!-- Kanban Board (3 Columns) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+            <div class="bg-[#F5EBE0] rounded-2xl p-4 border border-[#D9C3A5] flex flex-col gap-3">
+              <div class="flex items-center justify-between text-xs font-bold text-[#291811]">
+                <span>To Do</span>
+                <span id="count-todo" class="px-2 py-0.5 rounded-full bg-white border border-[#D9C3A5]/50">0</span>
+              </div>
+              <div id="list-todo" class="flex flex-col gap-3 min-h-[180px]"></div>
+            </div>
+
+            <div class="bg-[#F5EBE0] rounded-2xl p-4 border border-[#D9C3A5] flex flex-col gap-3">
+              <div class="flex items-center justify-between text-xs font-bold text-[#291811]">
+                <span>In Progress</span>
+                <span id="count-inprogress" class="px-2 py-0.5 rounded-full bg-white border border-[#D9C3A5]/50">0</span>
+              </div>
+              <div id="list-inprogress" class="flex flex-col gap-3 min-h-[180px]"></div>
+            </div>
+
+            <div class="bg-[#F5EBE0] rounded-2xl p-4 border border-[#D9C3A5] flex flex-col gap-3">
+              <div class="flex items-center justify-between text-xs font-bold text-[#291811]">
+                <span>Done</span>
+                <span id="count-done" class="px-2 py-0.5 rounded-full bg-white border border-[#D9C3A5]/50">0</span>
+              </div>
+              <div id="list-done" class="flex flex-col gap-3 min-h-[180px]"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
 
 
-  <!-- ================= NEW PROJECT MODAL ================= -->
+  <!-- ================= WORKSPACE MODALS ================= -->
   <div id="project-modal" hidden class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="max-w-md w-full bg-white border border-[#D9C3A5] rounded-3xl p-8 shadow-2xl flex flex-col gap-5">
       <h3 class="text-xl font-bold text-[#291811]">Create New Project</h3>
@@ -174,8 +559,6 @@
     </div>
   </div>
 
-
-  <!-- ================= ADD TASK MODAL ================= -->
   <div id="task-modal" hidden class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="max-w-md w-full bg-white border border-[#D9C3A5] rounded-3xl p-8 shadow-2xl flex flex-col gap-5">
       <h3 class="text-xl font-bold text-[#291811]">Create &amp; Assign Task</h3>
@@ -215,8 +598,6 @@
     </div>
   </div>
 
-
-  <!-- ================= ADD MEMBER MODAL ================= -->
   <div id="member-modal" hidden class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="max-w-md w-full bg-white border border-[#D9C3A5] rounded-3xl p-8 shadow-2xl flex flex-col gap-5">
       <div>
@@ -237,37 +618,41 @@
   </div>
 
 
-  <!-- ================= AI COPILOT DRAWER ================= -->
+  <!-- =================================================================== -->
+  <!-- 3. FLOATING AI COPILOT (GUIDE MODE LOGGED OUT / LIVE MODE LOGGED IN)-->
+  <!-- =================================================================== -->
   <div id="ai-drawer" hidden class="fixed bottom-20 right-4 md:right-6 z-50 w-[calc(100vw-2rem)] max-w-sm h-[480px] bg-white/95 backdrop-blur-md border border-[#D9C3A5] rounded-3xl shadow-2xl overflow-hidden flex flex-col">
     <div class="px-4 py-3 bg-[#291811] text-[#FFFBEB] flex items-center justify-between shrink-0">
       <div class="flex items-center gap-2">
         <span class="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
-        <span class="font-bold text-xs text-[#FACC15]">TaskFlow AI Copilot</span>
+        <span id="ai-header-title" class="font-bold text-xs text-[#FACC15]">TaskFlow AI Copilot</span>
       </div>
       <button onclick="toggleAiDrawer()" class="text-[#EADBC8] hover:text-white">
         <span class="material-symbols-outlined text-[18px]">close</span>
       </button>
     </div>
 
-    <!-- Quick Prompt Chips -->
-    <div class="px-3 py-2 bg-[#FDF8F5] border-b border-[#D9C3A5] flex gap-1.5 overflow-x-auto shrink-0">
-      <button type="button" onclick="sendQuickPrompt('List available team members (User A, B, C)')" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-white border border-[#D9C3A5] text-[10px] font-bold text-[#6B4F3A] hover:border-[#B45309]">List members</button>
-      <button type="button" onclick="sendQuickPrompt('Create 3 tasks for this project and assign them to User A, User B, and User C')" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-white border border-[#D9C3A5] text-[10px] font-bold text-[#6B4F3A] hover:border-[#B45309]">Auto-assign A/B/C</button>
-      <button type="button" onclick="sendQuickPrompt('Summarize this project progress and overdue tasks')" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-white border border-[#D9C3A5] text-[10px] font-bold text-[#6B4F3A] hover:border-[#B45309]">Summary</button>
-    </div>
+    <!-- Quick Prompt Chips (Dynamically updated for Landing vs Workspace) -->
+    <div id="ai-quick-chips" class="px-3 py-2 bg-[#FDF8F5] border-b border-[#D9C3A5] flex gap-1.5 overflow-x-auto shrink-0"></div>
 
     <div id="ai-messages" class="flex-1 p-4 flex flex-col gap-3 overflow-y-auto text-xs"></div>
 
     <form onsubmit="handleAiChat(event)" class="p-3 border-t border-[#D9C3A5] bg-white flex items-center gap-2 shrink-0">
-      <input id="ai-input" type="text" placeholder="Ask Copilot to plan or assign tasks..." class="flex-1 rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-3 py-2.5 text-xs focus:outline-none focus:ring-1 focus:ring-[#B45309]">
+      <input id="ai-input" type="text" placeholder="Ask anything about TaskFlow AI..." class="flex-1 rounded-xl border border-[#D9C3A5] bg-[#FDF8F5] px-3 py-2.5 text-xs focus:outline-none focus:ring-1 focus:ring-[#B45309]">
       <button type="submit" id="ai-send-btn" class="w-9 h-9 rounded-xl bg-[#B45309] text-white hover:bg-[#3B1E08] flex items-center justify-center shrink-0">
         <span class="material-symbols-outlined text-[18px]">arrow_upward</span>
       </button>
     </form>
   </div>
 
-  <button onclick="toggleAiDrawer()" aria-label="Open AI Copilot" class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#291811] text-[#FACC15] border-2 border-[#D9C3A5] shadow-2xl hover:scale-105 active:scale-95 transition-transform flex items-center justify-center">
-    <span class="material-symbols-outlined text-[28px]">smart_toy</span>
+  <button onclick="toggleAiDrawer()" aria-label="Open AI Copilot" class="floating-ai-btn fixed bottom-6 right-6 z-50 h-13 px-4 py-3 rounded-full text-[#FDE68A] flex items-center gap-2.5 cursor-pointer group">
+    <span class="relative flex h-6 w-6 items-center justify-center">
+      <svg viewBox="0 0 24 24" class="w-5 h-5 fill-[#FACC15] transition-transform duration-300 group-hover:rotate-12" aria-hidden="true">
+        <path d="M12 2c.35 3.7 1.3 6.02 3.14 7.86C16.98 11.7 19.3 12.65 23 13c-3.7.35-6.02 1.3-7.86 3.14C13.3 17.98 12.35 20.3 12 24c-.35-3.7-1.3-6.02-3.14-7.86C7.02 14.3 4.7 13.35 1 13c3.7-.35 6.02-1.3 7.86-3.14C10.7 8.02 11.65 5.7 12 2z"/>
+      </svg>
+      <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 border border-[#291811]"></span>
+    </span>
+    <span class="text-xs font-bold tracking-wide text-[#FDF8F5] pr-1">Ask AI</span>
   </button>
 
 
@@ -282,6 +667,117 @@
     let projectTasksList = [];
     let currentTaskFilter = "all";
     let toastTimer = null;
+
+    // Showcase tab data
+    const SHOWCASE_DATA = {
+      boards: {
+        badge: "01 · Multi-View Boards",
+        title: "Switch effortlessly between Kanban, Table, and Timeline",
+        desc: "Drag tasks across custom sprint columns, invite team members with instant auto-accept, and filter by assignee or status in real time.",
+        panelTitle: "Board Summary · Sprint 14",
+        rows: [
+          ["To Do · 4 tasks", "25%", "bg-[#F5EBE0]"],
+          ["In Progress · 6 tasks", "50%", "bg-[#FACC15]"],
+          ["Done · 8 tasks", "100%", "bg-[#E7E2C5]"],
+        ],
+      },
+      copilot: {
+        badge: "02 · Agentic AI Copilot",
+        title: "Plan sprints and assign tasks with natural language",
+        desc: "Ask the floating Robot assistant to break down a project, list registered members (User A, B, C), and create & assign tasks straight into Supabase.",
+        panelTitle: "Live AI Tool Calls",
+        rows: [
+          ["create_task", "Ready", "bg-[#E7E2C5]"],
+          ["add_member_to_project", "Auto-accept", "bg-[#FACC15]"],
+          ["get_project_summary", "Live", "bg-[#F5EBE0]"],
+        ],
+      },
+      checklists: {
+        badge: "03 · Clear Task Ownership",
+        title: "Every member sees exactly what to finish next",
+        desc: "Switch to the My Tasks filter, start your task, and mark it Done in one click — updating your Leader's progress bar instantly.",
+        panelTitle: "Role-Based Workflow",
+        rows: [
+          ["Project Leader", "Create & Assign", "bg-[#FACC15]"],
+          ["Team Member", "Start & Mark Done", "bg-[#E7E2C5]"],
+          ["Supabase RLS", "Secured", "bg-[#F5EBE0]"],
+        ],
+      },
+      analytics: {
+        badge: "04 · Real-Time Progress",
+        title: "Track project velocity without spreadsheets",
+        desc: "Every project card and active board displays live task completion ratios so blockers stand out immediately.",
+        panelTitle: "Workspace Velocity",
+        rows: [
+          ["Q4 Platform Launch", "91%", "bg-[#E7E2C5]"],
+          ["Backend RLS Audit", "100%", "bg-[#E7E2C5]"],
+          ["UI Polish Sprint", "68%", "bg-[#FACC15]"],
+        ],
+      },
+    };
+
+    function switchShowcaseTab(key) {
+      const data = SHOWCASE_DATA[key];
+      if (!data) return;
+
+      document.querySelectorAll(".showcase-tab").forEach((btn) => {
+        if (btn.dataset.showcase === key) {
+          btn.className = "showcase-tab px-4 py-1.5 rounded-full text-xs font-bold bg-[#291811] text-[#FACC15] transition-colors";
+        } else {
+          btn.className = "showcase-tab px-4 py-1.5 rounded-full text-xs font-bold text-[#6B4F3A] hover:text-[#291811] transition-colors";
+        }
+      });
+
+      document.getElementById("sc-badge").textContent = data.badge;
+      document.getElementById("sc-title").textContent = data.title;
+      document.getElementById("sc-desc").textContent = data.desc;
+      document.getElementById("sc-panel-title").textContent = data.panelTitle;
+
+      const rowsEl = document.getElementById("sc-panel-rows");
+      rowsEl.innerHTML = "";
+      data.rows.forEach(([label, pill, bg]) => {
+        const row = document.createElement("div");
+        row.className = "flex items-center justify-between px-3 py-2 rounded-xl bg-[#FDF8F5] border border-[#D9C3A5]/60";
+        const l = document.createElement("span");
+        l.className = "font-semibold text-[#6B4F3A]";
+        l.textContent = label;
+        const r = document.createElement("span");
+        r.className = `px-2.5 py-0.5 rounded-full ${bg} font-bold text-[#291811]`;
+        r.textContent = pill;
+        row.append(l, r);
+        rowsEl.appendChild(row);
+      });
+
+      const panel = document.getElementById("showcase-panel");
+      if (panel) {
+        panel.classList.remove("showcase-panel-anim");
+        void panel.offsetWidth;
+        panel.classList.add("showcase-panel-anim");
+      }
+    }
+
+    // Smooth scroll-reveal + mobile touch slide for cards
+    window.addEventListener("DOMContentLoaded", () => {
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
+
+      document.querySelectorAll(".slide-card").forEach((card) => {
+        card.addEventListener("touchstart", () => card.classList.add("touch-slide"), { passive: true });
+        card.addEventListener("touchend", () => setTimeout(() => card.classList.remove("touch-slide"), 260), { passive: true });
+      });
+    });
 
     function showToast(text, type = "success") {
       const toast = document.getElementById("toast-msg");
@@ -300,19 +796,86 @@
       return (name || "U").trim().charAt(0).toUpperCase();
     }
 
+    function setupAiChips(loggedIn) {
+      const chips = document.getElementById("ai-quick-chips");
+      chips.innerHTML = "";
+      const list = loggedIn
+        ? [
+            ["List members", "List available team members (User A, B, C)"],
+            ["Auto-assign A/B/C", "Create 3 tasks for this project and assign them to User A, User B, and User C"],
+            ["Summary", "Summarize this project progress and overdue tasks"],
+          ]
+        : [
+            ["How to sign in?", "How do I sign in or create an account?"],
+            ["Leader vs Member", "What is the difference between Leader and Member?"],
+            ["How to add team?", "How do I invite User A, B, and C to a project?"],
+          ];
+
+      list.forEach(([label, prompt]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = label;
+        b.className = "whitespace-nowrap px-2.5 py-1 rounded-full bg-white border border-[#D9C3A5] text-[10px] font-bold text-[#6B4F3A] hover:border-[#B45309]";
+        b.onclick = () => sendQuickPrompt(prompt);
+        chips.appendChild(b);
+      });
+    }
+
+    function inspectPreviewCard(cardText) {
+      const drawer = document.getElementById("ai-drawer");
+      drawer.hidden = false;
+      appendAiMessage("user", `Tell me about: ${cardText}`);
+      const reply = getGuideAnswer(cardText);
+      appendAiMessage("assistant", reply);
+    }
+
+    function openCopilotAndGreet() {
+      const drawer = document.getElementById("ai-drawer");
+      drawer.hidden = false;
+    }
+
+    // Smart built-in Guide AI for visitors before they sign in
+    function getGuideAnswer(prompt) {
+      const q = prompt.toLowerCase();
+      if (q.includes("sign in") || q.includes("login") || q.includes("sign up") || q.includes("register") || q.includes("account")) {
+        return "To sign in or register:\n1. Click 'Sign in' or 'Start Free' in the top navbar.\n2. Already have an account? Enter your email/Gmail and password.\n3. New user? Switch to 'Create Account', enter Full Name, Username, Gmail, Password, and choose whether you're a Project Leader (Yes/No).\n4. Once logged in, your live project workspace opens automatically!";
+      }
+      if (q.includes("leader") || q.includes("member") || q.includes("role")) {
+        return "Roles in TaskFlow AI:\n• Project Leader (Yes): Can create projects, search & add team members, create/delete tasks, and ask AI Copilot to auto-assign tasks.\n• Team Member (No): Sees projects they joined, filters 'My Tasks', and clicks Start / Mark Done ✓ to update progress.";
+      }
+      if (q.includes("invite") || q.includes("user a") || q.includes("user b") || q.includes("team") || q.includes("add")) {
+        return "After signing in as a Leader:\n1. Create or open a project.\n2. Click 'Add Members'.\n3. Registered users (including User A, User B, and User C) appear immediately — click 'Add' and they join automatically!";
+      }
+      if (q.includes("saf-") || q.includes("rls") || q.includes("security") || q.includes("supabase")) {
+        return "That's a preview card from the Q4 Platform Launch board. TaskFlow AI secures all real workspace data using Supabase Authentication and PostgreSQL Row-Level Security (RLS). Click 'Start Free' to launch your own live board!";
+      }
+      return "I'm your TaskFlow AI Guide! Before you sign in, I can explain how to:\n• Sign in or create an account\n• Choose Leader vs Member\n• Add team members (User A, B, C)\n\nClick 'Start Free' at the top right to log in and unlock the live AI Copilot that creates and assigns real tasks on your board.";
+    }
+
+    // --- Initial Boot: Landing vs Workspace ---
     window.addEventListener("DOMContentLoaded", async () => {
-      if (!window.supabaseClient) {
-        window.location.href = "signup.html";
-        return;
+      let session = null;
+      if (window.supabaseClient) {
+        const res = await window.supabaseClient.auth.getSession();
+        session = res?.data?.session || null;
       }
 
-      const { data: { session } } = await window.supabaseClient.auth.getSession();
       if (!session) {
-        window.location.href = "signup.html";
+        // Show the Landing Page from uploaded mockup
+        document.getElementById("landing-view").hidden = false;
+        document.getElementById("workspace-view").hidden = true;
+        document.getElementById("ai-header-title").textContent = "TaskFlow AI Guide";
+        setupAiChips(false);
+        appendAiMessage("assistant", "Hi! Ask me how to sign in, create an account, pick Leader vs Member, or invite your team. Click 'Start Free' anytime to open the live workspace.");
         return;
       }
 
+      // Authenticated: show the full Workspace!
       currentUser = session.user;
+      document.getElementById("landing-view").hidden = true;
+      document.getElementById("workspace-view").hidden = false;
+      document.getElementById("ai-header-title").textContent = "TaskFlow AI Copilot";
+      setupAiChips(true);
       await loadUserProfile();
       await loadProjects();
       appendAiMessage("assistant", "Hi! I'm your TaskFlow AI Copilot. Open a project and ask me to list members, create tasks for User A/B/C, or summarize progress.");
@@ -386,7 +949,6 @@
       [...(ownedProjects || []), ...joinedProjects].forEach((p) => map.set(p.id, p));
       projectsList = Array.from(map.values());
 
-      // Load task progress stats per project
       projectTaskStats = {};
       if (projectsList.length > 0) {
         const ids = projectsList.map((p) => p.id);
@@ -423,7 +985,7 @@
         const pct = stat.total > 0 ? Math.round((stat.done / stat.total) * 100) : 0;
 
         const card = document.createElement("div");
-        card.className = "bg-white border border-[#D9C3A5] rounded-3xl p-6 shadow-md hover:shadow-xl transition-all flex flex-col gap-4 cursor-pointer";
+        card.className = "slide-card bg-white border border-[#D9C3A5] rounded-3xl p-6 shadow-md flex flex-col gap-4 cursor-pointer";
         card.onclick = () => selectProject(proj.id);
 
         const top = document.createElement("div");
@@ -557,7 +1119,6 @@
 
         const label = document.createElement("span");
         label.textContent = m.role === "leader" ? `${name} (Leader)` : name;
-
         chip.append(badge, label);
 
         if (isProjOwner && m.user_id !== activeProject.owner_id) {
@@ -577,7 +1138,6 @@
     function populateAssigneeDropdown() {
       const select = document.getElementById("task-assignee");
       select.innerHTML = "";
-
       const noneOpt = document.createElement("option");
       noneOpt.value = "";
       noneOpt.textContent = "-- Unassigned --";
@@ -703,7 +1263,6 @@
             reopenBtn.onclick = () => updateTaskStatus(t.id, "todo");
             actions.appendChild(reopenBtn);
           }
-
           card.appendChild(actions);
         }
 
@@ -723,9 +1282,8 @@
         .update({ status: newStatus, updated_at: new Date().toISOString() })
         .eq("id", taskId);
 
-      if (error) {
-        showToast("Failed to update task: " + error.message, "error");
-      } else {
+      if (error) showToast("Failed to update task: " + error.message, "error");
+      else {
         showToast(`Task moved to ${newStatus.replace("_", " ")}!`);
         await loadProjectDetails();
       }
@@ -733,9 +1291,8 @@
 
     async function deleteTask(taskId) {
       const { error } = await window.supabaseClient.from("tasks").delete().eq("id", taskId);
-      if (error) {
-        showToast("Failed to delete task: " + error.message, "error");
-      } else {
+      if (error) showToast("Failed to delete task: " + error.message, "error");
+      else {
         showToast("Task deleted.");
         await loadProjectDetails();
       }
@@ -747,9 +1304,8 @@
         .delete()
         .eq("project_id", activeProject.id)
         .eq("user_id", userId);
-      if (error) {
-        showToast("Failed to remove member: " + error.message, "error");
-      } else {
+      if (error) showToast("Failed to remove member: " + error.message, "error");
+      else {
         showToast(`Removed ${name} from project.`);
         await loadProjectDetails();
       }
@@ -759,15 +1315,13 @@
       if (!activeProject) return;
       if (!confirm(`Delete project "${activeProject.title}" and all its tasks?`)) return;
       const { error } = await window.supabaseClient.from("projects").delete().eq("id", activeProject.id);
-      if (error) {
-        showToast("Failed to delete project: " + error.message, "error");
-      } else {
+      if (error) showToast("Failed to delete project: " + error.message, "error");
+      else {
         showToast("Project deleted.");
         backToProjects();
       }
     }
 
-    // --- Modals ---
     function openNewProjectModal() { document.getElementById("project-modal").hidden = false; }
     function closeNewProjectModal() { document.getElementById("project-modal").hidden = true; }
 
@@ -839,7 +1393,7 @@
 
     function openAddMemberModal() {
       document.getElementById("member-modal").hidden = false;
-      searchUsers(); // Automatically display registered users (User A, B, C)
+      searchUsers();
     }
     function closeAddMemberModal() { document.getElementById("member-modal").hidden = true; }
 
@@ -918,11 +1472,8 @@
         });
 
       if (error) {
-        if (error.code === "23505") {
-          showToast("User is already in this project.", "error");
-        } else {
-          showToast("Failed to add member: " + error.message, "error");
-        }
+        if (error.code === "23505") showToast("User is already in this project.", "error");
+        else showToast("Failed to add member: " + error.message, "error");
         return;
       }
 
@@ -931,7 +1482,7 @@
       searchUsers();
     }
 
-    // --- AI Copilot ---
+    // --- AI Copilot (Guide mode when logged out, Live Gemini mode when logged in) ---
     function toggleAiDrawer() {
       const drawer = document.getElementById("ai-drawer");
       drawer.hidden = !drawer.hidden;
@@ -968,16 +1519,22 @@
 
       appendAiMessage("user", prompt);
       input.value = "";
-      sendBtn.disabled = true;
 
+      // If logged out, answer instantly with the built-in Guide AI
+      if (!currentUser) {
+        const answer = getGuideAnswer(prompt);
+        setTimeout(() => appendAiMessage("assistant", answer), 250);
+        return;
+      }
+
+      // Logged in: call the live Supabase Edge Function
+      sendBtn.disabled = true;
       const loadingBubble = appendAiMessage("assistant", "Thinking...");
       loadingBubble.classList.add("animate-pulse");
 
       try {
         const { data: { session } } = await window.supabaseClient.auth.getSession();
-        if (!session?.access_token) {
-          throw new Error("Session expired. Please sign in again.");
-        }
+        if (!session?.access_token) throw new Error("Session expired. Please sign in again.");
 
         const res = await fetch(window.SUPABASE_EDGE_AI_URL, {
           method: "POST",
@@ -994,20 +1551,16 @@
 
         const rawText = await res.text();
         let data = {};
-        try {
-          data = JSON.parse(rawText);
-        } catch {
+        try { data = JSON.parse(rawText); } catch {
           throw new Error(`Unexpected response (HTTP ${res.status}): ${rawText.slice(0, 120)}`);
         }
 
         loadingBubble.remove();
-
         if (!res.ok || data.error) {
           throw new Error(data.error + (data.details ? ` — ${data.details}` : ""));
         }
 
         appendAiMessage("assistant", data.response || "Done!");
-
         if (data.refresh_required) {
           if (activeProject) await loadProjectDetails();
           else await loadProjects();
@@ -1022,7 +1575,7 @@
 
     async function handleSignOut() {
       await window.supabaseClient.auth.signOut();
-      window.location.href = "signup.html";
+      window.location.href = "index.html";
     }
   </script>
 
